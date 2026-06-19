@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - Katavi National Park</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+  <div id="mobileMenu" class="mobile-menu">
+    <!-- Logo at Top Right -->
+    <div class="mobile-menu-header">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+      </a>
+    </div>
+
+    <!-- Menu Items -->
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="#travel-info">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<!-- Katavi Hero Section -->
+<section class="serengeti-hero">
+  <div class="serengeti-hero-images">
+    <img src="images/katavi1.jpg" alt="Katavi" class="simg-1">
+    <img src="images/katavi2.jpg" alt="Katavi" class="simg-2">
+    <img src="images/katavi3.jpg" alt="Katavi" class="simg-3">
+    <img src="images/katavi4.jpg" alt="Katavi" class="simg-4">
+  </div>
+  <div class="serengeti-hero-content">
+    <h1 class="serengeti-hero-title">Katavi National Park</h1>
+    <p class="serengeti-hero-text">
+      Tanzania's last great wilderness — raw, remote, and untouched.
+    </p>
+  </div>
+</section>
+
+<!-- Katavi Section -->
+<section id="serengeti-section" class="serengeti-section">
+  <div class="containerr">
+    <div class="gridd">
+
+      <!-- Left Side - Text -->
+      <div class="left-sidee">
+        <h2 class="section-titlesere">Why Katavi?</h2>
+
+        <div class="contentsere">
+          <p>Katavi National Park is Tanzania's third largest national park and one of Africa's last truly remote wilderness areas. Covering over 4,471 square kilometres in the remote southwest of Tanzania, it sits in a vast flood plain centered on the seasonal Lake Katavi and Lake Chada — a landscape of extraordinary isolation and raw, unfiltered wildlife drama.</p>
+
+          <p>Unlike the well-worn paths of the northern circuit, Katavi receives only a handful of visitors each year, making every game drive feel like a private audience with nature. The park is renowned for its staggering concentrations of hippos — thousands of them crowded into shrinking river pools during the dry season — and vast herds of buffalo that darken the plains like a living tide.</p>
+
+          <p>Katavi is a park for the serious safari traveller. Here there are no crowds, no minibuses, and no tourist traffic — just you, your guide, and an Africa that feels completely and magnificently unchanged. Lions ambush buffalo on open floodplains. Crocodiles patrol sun-baked mud banks. Puku antelope graze at the water's edge beneath a sky that seems wider than anywhere else on earth.</p>
+
+          <p>The sheer density and drama of wildlife spectacles in Katavi — particularly during the dry season from June to October — rival anything seen in more famous parks, yet take place in almost total solitude. For those willing to make the journey, Katavi delivers an experience that is deeply, permanently unforgettable.</p>
+        </div>
+      </div>
+
+      <!-- Right Side - Title + Images -->
+      <div class="right-sidee">
+        <h2 class="section-titlesere">Katavi Defined</h2>
+
+        <div class="images-gridd">
+          <div class="image-cardd-first">
+            <img src="images/katavi5.jpg"
+                 alt="Katavi floodplains with hippo pools">
+          </div>
+          <div class="image-cardd-second">
+            <img src="images/katavi6.jpg"
+                 alt="Massive buffalo herd crossing Katavi plains">
+          </div>
+        </div>
+
+        <!-- New content below the two images -->
+        <div class="venture-content">
+          <h3 class="venture-title">Venture into Africa's forgotten frontier</h3>
+          <p class="venture-text">
+            The journey to Katavi is part of the adventure itself. Small charter planes cross hundreds of kilometres of untamed miombo woodland before touching down on a remote bush airstrip — and from that moment, the outside world ceases to exist. No phone signal. No other camps in sight. Just the sounds of hippos bellowing across the floodplain and the distant rumble of a lion at dusk. Katavi doesn't perform for its visitors; it simply exists, wild and indifferent, offering those patient enough to seek it out a glimpse of Africa as it has always been.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SAFARI GALLERY CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="gallery-section">
+
+  <p class="gallery-label"><span>The Katavi Gallery</span></p>
+
+  <div class="safari-reel-wrap" id="reelWrap">
+    <div class="safari-reel-track" id="reelTrack">
+
+      <div class="reel-frame">
+        <img src="images/kat1.jpg" alt="Katavi floodplains" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/kat2.jpg" alt="Hippo congregation dry season" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/kat3.jpg" alt="Buffalo herd Katavi" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/kat4.jpg" alt="Lion on open plain" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/kat5.jpg" alt="Aerial view Katavi wilderness" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/kat6.jpg" alt="Sunset over Lake Katavi" />
+      </div>
+
+    </div><!-- /reel-track -->
+  </div><!-- /reel-wrap -->
+
+  <div class="reel-controls">
+    <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="reel-tally" id="reelTally">1 / 6</span>
+    <button class="reel-arrow" id="reelNext" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Katavi Allure Highlights -->
+<section class="serengeti-allure-section">
+  <h2 class="allure-main-title">The Katavi Allure</h2>
+
+  <div class="highlights-grid">
+
+    <!-- Card 1 -->
+    <div class="highlight-card">
+      <img src="images/hippo-pools.jpg" alt="Hippo Pool Spectacle">
+      <div class="card-content">
+        <p class="card-tag">ICONIC KATAVI EXPERIENCE</p>
+        <p class="card-desc">Watch thousands of hippos pack into shrinking mud pools during the dry season — a primal spectacle found nowhere else on earth.</p>
+        <p class="card-location">KATAVI • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="highlight-card">
+      <img src="images/buffalo-herd.jpg" alt="Buffalo Plains">
+      <div class="card-content">
+        <p class="card-tag">WILDLIFE SPECTACLE</p>
+        <p class="card-desc">Witness buffalo herds thousands strong rolling across the floodplains — and the lions that stalk them under the cover of tall grass.</p>
+        <p class="card-location">KATAVI • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="highlight-card">
+      <img src="images/katavi-walk.jpg" alt="Walking Safari Katavi">
+      <div class="card-content">
+        <p class="card-tag">INTIMATE & IMMERSIVE</p>
+        <p class="card-desc">Walk the floodplains with experienced guides in total solitude — no other vehicles, no other camps, just untamed African wilderness.</p>
+        <p class="card-location">KATAVI • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="highlight-card">
+      <img src="images/katavi-night.jpg" alt="Night Game Drive Katavi">
+      <div class="card-content">
+        <p class="card-tag">AFTER DARK ADVENTURE</p>
+        <p class="card-desc">Explore the remote floodplains after sunset, where leopards, civets, and genets emerge under an impossibly star-packed sky.</p>
+        <p class="card-location">KATAVI • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="highlight-card">
+      <img src="images/katavi-sundowner.jpg" alt="Bush Sundowners Katavi">
+      <div class="card-content">
+        <p class="card-tag">UNFORGETTABLE MOMENTS</p>
+        <p class="card-desc">Raise a glass to the setting sun over Lake Katavi as hippos surface and elephant silhouettes cross the golden horizon.</p>
+        <p class="card-location">KATAVI • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Regions of Katavi Section -->
+<section class="regions-section">
+  <div class="regions-container">
+
+    <div class="regions-background">
+      <div class="region-image region-1"></div>
+      <div class="region-image region-2"></div>
+      <div class="region-image region-3"></div>
+    </div>
+
+    <div class="regions-content">
+      <h2 class="regions-title">Regions of Katavi</h2>
+
+      <p class="regions-text">
+        Katavi National Park is shaped by a dramatic seasonal rhythm played out across four distinct zones. At the park's beating heart lies <strong>Lake Katavi</strong>, a seasonal floodplain that transforms in the dry season into a chaotic, hypnotic congregation of hippos, crocodiles, and predators competing for the last precious water. To the south, <strong>Lake Chada</strong> draws puku, waterbuck, and wading birds to its fringes, offering serene, lesser-visited game viewing in an atmosphere of total calm. The vast <strong>Katuma River Corridor</strong> serves as Katavi's great artery — a ribbon of life threading through the park, sustaining elephant, lion, and leopard year-round even as the plains dry out. Finally, the encircling <strong>Miombo Woodland</strong> forms a wild, borderless frame — home to sable antelope, roan antelope, and the elusive wild dog — a seldom-seen forest world that rewards those who venture beyond the floodplain.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LODGES CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="lodgeso-section">
+
+  <div class="lodgeso-track-wrap">
+    <div class="lodgeso-track" id="lodgesTrack">
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Chada Katavi Camp</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/klodge1.jpg" alt="Chada Katavi Camp" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Katavi Wildlife Camp</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/klodge2.jpg" alt="Katavi Wildlife Camp" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Mbali Mbali Katavi Lodge</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/klodge3.jpg" alt="Mbali Mbali Katavi Lodge" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Flycatcher Safaris Camp</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/klodge4.jpg" alt="Flycatcher Safaris Camp" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Katavi Hippo Camp</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/klodge5.jpg" alt="Katavi Hippo Camp" />
+        </div>
+      </div>
+
+    </div><!-- /lodges-track -->
+  </div><!-- /lodges-track-wrap -->
+
+  <!-- Navigation -->
+  <div class="lodgeso-nav">
+    <button class="lodgeso-arrow" id="lodgesoPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="lodgeso-tally" id="lodgesoTally">1 of 5</span>
+    <button class="lodgeso-arrow" id="lodgesoNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<div class="new-image-section">
+  <div class="new-image-card">
+    <img src="images/katavi-bg.jpg" alt="Section Background" class="new-section-image">
+    <div class="new-section-overlay"></div>
+    <div class="new-section-content">
+      <h2>Katavi is calling. Are you ready to answer?</h2>
+      <p>A successful Katavi safari demands planning around the dry season (June to October), when plummeting water levels force every creature in the park into a dramatic, tightly packed confrontation around the remaining pools and riverbeds. With only a small number of camps operating in the entire park, accommodation must be booked months in advance. Access is almost exclusively by charter flight from Arusha or Dar es Salaam via Mpanda — so build your itinerary around fly-in logistics. Choose a camp positioned near the Katuma River or Lake Chada floodplain for the most concentrated and dramatic wildlife viewing, and prepare for an experience that is as raw and uncompromising as Africa gets.</p>
+    </div>
+  </div>
+</div>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-heading">Safari Planning FAQs</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          When is the best time to visit Katavi National Park?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>The dry season from June to October is by far the best time to visit Katavi. As the seasonal lakes and rivers shrink, wildlife concentrates around the remaining water sources in extraordinary numbers — producing some of the most dramatic hippo and predator sightings in Africa. The wet season (November to May) brings lush green landscapes and excellent birdwatching, but many camps close and the roads become impassable.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do I get to Katavi National Park?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Due to its extreme remoteness, Katavi is almost always accessed by charter flight:</p>
+          <ul>
+            <li><strong>By Air:</strong> Charter flights operate from Arusha, Dar es Salaam, or nearby parks like Mahale Mountains. Flight time from Arusha is approximately 3 to 4 hours with a stop, or shorter direct charters. This is by far the most practical and recommended option.</li>
+            <li><strong>By Road:</strong> Katavi can be reached overland from Mpanda town, but the journey involves many hours on rough, remote tracks and is only advisable during the dry season in a well-equipped 4WD vehicle. This route is rarely used by tourists.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What wildlife can I expect to see in Katavi?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <ul>
+            <li><strong>Hippos:</strong> Katavi is home to one of the largest hippo populations in Tanzania — up to 4,000 individuals — which congregate in spectacular numbers during the dry season.</li>
+            <li><strong>Buffalo:</strong> Herds of several thousand buffalo are a defining feature of the park, attracting large prides of lions and lone leopards.</li>
+            <li><strong>Other species:</strong> Elephant, crocodile, giraffe, zebra, puku, waterbuck, roan antelope, sable antelope, wild dog, cheetah, and an exceptional diversity of water birds including the African fish eagle and saddle-billed stork.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What health precautions and vaccinations do I need?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>The two major considerations for Tanzania are:</p>
+          <ul>
+            <li><strong>Malaria:</strong> Katavi is a high-risk malaria zone. Prescription anti-malarial prophylactics are strongly recommended, along with DEET-based insect repellent and long-sleeved clothing at dusk and dawn.</li>
+            <li><strong>Yellow Fever:</strong> A Yellow Fever vaccination certificate is mandatory if entering Tanzania from a country with risk of yellow fever transmission. Given Katavi's remoteness, carrying comprehensive travel insurance and a satellite communication device is also strongly advised.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What should I pack, and are there luggage restrictions?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Neutral-coloured, lightweight clothing (khaki, olive, sand) is essential — both for blending with the environment and for avoiding tsetse flies, which are attracted to dark blue and black. A wide-brimmed hat, quality binoculars, and a good camera with a telephoto lens are highly recommended.</p>
+          <p>As with all bush charter flights in Tanzania, a strict luggage limit of <strong>15 kg (33 lbs)</strong> applies, and all baggage must be packed in <strong>soft-sided duffel bags</strong>. Hard suitcases cannot be accommodated in the small charter aircraft used to reach Katavi.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-inner">
+          <!-- CIRCULAR LOGO -->
+          <div class="footer-logo-circle">
+            <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+          </div>
+
+          <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+          <div class="footer-brand-text">
+            <div class="brand-name">TOP NATURE</div>
+            <div class="brand-subtitle">Tanzania Safaris</div>
+          </div>
+        </div>
+
+        <p class="footer-tagline">
+          Tanzania safaris that change lives. <br>
+          <strong>Wilderness. Wonder. Impact.</strong>
+        </p>
+        <div class="footer-awards">
+          <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+          <img src="images/awards.jpg"
+               alt="World Travel Awards 2025 Winner"
+               class="footer-award-img">
+
+          <span class="award-text">
+            Internationally recognized<br>for travel and leisure.
+          </span>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#lodges">Our Camps & Lodges</a></li>
+          <li><a href="#experiences">Life-Changing Moments</a></li>
+          <li><a href="#testimonials">Guest Stories</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
+          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
+          <li><a href="#contact">Request a Callback</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+      <!-- LEFT TEXT -->
+      <div class="partners-text">
+        Some of our top clients are people from;
+      </div>
+
+      <!-- LOGO WRAPPERS -->
+      <div class="partners-logos">
+
+        <!-- NASA (100px) -->
+        <div class="logo-wrapper logo-wrapper--nasa">
+          <img src="images/nasa.jpg"
+               alt="NASA"
+               class="partner-logo logo-nasa">
+        </div>
+
+        <!-- SAMSUNG (80px) -->
+        <div class="logo-wrapper logo-wrapper--jpmorgan">
+          <img src="images/samsung.jpg"
+               alt="Samsung"
+               class="partner-logo logo-samsung">
+        </div>
+
+        <!-- MICROSOFT -->
+        <div class="logo-wrapper">
+          <img src="images/microsoft.jpg"
+               alt="Microsoft"
+               class="partner-logo logo-microsoft">
+        </div>
+
+        <!-- AIRBNB -->
+        <div class="logo-wrapper">
+          <img src="images/airbnb.jpg"
+               alt="Airbnb"
+               class="partner-logo logo-airbnb">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="footer-bottom">
+    <div class="footer-copyright">
+      © 2025 <strong>Top Nature Co.</strong> | Among Tanzania's Leading Safari Operator
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

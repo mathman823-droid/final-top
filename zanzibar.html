@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - Zanzibar & The Coast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+      </a>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="#travel-info">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<!-- Zanzibar Hero Section -->
+<section class="serengeti-hero">
+  <div class="serengeti-hero-images">
+    <img src="images/zan1.jpg" alt="Zanzibar" class="simg-1">
+    <img src="images/zan2.jpg" alt="Zanzibar" class="simg-2">
+    <img src="images/zan3.jpg" alt="Zanzibar" class="simg-3">
+    <img src="images/zan4.jpg" alt="Zanzibar" class="simg-4">
+  </div>
+  <div class="serengeti-hero-content">
+    <h1 class="serengeti-hero-title">Zanzibar & The Coast</h1>
+    <p class="serengeti-hero-text">
+      Where the Indian Ocean meets a thousand years of history.
+    </p>
+  </div>
+</section>
+
+<!-- Zanzibar Section -->
+<section id="serengeti-section" class="serengeti-section">
+  <div class="containerr">
+    <div class="gridd">
+
+      <!-- Left Side - Text -->
+      <div class="left-sidee">
+        <h2 class="section-titlesere">Why Zanzibar?</h2>
+
+        <div class="contentsere">
+          <p>Zanzibar — the Spice Island — is a place that exists at the beautiful intersection of Africa, Arabia, India, and Persia. Rising from the warm turquoise waters of the Indian Ocean just 35 kilometres off the Tanzanian coast, this ancient archipelago has drawn traders, explorers, and travellers for over a thousand years, each leaving a trace in its food, its architecture, and its soul.</p>
+
+          <p>The island's east coast is lined with some of the finest beaches in the world — powder-white sand, crystal-clear shallows, and coral reefs alive with colour just beneath the surface. Whether you are snorkelling over vibrant reef gardens at Mnemba Atoll, watching dhow sails silhouette against a flaming Indian Ocean sunset, or simply doing nothing at all beneath a swaying palm, Zanzibar delivers a level of beauty that feels almost unreasonable.</p>
+
+          <p>Beyond the beaches, Stone Town — a UNESCO World Heritage Site — pulls visitors deep into a labyrinth of carved wooden doors, crumbling coral-stone palaces, open-air spice markets, and narrow alleys that smell of cloves, cinnamon, and the sea. It is one of East Africa's most atmospheric and historically rich urban spaces, and a city that rewards the curious traveller at every turn.</p>
+
+          <p>For most Tanzania safari travellers, Zanzibar serves as the perfect final chapter — a seamless transition from the dust and drama of the game parks to the languorous luxury of an Indian Ocean island escape. Few combinations in the world of travel are as satisfying, or as complete.</p>
+        </div>
+      </div>
+
+      <!-- Right Side - Title + Images -->
+      <div class="right-sidee">
+        <h2 class="section-titlesere">Zanzibar Defined</h2>
+
+        <div class="images-gridd">
+          <div class="image-cardd-first">
+            <img src="images/zan5.jpg"
+                 alt="Zanzibar turquoise waters and white sand beach">
+          </div>
+          <div class="image-cardd-second">
+            <img src="images/zan6.jpg"
+                 alt="Stone Town carved doors and coral architecture">
+          </div>
+        </div>
+
+        <!-- New content below the two images -->
+        <div class="venture-content">
+          <h3 class="venture-title">Venture into the Island of Spices</h3>
+          <p class="venture-text">
+            The transition from safari to shore happens like a deep exhale. A short flight from Arusha or Dar es Salaam delivers you onto the island, and within moments the red dust of the savanna gives way to the salt air of the Indian Ocean. Overwater bungalows, reef-edge villas, and boutique Stone Town riads await — each one a different lens through which to experience an island that has never quite decided whether it belongs to Africa, Arabia, or somewhere entirely its own. On Zanzibar, the journey slows down on purpose.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SAFARI GALLERY CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="gallery-section">
+
+  <p class="gallery-label"><span>The Zanzibar Gallery</span></p>
+
+  <div class="safari-reel-wrap" id="reelWrap">
+    <div class="safari-reel-track" id="reelTrack">
+
+      <div class="reel-frame">
+        <img src="images/zg1.jpg" alt="Zanzibar white sand beach" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/zg2.jpg" alt="Mnemba Atoll snorkelling" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/zg3.jpg" alt="Stone Town narrow alleyways" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/zg4.jpg" alt="Dhow sailing Indian Ocean sunset" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/zg5.jpg" alt="Spice farm Zanzibar" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/zg6.jpg" alt="Overwater bungalow Zanzibar" />
+      </div>
+
+    </div><!-- /reel-track -->
+  </div><!-- /reel-wrap -->
+
+  <div class="reel-controls">
+    <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="reel-tally" id="reelTally">1 / 6</span>
+    <button class="reel-arrow" id="reelNext" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Zanzibar Allure Highlights -->
+<section class="serengeti-allure-section">
+  <h2 class="allure-main-title">The Zanzibar Allure</h2>
+
+  <div class="highlights-grid">
+
+    <!-- Card 1 -->
+    <div class="highlight-card">
+      <img src="images/mnemba.jpg" alt="Mnemba Atoll Snorkelling">
+      <div class="card-content">
+        <p class="card-tag">ICONIC ISLAND EXPERIENCE</p>
+        <p class="card-desc">Drift through Mnemba Atoll's crystal-clear waters among sea turtles, reef fish, and technicolour coral gardens in East Africa's finest marine reserve.</p>
+        <p class="card-location">ZANZIBAR • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="highlight-card">
+      <img src="images/stonetown.jpg" alt="Stone Town Heritage Walk">
+      <div class="card-content">
+        <p class="card-tag">UNESCO WORLD HERITAGE</p>
+        <p class="card-desc">Lose yourself in the winding lanes of Stone Town — a living museum of Swahili, Arab, Indian, and Portuguese history carved in coral stone and hardwood.</p>
+        <p class="card-location">ZANZIBAR • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="highlight-card">
+      <img src="images/spice-tour.jpg" alt="Spice Farm Tour">
+      <div class="card-content">
+        <p class="card-tag">SENSORY & CULTURAL</p>
+        <p class="card-desc">Walk through lush spice plantations where cloves, vanilla, nutmeg, and cinnamon grow wild — tasting, touching, and smelling the island's greatest treasure.</p>
+        <p class="card-location">ZANZIBAR • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="highlight-card">
+      <img src="images/dhow-sunset.jpg" alt="Sunset Dhow Cruise">
+      <div class="card-content">
+        <p class="card-tag">UNFORGETTABLE ON THE WATER</p>
+        <p class="card-desc">Sail the Indian Ocean aboard a traditional wooden dhow as the sky ignites in amber and rose — the most romantic evening Zanzibar can offer.</p>
+        <p class="card-location">ZANZIBAR • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="highlight-card">
+      <img src="images/zan-dining.jpg" alt="Zanzibar Beach Dining">
+      <div class="card-content">
+        <p class="card-tag">FLAVOURS OF THE COAST</p>
+        <p class="card-desc">Dine barefoot on the beach with fresh lobster, coconut-spiced seafood, and Swahili street food at the legendary Forodhani Night Market.</p>
+        <p class="card-location">ZANZIBAR • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Regions of Zanzibar Section -->
+<section class="regions-section">
+  <div class="regions-container">
+
+    <div class="regions-background">
+      <div class="region-image region-1"></div>
+      <div class="region-image region-2"></div>
+      <div class="region-image region-3"></div>
+    </div>
+
+    <div class="regions-content">
+      <h2 class="regions-title">Regions of Zanzibar & The Coast</h2>
+
+      <p class="regions-text">
+        Zanzibar and the Tanzanian coast offer a rich tapestry of distinct destinations, each with its own personality and charm. At the island's historic heart, <strong>Stone Town</strong> pulses with centuries of Swahili culture, its labyrinthine alleys and carved-door mansions telling the story of sultans, spice traders, and sea captains. To the northeast, the <strong>East Coast</strong> — stretching from Paje through Jambiani to Bwejuu — offers the island's finest beaches, consistent trade winds beloved by kiteboarders, and shallow turquoise lagoons perfect for swimming at any tide. The secluded <strong>North Coast</strong> around Nungwi and Kendwa is where the sand stays submerged at low tide, creating swimmable conditions around the clock and some of the liveliest beach bars on the island. Just offshore, <strong>Mnemba Island</strong> reigns as East Africa's most exclusive private island retreat and marine sanctuary, encircled by world-class snorkelling and dive sites. Further afield on the mainland, the <strong>Tanzanian South Coast</strong> — including Kilwa Kisiwani and the Mafia Island Marine Park — offers an entirely different dimension: archaeological ruins of a medieval Swahili trading empire and some of the most pristine, uncrowded diving in the Indian Ocean.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LODGES CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="lodgeso-section">
+
+  <div class="lodgeso-track-wrap">
+    <div class="lodgeso-track" id="lodgesTrack">
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Zanzibar</span>
+          <h3 class="lodgeo-name">Mnemba Island Lodge</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/zlodge1.jpg" alt="Mnemba Island Lodge" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Zanzibar</span>
+          <h3 class="lodgeo-name">Baraza Resort & Spa</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/zlodge2.jpg" alt="Baraza Resort & Spa" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Zanzibar</span>
+          <h3 class="lodgeo-name">Zuri Zanzibar Hotel</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/zlodge3.jpg" alt="Zuri Zanzibar Hotel" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Zanzibar</span>
+          <h3 class="lodgeo-name">The Palms Zanzibar</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/zlodge4.jpg" alt="The Palms Zanzibar" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Zanzibar</span>
+          <h3 class="lodgeo-name">Fundu Lagoon</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/zlodge5.jpg" alt="Fundu Lagoon" />
+        </div>
+      </div>
+
+    </div><!-- /lodges-track -->
+  </div><!-- /lodges-track-wrap -->
+
+  <!-- Navigation -->
+  <div class="lodgeso-nav">
+    <button class="lodgeso-arrow" id="lodgesoPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="lodgeso-tally" id="lodgesoTally">1 of 5</span>
+    <button class="lodgeso-arrow" id="lodgesoNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<div class="new-image-section">
+  <div class="new-image-card">
+    <img src="images/zan-bg.jpg" alt="Section Background" class="new-section-image">
+    <div class="new-section-overlay"></div>
+    <div class="new-section-content">
+      <h2>Zanzibar is calling. How will you answer?</h2>
+      <p>The classic Tanzania itinerary ends where the safari begins — in the wild — and closes on Zanzibar's shores. Most travellers fly directly from the Serengeti or Arusha to Zanzibar in under two hours, making the transition seamless and the contrast extraordinary. To get the most from the island, time your beach stay between June and October for dry-season clarity and calm seas, or November and December before the long rains arrive. Choose your base carefully — Stone Town for culture and history, the east coast for wind and seclusion, or Nungwi for non-tidal beaches and the island's most vibrant atmosphere. Pair your beach days with a spice tour, a snorkelling excursion to Mnemba Atoll, and at least one evening lost in the food stalls of Forodhani — and Zanzibar will stay with you long after you leave.</p>
+    </div>
+  </div>
+</div>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-heading">Island Planning FAQs</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          When is the best time to visit Zanzibar?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Zanzibar enjoys warm, tropical weather year-round, but the timing of your visit makes a significant difference. The long dry season from June to October offers the clearest skies, calmest seas, and the best conditions for snorkelling and diving — this is peak season and when most safari-beach combinations are planned. The short dry season in January and February is also excellent. The long rains fall from March to May, and a shorter rainy season occurs in November, when some resorts reduce rates considerably for travellers happy to take the weather as it comes.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do I get to Zanzibar from the mainland?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Zanzibar is well connected and easy to reach from both the safari circuit and Dar es Salaam:</p>
+          <ul>
+            <li><strong>By Air:</strong> Direct flights operate from Arusha (approximately 1.5 hours), Kilimanjaro International Airport, and Dar es Salaam (around 25 minutes). Most safari operators build in a seamless same-day connection from the parks to the island.</li>
+            <li><strong>By Ferry:</strong> Fast ferries cross from Dar es Salaam to Stone Town in approximately 2 hours and are a popular and affordable option for those already on the mainland. Booking in advance is recommended during peak months.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Which part of Zanzibar should I stay in?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <ul>
+            <li><strong>Stone Town:</strong> Best for history, culture, architecture, and the buzz of a living, working Swahili city. Ideal as a one- or two-night base before heading to the beaches.</li>
+            <li><strong>East Coast (Paje, Jambiani, Bwejuu):</strong> Wide, wild beaches backed by palms and a laid-back village atmosphere. Best for kitesurfing, snorkelling, and travellers who prefer peace over party.</li>
+            <li><strong>North Coast (Nungwi, Kendwa):</strong> The island's most swimmable year-round beaches with non-tidal lagoons. Livelier, with sunset beach bars and a more resort-style energy.</li>
+            <li><strong>Mnemba Island:</strong> The ultimate private island luxury experience. Just 12 bandas on a pristine coral island — for those who want total seclusion and world-class diving.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What health precautions and vaccinations do I need?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>The two major considerations for Tanzania are:</p>
+          <ul>
+            <li><strong>Malaria:</strong> Zanzibar is a malaria zone — prescription anti-malarial medication is strongly recommended for all visitors, along with DEET repellent and long-sleeved clothing in the evenings.</li>
+            <li><strong>Yellow Fever:</strong> A Yellow Fever vaccination certificate is required if arriving from a country with risk of yellow fever transmission. It is also worth noting that Zanzibar has its own immigration procedures separate from the mainland, though both are part of the United Republic of Tanzania.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What should I pack for a Zanzibar beach extension?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Zanzibar is a predominantly Muslim island and modest dress is expected outside of beach and resort areas — particularly in Stone Town, where women should cover shoulders and knees and men should avoid shorts in markets and mosques. Light cotton or linen clothing works best in the heat and humidity.</p>
+          <p>For the water, pack reef-safe sunscreen (standard sunscreens are harmful to coral and may be restricted at some resorts), a rash vest for snorkelling, and quality underwater goggles. If you are combining Zanzibar with a bush safari, note that the same <strong>15 kg (33 lbs) soft-bag luggage limit</strong> applies to domestic charter flights — pack light and leave hard suitcases at your hotel in Arusha or Dar es Salaam.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-inner">
+          <div class="footer-logo-circle">
+            <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+          </div>
+          <div class="footer-brand-text">
+            <div class="brand-name">TOP NATURE</div>
+            <div class="brand-subtitle">Tanzania Safaris</div>
+          </div>
+        </div>
+
+        <p class="footer-tagline">
+          Tanzania safaris that change lives. <br>
+          <strong>Wilderness. Wonder. Impact.</strong>
+        </p>
+        <div class="footer-awards">
+          <img src="images/awards.jpg"
+               alt="World Travel Awards 2025 Winner"
+               class="footer-award-img">
+          <span class="award-text">
+            Internationally recognized<br>for travel and leisure.
+          </span>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#lodges">Our Camps & Lodges</a></li>
+          <li><a href="#experiences">Life-Changing Moments</a></li>
+          <li><a href="#testimonials">Guest Stories</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
+          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
+          <li><a href="#contact">Request a Callback</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+      <div class="partners-text">
+        Some of our top clients are people from;
+      </div>
+
+      <div class="partners-logos">
+
+        <div class="logo-wrapper logo-wrapper--nasa">
+          <img src="images/nasa.jpg"
+               alt="NASA"
+               class="partner-logo logo-nasa">
+        </div>
+
+        <div class="logo-wrapper logo-wrapper--jpmorgan">
+          <img src="images/samsung.jpg"
+               alt="Samsung"
+               class="partner-logo logo-samsung">
+        </div>
+
+        <div class="logo-wrapper">
+          <img src="images/microsoft.jpg"
+               alt="Microsoft"
+               class="partner-logo logo-microsoft">
+        </div>
+
+        <div class="logo-wrapper">
+          <img src="images/airbnb.jpg"
+               alt="Airbnb"
+               class="partner-logo logo-airbnb">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="footer-bottom">
+    <div class="footer-copyright">
+      © 2025 <strong>Top Nature Co.</strong> | Among Tanzania's Leading Safari Operator
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

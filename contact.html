@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+
+<body>
+    <header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+  <div class="hamburger-icon">
+    <span class="line0 line1"></span>
+    <span class="line0 line2"></span>
+    <span class="line0 line3"></span>
+  </div>
+</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+<div id="mobileMenu" class="mobile-menu">
+  <!-- Logo at Top Right -->
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+    </a>
+  </div>
+
+  <!-- Menu Items -->
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="tour-packages.html">Tour Packages</a>
+  <a href="#travel-info">Travel Info</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact.html">Contacts</a>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      // 🔥 This is the important part - completely lock the page
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<section class="contact-hero-q">
+  <div class="hero-container-q">
+    <img 
+      src="images/bom.jpg" 
+      alt="Contact Top Nature Safari - We're here for you"
+      class="hero-image-q">
+      <img 
+  src="images/bom1.PNG" 
+  alt="Second image"
+  class="hero-image-second">
+  <div class="overlay-content">
+  <h2 class="contact-title">Contact Us.</h2>
+  <div class="cards-wrapper">
+    <div class="info-card">
+      <h3>Adam Stephen Meshallu | Director, Naturalist, Guide</h3>
+      <p>
+Tanzania Home Office <br>
+c/o Top Nature Safaris, LLC <br>
+Moshono Road <br>
+Arusha, Tanzania <br>                                                                 
+Call Us: +255 (0) 786 80 55 30 <br>
+Email: Adam@TopNatureSafaris.com <br>
+</p>
+    </div>
+    <div class="info-card">
+      <h3>Deneen Grist | Sales Manager</h3>
+      <p>
+USA Sales Office <br>
+Phone: +1 (818) 406-5792 <br>
+Email: Deneen@TopNatureSafaris.com</p>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="office-contact-section">
+  <div class="office-card">
+    <h3>Operation Office Address:</h3>
+    <p>
+      Tanzania Home Office <br>
+      c/o Top Nature Safaris, LLC <br>
+      Moshono Road <br>
+      P.O.Box 47 Arusha, Tanzania <br>                                                                 
+Call Us: +255 (0) 786 80 55 30 <br>
+Email: Adam@TopNatureSafaris.com <br>
+Bussiness Hours: Mon - Sat, 8am - 6pm (EAT)
+    </p>
+  </div>
+
+  <form class="contact-form">
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="your@email.com" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+    </div>
+
+    <div class="form-group">
+      <label for="interests">I'm Interested In</label>
+      <select id="interests" name="interests" required>
+        <option value="">Select an option</option>
+        <option value="safari">Safari Tours</option>
+        <option value="migration">Great Migration</option>
+        <option value="crater">Ngorongoro Crater</option>
+        <option value="custom">Custom Trip</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Tell Us More</label>
+      <textarea id="message" name="message" rows="5" placeholder="Share details about your dream trip..." required></textarea>
+    </div>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#lodges">Our Camps & Lodges</a></li>
+          <li><a href="#experiences">Life-Changing Moments</a></li>
+          <li><a href="#testimonials">Guest Stories</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
+          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
+          <li><a href="#contact">Request a Callback</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

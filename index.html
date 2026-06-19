@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- CSS -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
@@ -20,14 +22,16 @@
   </head>
 
 <body>
-    <header>
+<header>
   <div class="header-container">
     <a href="index.html">
-  <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
-</a>
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+    </a>
 
     <nav class="nav-menu">
-      <ul>
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
         <li class="nav-dropdown">
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
@@ -35,32 +39,81 @@
         <li><a href="#travel-info">Travel Info</a></li>
         <li><a href="about us.html">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
-        
-        <li class="menu-item">
-          <input type="checkbox" id="mobile-menu-toggle" class="mobile-toggle-input">
-          
-          <label for="mobile-menu-toggle" class="asilia-menu-toggle" aria-label="Open Menu">
-            <div class="circle-icon">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </label>
-        </li>
       </ul>
+      
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+  <div class="hamburger-icon">
+    <span class="line0 line1"></span>
+    <span class="line0 line2"></span>
+    <span class="line0 line3"></span>
+  </div>
+</button>
     </nav>
   </div>
-  <!-- Mobile Full Screen Menu -->
-          <div id="mobileMenu" class="mobile-nav-menu">
-            <ul>
-              <li><a href="destinations.html">Destinations</a></li>
-              <li><a href="tour-packages.html">Tour Packages</a></li>
-              <li><a href="#travel-info">Travel Info</a></li>
-              <li><a href="about us.html">About Us</a></li>
-              <li><a href="contact.html">Contacts</a></li>
-            </ul>
-          </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+<div id="mobileMenu" class="mobile-menu">
+  <!-- Logo at Top Right -->
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+    </a>
+  </div>
+
+  <!-- Menu Items -->
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="tour-packages.html">Tour Packages</a>
+  <a href="#travel-info">Travel Info</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact.html">Contacts</a>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
 </header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      // 🔥 This is the important part - completely lock the page
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
 
 <!-- FULL-SCREEN BACKGROUND VIDEO -->
 <section class="hero-video" id="home">
@@ -75,7 +128,7 @@
       <span class="hero-line1">Tanzania Safari Crafted,</span>
       <span class="hero-line2">With 30 Years of Expertise.</span>
     </h1>
-    <a href="#tours" class="btn-primary">Visit Tanzania<i class="fa-solid fa-chevron-right"></i></a>
+    <a href="travel info.html" class="btn-primary">Visit Tanzania<i class="fa-solid fa-chevron-right"></i></a>
   </div>
 </section>
 
@@ -128,10 +181,10 @@
             <div class="back-content">
               <h3 class="back-heading">Northern Circuit</h3>
               <ul class="back-list">
-                <li>Serengeti National Park</li>
-                <li>Ngorongoro Crater</li>
-                <li>Tarangire National Park</li>
-                <li>Lake Manyara</li>
+                <li><a href="serengeti.html">Serengeti National Park</a></li>
+                <li><a href="ngoro.html">Ngorongoro Crater</a></li>
+                <li><a href="tarangire.html">Tarangire National Park</a></li>
+                <li><a href="manyara.html">Lake Manyara</a></li>
               </ul>
               <a href="#book" class="btn-small">Explore</a>
             </div>
@@ -153,9 +206,9 @@
             <div class="back-content">
               <h3 class="back-heading">Southern Circuit</h3>
               <ul class="back-list">
-                <li>Ruaha National Park</li>
-                <li>Nyerere National Park (Selous)</li>
-                <li>Mikumi</li>
+                <li><a href="ruaha.html">Ruaha National Park</a></li>
+                <li><a href="nyerere.html">Nyerere National Park (Selous)</a></li>
+                <li><a href="mikumi.html">Mikumi</a></li>
               </ul>
               <a href="#book" class="btn-small">Explore</a>
             </div>
@@ -177,8 +230,8 @@
             <div class="back-content">
               <h3 class="back-heading">Mount Kilimanjaro</h3>
               <ul class="back-list">
-                <li>Zanzibar & Coast</li>
-                <li>Cultural & Community Tours</li>
+                <li><a href="zanzibar.html">Zanzibar & Coast</a></li>
+                <li><a href="cultural.html">Cultural & Community Tours</a></li>
               </ul>
               <a href="#book" class="btn-small">Explore</a>
             </div>
@@ -200,8 +253,8 @@
             <div class="back-content">
               <h3 class="back-heading">Western Tanzania</h3>
               <ul class="back-list">
-                <li>Mahale Mountains (Chimps)</li>
-                <li>Katavi National Park</li>
+                <li><a href="mahale.html">Mahale Mountains (Chimps)</a></li>
+                <li><a href="katavi.html">Katavi National Park</a></li>
               </ul>
               <a href="#book" class="btn-small">Explore</a>
             </div>
@@ -445,7 +498,7 @@
 
 <!-- FLOATING SAFARI FINDER BUTTON -->
 <div class="safari-finder-btn" aria-label="Find Your Safari">
-  <a href="#safari-finder" class="safari-btn" title="Find Your Safari">
+  <a href="tour-packages.html#small-group-header3" class="safari-btn" title="Find Your Safari">
     <span class="safari-icon">🔍</span>
     <span class="safari-text">Find Your Safari</span>
   </a>
@@ -646,30 +699,30 @@
 
     <!-- NASA (100px) -->
     <div class="logo-wrapper logo-wrapper--nasa">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NASA_logo.svg/512px-NASA_logo.svg.png"
+      <img src="images/nasa.jpg"
            alt="NASA"
-           class="partner-logo">
+           class="partner-logo logo-nasa">
     </div>
 
-    <!-- JP MORGAN (80px) -->
+    <!-- SAMSUNG (80px) -->
     <div class="logo-wrapper logo-wrapper--jpmorgan">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Logo_of_JPMorganChase.svg/512px-Logo_of_JPMorganChase.svg.png"
-           alt="JP Morgan Chase"
-           class="partner-logo">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
     </div>
 
     <!-- MICROSOFT -->
     <div class="logo-wrapper">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/512px-Microsoft_logo.svg.png"
+      <img src="images/microsoft.jpg"
            alt="Microsoft"
-           class="partner-logo">
+           class="partner-logo logo-microsoft">
     </div>
 
     <!-- AIRBNB -->
     <div class="logo-wrapper">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Airbnb_Logo_B%C3%A9lo.svg/512px-Airbnb_Logo_B%C3%A9lo.svg.png"
+      <img src="images/airbnb.jpg"
            alt="Airbnb"
-           class="partner-logo">
+           class="partner-logo logo-airbnb">
     </div>
 
   </div>
@@ -681,13 +734,314 @@
       <div class="footer-copyright">
         © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
-      <div class="footer-certifications">
-        <img src="images/certifications/travelife.svg" alt="Travelife Certified" loading="lazy">
-        <img src="images/certifications/b-corp.svg" alt="B Corp Certified" loading="lazy">
-        <img src="images/certifications/kpap.svg" alt="KPAP Member" loading="lazy">
-      </div>
     </div>
   </div>
 </footer>
+<script src="script.js"></script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Nature Tanzania Safaris</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --primary: #143a74;
+            --accent: #A67B5B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Quicksand", sans-serif;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #030f2267;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 340px;
+            width: 92%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), #132B22);
+            color: white;
+            padding: 12px 18px 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header::before {
+            content: '';
+            font-size: 28px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+
+        .modal-header p {
+            font-size: 11.5px;
+            opacity: 0.9;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            color: rgba(255,255,255,0.85);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 12px 16px 12px;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 9px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 6px 9px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 5px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(166, 123, 91, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        textarea {
+            min-height: 36px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #132B22;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 26px 25px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .modal-footer {
+            text-align: center;
+            padding: 0 16px 8px;
+            font-size: 10px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Your main website content here -->
+
+    <div class="modal-overlay" id="leadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div onclick="closeModal()" class="close-btn">×</div>
+                <h2>Begin Your Journey</h2>
+                <p>Discover the wild heart of Tanzania</p>
+            </div>
+
+            <div class="modal-body" id="formContainer">
+                <form id="leadForm" action="https://formsubmit.co/deneen@topnaturesafaris.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Itinerary Request">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+255...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="safari-type">Preferred Safari</label>
+                        <select id="safari-type" name="safari-type" required>
+                            <option value="">Select experience</option>
+                            <option value="classic">Classic Wildlife</option>
+                            <option value="luxury">Luxury Private</option>
+                            <option value="migration">Great Migration</option>
+                            <option value="family">Family Safari</option>
+                            <option value="custom">Bespoke</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="month">Travel Month</label>
+                            <input type="month" id="month" name="month">
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests" name="guests">
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4" selected>4</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Dream Safari</label>
+                        <textarea id="message" name="message" placeholder="What would you like to experience?"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">REQUEST ITINERARY</button>
+                </form>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 21px;">Thank You</h3>
+                <p style="font-size: 14px;">Our team will contact you shortly.</p>
+            </div>
+
+            <div class="modal-footer">
+                Trusted • Private
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLeadModal() {
+            const modal = document.getElementById('leadModal');
+            if (!localStorage.getItem('safariModalSeen')) {
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 1600);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('leadModal');
+            modal.classList.remove('show');
+            localStorage.setItem('safariModalSeen', 'true');
+        }
+
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+
+            try {
+                await fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+            } catch (error) {
+                form.submit();
+                return;
+            }
+
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            localStorage.setItem('safariModalSeen', 'true');
+            setTimeout(closeModal, 2800);
+        });
+
+        document.getElementById('leadModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        window.addEventListener('load', showLeadModal);
+    </script>
+</body>
+</html>
+
 </body>
 </html>
