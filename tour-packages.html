@@ -19,6 +19,448 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       TOUR PACKAGES — Refinements + Reversed-Layout Extensions
+       Scoped to this page only.  No global styles altered.
+    ═══════════════════════════════════════════════════════════════ */
+
+    /* ── Section header polish ────────────────────────────────── */
+    .small-group-header3 {
+      border-bottom: 1px solid rgba(20,58,116,0.1);
+    }
+
+    .section-title3 h2 {
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title3 h2::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #143a74, transparent);
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ── Day card refinements ─────────────────────────────────── */
+    .card5 {
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+      transition: transform 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .card5:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 52px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+
+    .card5 img {
+      transition: transform 0.55s ease;
+      border-radius: 14px;
+    }
+
+    .card5:hover img {
+      transform: scale(1.055);
+    }
+
+    .card-overlay5 {
+      background: none;
+      padding: 16px 18px 18px;
+    }
+
+    .card-overlay5 h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 5px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 3px 12px rgba(0,0,0,0.7);
+    }
+
+    .price5 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.86rem;
+      opacity: 0.97;
+      line-height: 1.45;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 3px 12px rgba(0,0,0,0.7);
+    }
+
+    .card-hover-overlay23 {
+      border-radius: 14px;
+      padding: 22px 18px;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-hover-overlay23 h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #143a74;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1.5px solid #c9a84c;
+      line-height: 1.35;
+    }
+
+    .card-hover-overlay23 p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.72;
+      color: #2c2c2c;
+    }
+
+    /* ── Scrollbar with prev/next arrows ─────────────────────────── */
+    .carousel-controls5 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 16px;
+    }
+
+    .carousel-scrollbar5 {
+      flex: 1;
+      min-width: 0;
+      height: 6px;
+      background: #e5e5e5;
+      border-radius: 10px;
+      margin-top: 0;
+      overflow: visible;
+    }
+
+    .carousel-scrollbar-thumb5 {
+      height: 100%;
+      background: #1a1a1a;
+      border-radius: 10px;
+      width: 35%;
+      transition: width 0.15s ease, background 0.2s ease;
+    }
+
+    .carousel-scrollbar-thumb5:hover {
+      background: #000000;
+    }
+
+    .carousel-nav-btn5 {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .carousel-nav-btn5:hover {
+      transform: scale(1.2);
+    }
+
+    .carousel-nav-btn5:disabled {
+      opacity: 0.3;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* ── Main hero image polish ───────────────────────────────── */
+    .about-image2 > img {
+      border-radius: 14px;
+      box-shadow: 0 18px 52px rgba(0,0,0,0.14);
+    }
+
+    /* ── Text panel refinements ───────────────────────────────── */
+    .package-name4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #143a74;
+      border-left: 3px solid #c9a84c;
+      padding-left: 14px;
+      line-height: 1.45;
+    }
+
+    .info-title4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .package-price4 {
+      background: rgba(20,58,116,0.05);
+      border: 1px solid rgba(20,58,116,0.14);
+      border-radius: 10px;
+      padding: 13px 20px;
+      margin: 14px 0;
+      display: inline-block;
+    }
+
+    .package-price4 .price4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #143a74;
+    }
+
+    .highlights-bullets4 li,
+    .included-bullets4 li {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.97rem;
+      color: #2c2c2c;
+    }
+
+    .accommodation-text4 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.97rem;
+      color: #2c2c2c;
+    }
+
+    .package-summary4 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.06rem;
+      color: #1a1a1a;
+    }
+
+    /* ── Package 1: image + carousel bleed to the right edge
+       of the browser (touching the scrollbar) instead of stopping
+       at the .container2 max-width/padding boundary. --sbw (set via
+       JS) corrects for 100vw including the scrollbar's own width. ── */
+    .about-grid2 > .about-image2 {
+      justify-self: start;
+      width: calc(100% + 20px + max(0px, (100vw - var(--sbw, 0px) - 1200px) / 2));
+      max-width: none;
+      margin-top: 200px;
+    }
+
+    /* ── Packages 3, 5, 7: same visual styling as Package 1 (text
+       LEFT, image/cards/carousel bled to the RIGHT edge), but their
+       HTML still has .about-image2 before .about-text2 in the source
+       (left over from the old -rev structure). CSS `order` swaps
+       their visual position without touching the markup, so the same
+       column ratio + right-bleed rules as Package 1 apply correctly. */
+    .about-grid2-p37 {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .about-grid2-p37 > .about-text2 {
+      order: 1;
+    }
+
+    .about-grid2-p37 > .about-image2 {
+      order: 2;
+      justify-self: start;
+      width: calc(100% + 20px + max(0px, (100vw - var(--sbw, 0px) - 1200px) / 2));
+      max-width: none;
+      margin-top: 200px;
+    }
+
+    @media (max-width: 992px) {
+      .about-grid2-p37 {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+    }
+
+    /* ── Package 2: mirrored version of Package 1 — image/cards/
+       carousel on the LEFT, text on the RIGHT. Unlike Package 1 the
+       image keeps a reasonable margin from the browser edge instead
+       of touching it, and the two columns get extra breathing room. */
+    .about-grid2-p2 {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-grid2-p2 > .about-image2 {
+      justify-self: end;
+      width: calc(100% + 20px + max(0px, (100vw - var(--sbw, 0px) - 1200px) / 2));
+      max-width: none;
+      margin-top: 200px;
+    }
+
+    .about-grid2-p2 > .about-text2 {
+      padding-left: 24px;
+    }
+
+    /* ── Last package only: its text is short, so the absolutely-
+       positioned decorative background image (.text-bg-imager, a
+       fixed 1000px tall) bleeds past the bottom of the text column
+       and into the footer. Clip it at the column's own edge. ────── */
+    .about-grid2-p2.pkg-last > .about-text2 {
+      overflow: hidden;
+    }
+
+    @media (max-width: 992px) {
+      .about-grid2-p2 {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+    }
+
+    /* ── Reversed layout grid (images LEFT, text RIGHT) ─────── */
+    .about-grid2-rev {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .about-grid2-rev .about-image2 {
+      justify-self: start;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .about-grid2-rev .about-image2 > img {
+      width: 700px;
+      max-width: 700px;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .about-grid2-rev .about-text2 {
+      width: 100%;
+      padding-left: 32px;
+      padding-top: 30px;
+      position: relative;
+    }
+
+    .about-grid2-rev .text-bg-imager {
+      left: auto;
+      right: 20px;
+    }
+
+    /* ── New pkg header variant ───────────────────────────────── */
+    .tp-pkg-header {
+      padding: 54px 0 34px;
+      background: #eeeeee;
+      text-align: center;
+    }
+
+    .tp-pkg-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .tp-pkg-header h2::after {
+      content: '';
+      display: block;
+      width: 54px;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #143a74, transparent);
+      margin: 13px auto 0;
+      border-radius: 2px;
+    }
+
+    .tp-pkg-header p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      color: #444;
+      max-width: 680px;
+      margin: 10px auto 0;
+      line-height: 1.7;
+    }
+
+    /* ── Package badge chip ───────────────────────────────────── */
+    .tp-badge {
+      display: inline-block;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: white;
+      background: #143a74;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .tp-badge--gold { background: #c9a84c; color: #1a1a1a; }
+    .tp-badge--green { background: #1a4a2e; color: #f5f2ed; }
+    .tp-badge--slate { background: #19314e; color: #c9a84c; }
+
+    /* ── Pkg divider line ─────────────────────────────────────── */
+    .tp-pkg-divider {
+      height: 1px;
+      background-color: #eeeeee;
+      background-image: linear-gradient(to right, transparent, rgba(20,58,116,0.12), transparent);
+    }
+
+    /* ── Responsive override for reversed grid ────────────────── */
+    @media (max-width: 992px) {
+      .about-grid2-rev {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .about-grid2-rev .about-text2 {
+        padding-left: 0;
+        width: 100%;
+      }
+    }
+
+    /* ── Package grid directional reveals ─────────────────────── */
+    /* Left columns slide in from left */
+    .about-grid2 > .about-text2,
+    .about-grid2-rev > .about-image2,
+    .about-grid2-p2 > .about-image2,
+    .about-grid2-p37 > .about-text2 {
+      opacity: 0;
+      transform: translateX(-44px);
+      transition: opacity 0.82s ease, transform 0.82s ease;
+    }
+    /* Right columns slide in from right */
+    .about-grid2 > .about-image2,
+    .about-grid2-rev > .about-text2,
+    .about-grid2-p2 > .about-text2,
+    .about-grid2-p37 > .about-image2 {
+      opacity: 0;
+      transform: translateX(44px);
+      transition: opacity 0.82s ease, transform 0.82s ease;
+    }
+    /* Visible state — added by global scroll-reveal JS */
+    .about-grid2 > .about-text2.visible,
+    .about-grid2-rev > .about-image2.visible,
+    .about-grid2-p2 > .about-image2.visible,
+    .about-grid2-p37 > .about-text2.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .about-grid2 > .about-image2.visible,
+    .about-grid2-rev > .about-text2.visible,
+    .about-grid2-p2 > .about-text2.visible,
+    .about-grid2-p37 > .about-image2.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Breathing room between the last package and the footer ── */
+    .tp-footer-spacer {
+      height: 70px;
+      background: #eeeeee;
+    }
+  </style>
   </head>
 
 <body>
@@ -35,8 +477,8 @@
         <li class="nav-dropdown">
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
-        <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="tour-packages.html" style="color:#143a74; font-weight:600;">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
         <li><a href="about us.html">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
       </ul>
@@ -65,7 +507,7 @@
   <a href="index.html">Home</a>
   <a href="destinations.html">Destinations</a>
   <a href="tour-packages.html">Tour Packages</a>
-  <a href="#travel-info">Travel Info</a>
+  <a href="travel-info.html">Travel Info</a>
   <a href="about us.html">About Us</a>
   <a href="contact.html">Contacts</a>
 </div>
@@ -134,168 +576,28 @@
 <section class="small-group-header3">
   <div class="container3">
     <div class="section-title3">
-      <h2>Small Group Safaris</h2>
+      <h2>Itinerary Inspiration</h2>
       <p class="subtitle3">
-        Join a maximum of 6 travelers per jeep – more space, better wildlife sightings, 
-        and real connections with your fellow adventurers.
+        As experts in Tanzania travel and East Africa, we were born and raised within this majestic wildlife land. We will take care of all logistics, creating African adventure itineraries suitable for your bucket list dream.
+Our travel team will guide you on the best route based on your interests, travel style, season timing, and budget. Meanwhile, our accommodation picks, supported by long-time business partnerships, ensure every detail flows smoothly.Whether you are travelling as a family, on a honeymoon, celebrating something special or exploring solo, we will help  craft a safari that feels unique.
+Our African Safaris itineraries and small group tours can be booked as they are, or used as inspiration for something uniquely yours. 
+With our guidance, your safari takes shape naturally - inventing unforgettable moments every step of the way.
+      </p>
+      <h2>Experiences</h2>
+      <p class="subtitle3">
+        For 29 years, Top Nature has crafted unforgettable African Safaris experiences that can positively change lives.Our safari specialists are experts in designing safaris according to your unique preference, ensuring you get the best African Safari experience. Top Naturee Tanzania Safaris aim ensure you meet and exceed your most sought -after and long awaited African Safari experience sorrounded by your loved ones.
+
+Tanzania is a land of incredible and memorable African safaris experiences. You will find it here, whether you want wilderness adventure, relaxation, clltural experience , unique historical sites or the magical  spice experience.
+You can explore the diverse wildlife areas and landscapes on Photographic safaris, wildlife safaris, conservation-focused safaris birding trips, boating adventures, fishing and diving or hot air balloon rides.
+You can indulge in the finest comfort, brilliant Spa and wellness treatments, luxury and private safaris or romantic honeymoon safaris.
+You can explore the vibrant traditions of local people through East African Cultural experiences and enjoy the thrill as well as the challenge of walking safaris, hiking expeditions, or classic tented safaris.  You can also sleep under the stars and witness the magic of the African night sky.
+There's something special for everyone in Tanzania / East Africa. Don't miss the opportunity to discover the raw wilderness of Tanzania with Top Nature Tanzania Safaris Ltd.
       </p>
     </div>
   </div>
 </section>
 
-<!-- TEXT LEFT + IMAGE RIGHT SECTION - VERSION 2 -->
-  <section class="about-section2">
-    <div class="container2">
-      <div class="about-grid2">
-        
-        <!-- Left: Text -->
-        <div class="about-text2">
-          <h2>Serengeti Shared <span class="highlight2">Essentials!</span></h2>
-          <h2>Duration: <span class="highlight22">5 Days</span></h2>
-          <!-- REPLACE THE OLD <p> + <ul class="features-list2"> WITH THIS ENTIRE BLOCK -->
-<div class="package-details4">
-  <h3 class="package-name4">Baobabs • Ngorongoro Crater • the Great Rift Valley • the Great Migration</h3>
-  
-  <p class="package-summary4">
-    Witness the raw beauty of Tanzania’s northern circuit in intimate small groups (max 6 guests per vehicle). Ancient baobab-studded plains, the world-famous Ngorongoro Crater, and the endless Serengeti at golden hour — this is the Tanzania you’ve always imagined.
-  </p>
-
-  <!-- DETAILED HIGHLIGHTS & INCLUSIONS - ADD THIS RIGHT AFTER package-summary4 -->
-<div class="detailed-info4">
-  <h4 class="info-title4">Highlights.</h4>
-  <ul class="highlights-bullets4">
-    <li>Walk among giant Tarangire baobabs surrounded by massive elephant herds</li>
-    <li>Descend into the UNESCO-listed Ngorongoro Crater — the best place on earth to see black rhino</li>
-    <li>Sunset game drives in the Serengeti with front-row seats to the Great Migration (seasonal)</li>
-    <li>Evening campfire stories and group bonding under a blanket of stars</li>
-  </ul>
-
-  <h4 class="info-title4">Accommodation Style.</h4>
-  <p class="accommodation-text4">
-    Comfortable basic canvas tents & mid-range lodges with en-suite bathrooms — 
-    the perfect balance of adventure and relaxation.
-  </p>
-
-  <h4 class="info-title4">Includes;</h4>
-  <ul class="included-bullets4">
-    <li>2 shared game drives per day in custom 4×4 safari vehicles with pop-up roof</li>
-    <li>All park fees & crater service fee</li>
-    <li>Professional English-speaking driver-guide</li>
-    <li>Full-board meals (breakfast, lunch, dinner)</li>
-    <li>Airport transfers to/from Arusha or Kilimanjaro Airport</li>
-    <li>Unlimited drinking water in the vehicle</li>
-    <li>Expert local guides</li>
-    <li>Private 4×4 jeeps with pop-up roof</li>
-    <li>Guaranteed window seat</li>
-  </ul>
-</div>
-  <div class="package-price4">
-    <span class="price4">$1,500 to $1,200 per person</span> 
-    <span class="price-note4">(shared • max 6 guests)</span>
-  </div>
-
-  <div class="package-price4 semi-private4">
-    <span class="price4">$2,000 to $1,600 per person</span> 
-    <span class="price-note4">(semi-private • max 4 guests)</span>
-  </div>
-
-</div>
-<!-- FAINT BACKGROUND IMAGE BEHIND TEXT -->
-          <div class="text-bg-imager">
-            <img src="images/toot2.png" alt="Background decoration">
-          </div>
-          
-          <a href="#packages" class="btn-primary2">Learn More →</a>
-        </div>
-        
-                <!-- Right: Image + Carousel Below -->
-        <div class="about-image2">
-          <img src="images/pq.jpg" alt="Safari at sunset">
-
-          <!-- 5-CARD CAROUSEL POSITIONED IN THE EMPTY SPACE BELOW IMAGE -->
-          <div class="image-side-carousel5">
-            <div class="carousel-track5">
-              <div class="card5">
-    <img src="images/cardo1.jpg" alt="">
-    <div class="card-overlay5">
-      <h3>Day 1</h3>
-      <p class="price5">Arrival - Kilimanjaro - Arusha.</p>
-    </div>
-    <div class="card-hover-overlay23">
-    <h3>Day 1: Arrival</h3>
-    <p>Welcome to Tanzania!
-You will be met at Kilimanjaro International Airport (JRO) or Arusha Airport (ARK) and transferred to your comfortable hotel in Arusha city.
-Evening at leisure – meet your guide and the rest of your small group over a welcome drink and safari briefing.
-Overnight: Ilboru Safari Lodge or similar (dinner included)</p>
-  </div>
-  </div>
-              <div class="card5">
-    <img src="images/cardo3.jpg" alt="">
-    <div class="card-overlay5">
-        <h3>Day 2</h3>
-      <p class="price5">Arusha -> Tarangire National Park.</p>
-    </div>
-    <div class="card-hover-overlay23">
-      <h3>Day 2: Arusha -> Tarangire National Park - Land of Giants.</h3>
-      <p>After breakfast, depart for Tarangire (2–2.5 hr drive).
-Morning & afternoon game drives among the iconic baobab trees and some of the largest elephant herds in Africa. Tarangire is also famous for tree-climbing pythons and huge prides of lions.
-Picnic lunch inside the park. Sunset with sundowner drinks (optional).
-Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suite canvas tents/lodges with great views (full board)</p>
-    </div>
-  </div>
-              <div class="card5">
-    <img src="images/cardo2.jpg" alt="">
-    <div class="card-overlay5">
-      <h3>Day 3</h3>
-      <p class="price5">Tarangire -> Ngorongoro Crater.</p>
-    </div>
-    <div class="card-hover-overlay23">
-      <h3>Day 3: Tarangire -> Ngorongoro Crater - The Garden of Eden.</h3>
-      <p>Early breakfast, then drive to the Ngorongoro Conservation Area.
-Descend 600 m into the world-famous Ngorongoro Crater floor for a full-day game drive (with picnic lunch). This natural wonder is home to roughly 30,000 large animals, including black rhino, huge tusker elephants, and dense predator populations.
-Late afternoon ascend the crater rim.
-Overnight: Rhino Lodge or similar – cozy mid-range lodge on the crater rim (full board)</p>
-    </div>
-  </div>
-              <div class="card5">
-    <img src="images/cardo4.jpg" alt="">
-    <div class="card-overlay5">
-      <h3>Day 4</h3>
-      <p class="price5">Ngorongoro -> Central Serengeti.</p>
-    </div>
-    <div class="card-hover-overlay23">
-      <h3>Day 4: Ngorongoro -> Central Serengeti - Heart of the Wilderness.</h3>
-      <p>After breakfast, depart for Tarangire (2–2.5 hr drive).
-Morning & afternoon game drives among the iconic baobab trees and some of the largest elephant herds in Africa. Tarangire is also famous for tree-climbing pythons and huge prides of lions.
-Picnic lunch inside the park. Sunset with sundowner drinks (optional).
-Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suite canvas tents/lodges with great views (full board)</p>
-    </div>
-  </div>
-              <div class="card5">
-    <img src="images/cardo5.jpg" alt="">
-    <div class="card-overlay5">
-      <h3>Day 5</h3>
-      <p class="price5">Final Serengeti Morning Game Drive → Arusha → Departure.</p>
-    </div>
-    <div class="card-hover-overlay23">
-      <h3>Day 5: Final Serengeti Morning Game Drive → Arusha → Departure.</h3>
-      <p>After breakfast, depart for Tarangire (2–2.5 hr drive).
-Morning & afternoon game drives among the iconic baobab trees and some of the largest elephant herds in Africa. Tarangire is also famous for tree-climbing pythons and huge prides of lions.
-Picnic lunch inside the park. Sunset with sundowner drinks (optional).
-Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suite canvas tents/lodges with great views (full board)</p>
-    </div>
-  </div>
-              
-            </div>
-            
-            <div class="carousel-scrollbar5">
-    <div class="carousel-scrollbar-thumb5"></div>
-  </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="tp-footer-spacer"></div>
 
 <!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
 <footer class="site-footer">
@@ -337,11 +639,11 @@ Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suit
       <div class="footer-col">
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#lodges">Our Camps & Lodges</a></li>
-          <li><a href="#experiences">Life-Changing Moments</a></li>
-          <li><a href="#testimonials">Guest Stories</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
         </ul>
       </div>
 
@@ -349,10 +651,10 @@ Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suit
       <div class="footer-col">
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
-          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
-          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
-          <li><a href="#contact">Request a Callback</a></li>
-          <li><a href="#faq">FAQs</a></li>
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
         </ul>
       </div>
@@ -366,10 +668,10 @@ Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suit
           <button type="submit" class="btn-newsletter">Subscribe</button>
         </form>
         <div class="footer-social">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> Chat Now
           </a>
         </div>
@@ -422,10 +724,163 @@ Overnight: Lake Burunge Tented Lodge or Tarangire Safari Lodge – basic en-suit
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
       <div class="footer-copyright">
-        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
     </div>
   </div>
 </footer>
   
   <script src="script.js"></script>
+
+  <script>
+    /* ── Measure the real browser scrollbar width so the 100vw-based
+       right-edge bleed (package 1's image/carousel) lands exactly at
+       the visible viewport edge instead of overshooting under the
+       scrollbar ─────────────────────────────────────────────────── */
+    (function () {
+      function setScrollbarWidthVar() {
+        var sbw = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.setProperty('--sbw', sbw + 'px');
+      }
+      setScrollbarWidthVar();
+      window.addEventListener('resize', setScrollbarWidthVar);
+    })();
+
+    /* ── Universal carousel initialiser ──────────────────────────
+       Handles every .image-side-carousel5 on the page:
+       - Syncs scrollbar thumb position as user scrolls the track
+       - Thumb drag to scrub the carousel
+       - Click on scrollbar track to jump
+       - Prev/next arrow buttons flanking the scrollbar
+    ─────────────────────────────────────────────────────────── */
+    (function () {
+      document.querySelectorAll('.image-side-carousel5').forEach(function (carousel) {
+        var track = carousel.querySelector('.carousel-track5');
+        var bar   = carousel.querySelector('.carousel-scrollbar5');
+        var thumb = carousel.querySelector('.carousel-scrollbar-thumb5');
+        if (!track || !bar || !thumb) return;
+
+        /* Wrap the bar with prev/next arrow buttons */
+        var controls = document.createElement('div');
+        controls.className = 'carousel-controls5';
+        bar.parentNode.insertBefore(controls, bar);
+
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'carousel-nav-btn5 carousel-nav-prev5';
+        prevBtn.setAttribute('aria-label', 'Scroll left');
+        prevBtn.innerHTML = '&#10094;';
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'carousel-nav-btn5 carousel-nav-next5';
+        nextBtn.setAttribute('aria-label', 'Scroll right');
+        nextBtn.innerHTML = '&#10095;';
+
+        controls.appendChild(prevBtn);
+        controls.appendChild(bar);
+        controls.appendChild(nextBtn);
+
+        function scrollStep() {
+          var card = track.querySelector('.card5');
+          return card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+        }
+
+        function updateNavButtons() {
+          var maxScroll = track.scrollWidth - track.clientWidth;
+          prevBtn.disabled = track.scrollLeft <= 1;
+          nextBtn.disabled = track.scrollLeft >= maxScroll - 1;
+        }
+
+        prevBtn.addEventListener('click', function () {
+          track.scrollLeft -= scrollStep();
+        });
+        nextBtn.addEventListener('click', function () {
+          track.scrollLeft += scrollStep();
+        });
+
+        track.addEventListener('scroll', updateNavButtons);
+        window.addEventListener('resize', updateNavButtons);
+        updateNavButtons();
+
+        /* Recalculate thumb width so it represents viewport fraction */
+        function updateThumbSize() {
+          var ratio = track.clientWidth / track.scrollWidth;
+          thumb.style.width = Math.max(ratio * 100, 12) + '%';
+        }
+
+        function syncThumb() {
+          var maxScroll  = track.scrollWidth - track.clientWidth;
+          var maxLeft    = bar.clientWidth  - thumb.offsetWidth;
+          var scrollFrac = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
+          thumb.style.left = (scrollFrac * maxLeft) + 'px';
+        }
+
+        track.addEventListener('scroll', syncThumb);
+        window.addEventListener('resize', function () {
+          updateThumbSize();
+          syncThumb();
+        });
+        updateThumbSize();
+
+        /* Drag thumb */
+        var dragging = false, startX = 0, startLeft = 0;
+
+        thumb.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          dragging  = true;
+          startX    = e.clientX;
+          startLeft = parseFloat(thumb.style.left) || 0;
+          track.style.scrollBehavior = 'auto'; /* instant tracking while dragging */
+          document.body.style.userSelect = 'none';
+        });
+
+        document.addEventListener('mousemove', function (e) {
+          if (!dragging) return;
+          var maxLeft   = bar.clientWidth - thumb.offsetWidth;
+          var newLeft   = Math.max(0, Math.min(maxLeft, startLeft + e.clientX - startX));
+          var maxScroll = track.scrollWidth - track.clientWidth;
+          thumb.style.left  = newLeft + 'px';
+          track.scrollLeft  = maxLeft > 0 ? (newLeft / maxLeft) * maxScroll : 0;
+        });
+
+        document.addEventListener('mouseup', function () {
+          if (dragging) {
+            dragging = false;
+            track.style.scrollBehavior = '';
+            document.body.style.userSelect = '';
+          }
+        });
+
+        /* Touch drag */
+        var touchStartX = 0, touchStartLeft = 0;
+        thumb.addEventListener('touchstart', function (e) {
+          touchStartX    = e.touches[0].clientX;
+          touchStartLeft = parseFloat(thumb.style.left) || 0;
+          track.style.scrollBehavior = 'auto';
+        }, { passive: true });
+
+        thumb.addEventListener('touchmove', function (e) {
+          var maxLeft   = bar.clientWidth - thumb.offsetWidth;
+          var newLeft   = Math.max(0, Math.min(maxLeft, touchStartLeft + e.touches[0].clientX - touchStartX));
+          var maxScroll = track.scrollWidth - track.clientWidth;
+          thumb.style.left = newLeft + 'px';
+          track.scrollLeft = maxLeft > 0 ? (newLeft / maxLeft) * maxScroll : 0;
+        }, { passive: true });
+
+        thumb.addEventListener('touchend', function () {
+          track.style.scrollBehavior = '';
+        }, { passive: true });
+
+        /* Click on bar track to jump */
+        bar.addEventListener('click', function (e) {
+          if (e.target === thumb) return;
+          var rect    = bar.getBoundingClientRect();
+          var clickX  = e.clientX - rect.left - thumb.offsetWidth / 2;
+          var maxLeft = bar.clientWidth - thumb.offsetWidth;
+          var ratio   = Math.max(0, Math.min(1, clickX / maxLeft));
+          track.scrollLeft = ratio * (track.scrollWidth - track.clientWidth);
+        });
+      });
+    })();
+  </script>

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+
+<body>
+<header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+  <div class="hamburger-icon">
+    <span class="line0 line1"></span>
+    <span class="line0 line2"></span>
+    <span class="line0 line3"></span>
+  </div>
+</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+<div id="mobileMenu" class="mobile-menu">
+  <!-- Logo at Top Right -->
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+    </a>
+  </div>
+
+  <!-- Menu Items -->
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="tour-packages.html">Tour Packages</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact.html">Contacts</a>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<!-- Gombe Hero Section -->
+<section class="serengeti-hero">
+    <div class="serengeti-hero-images">
+    <img src="images/gom1.jpg" alt="Gombe Stream National Park" class="simg-1">
+  <img src="images/gom2.jpg" alt="Gombe Stream National Park" class="simg-2">
+  <img src="images/gom3.jpg" alt="Gombe Stream National Park" class="simg-3">
+  <img src="images/gom4.jpg" alt="Gombe Stream National Park" class="simg-4">
+  </div>
+  <div class="serengeti-hero-content">
+    <h1 class="serengeti-hero-title">Gombe Stream National Park</h1>
+    <p class="serengeti-hero-text">
+      Where Jane Goodall met the chimpanzees, on the shore of Lake Tanganyika.
+    </p>
+  </div>
+</section>
+
+<!-- Gombe Section -->
+<section id="gombe-section" class="serengeti-section">
+  <div class="containerr">
+    <div class="gridd">
+
+      <!-- Left Side - Text -->
+      <div class="left-sidee">
+        <h2 class="section-titlesere">Why Gombe Stream?</h2>
+
+        <div class="contentsere">
+          <p>At just 52 square kilometers, Gombe Stream is Tanzania's smallest national park — a narrow strip of steep forested hills tumbling down to the clear waters of Lake Tanganyika, the world's second-deepest and second-largest freshwater lake. There are no roads in; every visit begins with a boat ride across the lake from Kigoma.</p>
+
+          <p>Gombe's fame rests on one extraordinary story: in 1960, a young Jane Goodall arrived to study the park's chimpanzees, beginning what remains the longest continuous wildlife study in the world. Her discovery that chimps make and use tools reshaped how science understands the line between humans and animals.</p>
+
+          <p>Today, habituated chimpanzee communities still range through Gombe's forests, and trekking to find them — scrambling up steep, stream-cut valleys behind an experienced guide — remains one of the most thrilling wildlife encounters Africa has to offer.</p>
+
+          <p>Beyond the chimps, Gombe rewards travelers with red colobus and red-tailed monkeys, olive baboons troops that amble along the beach, and a lake so clear you can snorkel among hundreds of species of colorful cichlid fish found nowhere else on Earth.</p>
+        </div>
+      </div>
+
+      <!-- Right Side - Title + Images -->
+      <div class="right-sidee">
+        <h2 class="section-titlesere">Gombe Defined</h2>
+
+        <div class="images-gridd">
+  <div class="image-cardd-first">
+    <img src="images/gom5.jpg"
+         alt="Steep forested hills of Gombe Stream National Park">
+  </div>
+  <div class="image-cardd-second">
+    <img src="images/gom6.jpg"
+         alt="Chimpanzee in Gombe Stream National Park">
+  </div>
+</div>
+
+<!-- New content below the two images -->
+<div class="venture-content">
+  <h3 class="venture-title">A journey that starts on the water</h3>
+  <p class="venture-text">
+    There's no tarmac road to Gombe — only a boat crossing Lake Tanganyika from Kigoma, the shoreline rising into deep green hills as the engine cuts out and the forest sounds take over. What follows is one of the most intimate wildlife experiences in Africa: following chimpanzee trackers up steep, narrow trails to sit quietly a few meters from a wild chimp community going about its day.
+  </p>
+</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SAFARI GALLERY CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="gallery-section">
+
+  <p class="gallery-label"><span>The Gombe Gallery</span></p>
+
+  <div class="safari-reel-wrap" id="reelWrap">
+    <div class="safari-reel-track" id="reelTrack">
+
+      <div class="reel-frame">
+        <img src="images/gom13.jpg" alt="Chimpanzee trekking in Gombe Stream" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/gom8.jpg" alt="Lake Tanganyika shoreline at Gombe" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/gom9.jpg" alt="Forested valley in Gombe Stream National Park" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/gom10.jpg" alt="Red colobus monkey in the forest canopy" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/gom11.jpg" alt="Boat crossing Lake Tanganyika to Gombe" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/gom12.jpg" alt="Snorkeling among cichlid fish in Lake Tanganyika" />
+      </div>
+
+    </div><!-- /reel-track -->
+  </div><!-- /reel-wrap -->
+
+  <div class="reel-controls">
+    <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="reel-tally" id="reelTally">1 / 6</span>
+    <button class="reel-arrow" id="reelNext" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Gombe Allure Highlights -->
+<section class="serengeti-allure-section">
+  <h2 class="allure-main-title">The Gombe Allure</h2>
+
+  <div class="highlights-grid">
+
+    <!-- Card 1 -->
+    <div class="highlight-card">
+      <img src="images/gom7.jpg" alt="Chimpanzee Trekking">
+      <div class="card-content">
+        <p class="card-tag">FACE TO FACE WITH CHIMPS</p>
+        <p class="card-desc">Hike steep forest trails behind expert trackers to spend an hour with habituated wild chimpanzee communities.</p>
+        <p class="card-location">GOMBE • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="highlight-card">
+      <img src="images/gom14.jpg" alt="Jane Goodall Research Legacy">
+      <div class="card-content">
+        <p class="card-tag">SIXTY YEARS OF SCIENCE</p>
+        <p class="card-desc">Walk the same forest where Jane Goodall began her groundbreaking chimpanzee research back in 1960.</p>
+        <p class="card-location">GOMBE • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="highlight-card">
+      <img src="images/gom15.jpg" alt="Lake Tanganyika Snorkeling">
+      <div class="card-content">
+        <p class="card-tag">CRYSTAL-CLEAR WATERS</p>
+        <p class="card-desc">Snorkel or swim in Lake Tanganyika's warm, transparent water among hundreds of dazzling cichlid species.</p>
+        <p class="card-location">GOMBE • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="highlight-card">
+      <img src="images/gom16.jpg" alt="Boat Journey to Gombe">
+      <div class="card-content">
+        <p class="card-tag">NO ROADS, ONLY WATER</p>
+        <p class="card-desc">Reach the park by boat across Lake Tanganyika from Kigoma — an adventure before the adventure even begins.</p>
+        <p class="card-location">GOMBE • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="highlight-card">
+      <img src="images/gom17.jpg" alt="Primate Watching">
+      <div class="card-content">
+        <p class="card-tag">A PRIMATE-WATCHER'S DREAM</p>
+        <p class="card-desc">Beyond chimps, spot red colobus, red-tailed monkeys, and olive baboon troops throughout the forest.</p>
+        <p class="card-location">GOMBE • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Regions of Gombe Section -->
+<section class="regions-section">
+  <div class="regions-container">
+
+    <div class="regions-background">
+      <div class="region-image region-1"></div>
+      <div class="region-image region-2"></div>
+      <div class="region-image region-3"></div>
+    </div>
+
+    <div class="regions-content">
+      <h2 class="regions-title">Regions of Gombe Stream</h2>
+
+      <p class="regions-text">
+        Narrow and steep, Gombe Stream unfolds along a thin ribbon of shoreline and the forested valleys that rise sharply behind it. The <strong>Lakeshore</strong> is the park's arrival point and social hub — a strip of sandy beach and fishing villages where boats dock and baboon troops wander freely. Behind it, the <strong>Kakombe Valley</strong> is the park's most-visited interior, home to the Kasekela chimpanzee community that Jane Goodall herself first habituated, and the site of the small Jane Goodall Institute research station. Further south and north, the more remote <strong>Mitumba</strong> and <strong>Kasekela</strong> ridgelines climb toward the park's high point at Mount Nyanga, offering the steepest, quietest trekking and glimpses of red colobus troops moving through the canopy. Every route eventually drops back down to the same clear blue water the park calls home.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LODGES CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="lodgeso-section">
+
+  <div class="lodgeso-track-wrap">
+    <div class="lodgeso-track" id="lodgesTrack">
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Mbali Mbali Gombe Lodge</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge1.jpg" alt="Serengeti House" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Kasekela Luxury Tented Camp</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge2.jpg" alt="Nomad Lamai Serengeti" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Kigoma Hilltop Hotel</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge3.jpg" alt="Serengeti Bushtops Camp" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Sunset Vista Hotel</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge4.jpg" alt="Lemala Ewanjan Camp" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Lake Tanganyika Hotel</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge5.jpg" alt="Four Seasons Serengeti" />
+        </div>
+      </div>
+
+    </div><!-- /lodges-track -->
+  </div><!-- /lodges-track-wrap -->
+
+  <!-- Navigation -->
+  <div class="lodgeso-nav">
+    <button class="lodgeso-arrow" id="lodgesoPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="lodgeso-tally" id="lodgesoTally">1 of 5</span>
+    <button class="lodgeso-arrow" id="lodgesoNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<div class="new-image-section">
+    <div class="new-image-card">
+        <img src="images/db.jpg" alt="Section Background" class="new-section-image">
+        <div class="new-section-overlay"></div>
+        <div class="new-section-content">
+            <h2>Gombe is remote by design. That's the point.</h2>
+            <p>There is no way to rush Gombe — no roads, no crowds, just a boat ride, a steep trail, and the patient work of finding chimpanzees in their own forest. Most travelers pair it with nearby Mahale Mountains National Park for a dedicated Western Circuit primate safari, but even a two-night stay delivers one of the most memorable wildlife encounters anywhere in Africa.</p>
+        </div>
+    </div>
+</div>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-heading">Gombe FAQs</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do you get to Gombe Stream National Park?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>There are no roads into Gombe. Visitors fly into Kigoma and then take a boat across Lake Tanganyika, a scenic ride of roughly one to two hours depending on where you're staying.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How likely am I to see chimpanzees?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Very likely. The Kasekela chimpanzee community has been studied and habituated since the 1960s, and sighting success rates for guided treks are excellent, typically well above 90%.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How physically demanding is chimp trekking here?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Gombe's terrain is steep and can be strenuous, with narrow trails climbing quickly from the lakeshore. A reasonable level of fitness is recommended, though guides set a pace suited to the group.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Can Gombe be combined with other parks?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. Gombe is most often paired with Mahale Mountains National Park further south along Lake Tanganyika, together forming Tanzania's premier "Western Circuit" chimpanzee safari.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What is the best time of year to visit?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>The dry season from late May to October offers easier trekking conditions, though chimps can be visited year-round. The wet season brings lush scenery but slipperier trails.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg"
+       alt="World Travel Awards 2025 Winner"
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

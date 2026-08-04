@@ -31,12 +31,12 @@
     <nav class="nav-menu">
       <!-- Desktop Menu -->
       <ul class="desktop-menu">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" style="color:#143a74; font-weight:600;">Home</a></li>
         <li class="nav-dropdown">
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
         <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
         <li><a href="about us.html">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
       </ul>
@@ -65,7 +65,7 @@
   <a href="index.html">Home</a>
   <a href="destinations.html">Destinations</a>
   <a href="tour-packages.html">Tour Packages</a>
-  <a href="#travel-info">Travel Info</a>
+  <a href="travel-info.html">Travel Info</a>
   <a href="about us.html">About Us</a>
   <a href="contact.html">Contacts</a>
 </div>
@@ -118,9 +118,11 @@
 <!-- FULL-SCREEN BACKGROUND VIDEO -->
 <section class="hero-video" id="home">
   <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
-    <source src="video/video.mp4" type="video/mp4">
+    <source src="video/uni.mp4" type="video/mp4" media="(max-width: 768px)">
+    <source src="video/home.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
+</section>
 
   <!-- HERO OVERLAY TEXT -->
   <div class="hero-overlay">
@@ -128,7 +130,7 @@
       <span class="hero-line1">Tanzania Safari Crafted,</span>
       <span class="hero-line2">With 30 Years of Expertise.</span>
     </h1>
-    <a href="travel info.html" class="btn-primary">Visit Tanzania<i class="fa-solid fa-chevron-right"></i></a>
+    <a href="destinations.html" class="btn-primary">Visit Tanzania<i class="fa-solid fa-chevron-right"></i></a>
   </div>
 </section>
 
@@ -186,13 +188,36 @@
                 <li><a href="tarangire.html">Tarangire National Park</a></li>
                 <li><a href="manyara.html">Lake Manyara</a></li>
               </ul>
-              <a href="#book" class="btn-small">Explore</a>
+              <a href="northern-circuit.html" class="btn-small">Explore</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- CARD 2: SOUTHERN CIRCUIT -->
+      <!-- CARD 2: MOUNT KILIMANJARO -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-image" style="background-image: url('images/kilimanjaro.jpg');"></div>
+            <div class="card-overlay">
+              <h3>Mount Kilimanjaro</h3>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-image" style="background-image: url('images/zanzibar1.jpg');"></div>
+            <div class="back-content">
+              <h3 class="back-heading">Mount Kilimanjaro</h3>
+              <ul class="back-list">
+                <li><a href="zanzibar.html">Zanzibar & Coast</a></li>
+                <li><a href="cultural.html">Cultural & Community Tours</a></li>
+              </ul>
+              <a href="kilimanjaro-circuit.html" class="btn-small">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: SOUTHERN CIRCUIT -->
       <div class="flip-card">
         <div class="flip-card-inner">
           <div class="flip-card-front">
@@ -210,30 +235,7 @@
                 <li><a href="nyerere.html">Nyerere National Park (Selous)</a></li>
                 <li><a href="mikumi.html">Mikumi</a></li>
               </ul>
-              <a href="#book" class="btn-small">Explore</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3: MOUNT KILIMANJARO -->
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <div class="card-image" style="background-image: url('images/kilimanjaro.jpg');"></div>
-            <div class="card-overlay">
-              <h3>Mount Kilimanjaro</h3>
-            </div>
-          </div>
-          <div class="flip-card-back">
-            <div class="card-image" style="background-image: url('images/zanzibar1.jpg');"></div>
-            <div class="back-content">
-              <h3 class="back-heading">Mount Kilimanjaro</h3>
-              <ul class="back-list">
-                <li><a href="zanzibar.html">Zanzibar & Coast</a></li>
-                <li><a href="cultural.html">Cultural & Community Tours</a></li>
-              </ul>
-              <a href="#book" class="btn-small">Explore</a>
+              <a href="southern-circuit.html" class="btn-small">Explore</a>
             </div>
           </div>
         </div>
@@ -256,7 +258,7 @@
                 <li><a href="mahale.html">Mahale Mountains (Chimps)</a></li>
                 <li><a href="katavi.html">Katavi National Park</a></li>
               </ul>
-              <a href="#book" class="btn-small">Explore</a>
+              <a href="western.html" class="btn-small">Explore</a>
             </div>
           </div>
         </div>
@@ -267,7 +269,7 @@
 </section>
 
 <!-- TESTIMONIALS SLIDER SECTION -->
-<section class="testimonials-slider-section">
+<section class="testimonials-slider-section" id="testimonials">
   <div class="container">
     <h2 class="section-heading1">Real Stories From Fellow Travelers</h2>
     <p class="section-subtitle1">"Epic Safaris Timeless Tales!"</p>
@@ -280,10 +282,10 @@
         <div class="testimonial-slide">
           <div class="testimonial-card">
             <div class="testimonial-quote">
-              <p>“Adam didn’t just guide us — he <strong>unlocked the soul of the Serengeti</strong>. The leopard at dawn, the lion cubs playing, the way he knew every bird call… I cried when we left.”</p>
+              <p>“Adam was remarkable from the first minute he greeted me at the airstrip until our final good-bye at the airport. He is an incredible man and guide. He truly loves what he does and wants to share his country, people and animals with you, for you to enjoy and understand their way of life. You won't be disappointed with your trip. First class company.”</p>
             </div>
             <div class="testimonial-author">
-              <strong>Sarah & James M.</strong> — <em>Honeymoon, Oct 2025</em>
+              <strong>L. Thompson.</strong>
             </div>
             <div class="testimonial-stars">★★★★★</div>
           </div>
@@ -293,10 +295,10 @@
         <div class="testimonial-slide">
           <div class="testimonial-card">
             <div class="testimonial-quote">
-              <p>“We’ve done safaris in 5 countries. <strong>Nothing compares to Top Nature</strong>. Private vehicle, no crowds, champagne at sunset over the Crater. We’re already planning our return.”</p>
+              <p>“I am an amateur photographer and Adam's ability to anticipate, read and interpret a setting gave us great insights into the behavior and traits of the animals, and, thousands of great photos. He does not rely on the CB radios other safari companies are using to find animals. We saw ALL the animals including a short glimpse of a rare Black Rhino.”</p>
             </div>
             <div class="testimonial-author">
-              <strong>The Thompson Family</strong> — <em>Multi-Gen Trip, Sept 2025</em>
+              <strong>Rita J.</strong>
             </div>
             <div class="testimonial-stars">★★★★★</div>
           </div>
@@ -306,10 +308,10 @@
         <div class="testimonial-slide">
           <div class="testimonial-card">
             <div class="testimonial-quote">
-              <p>“I proposed under the Milky Way in the Serengeti. Adam arranged everything — rose petals, Maasai choir, hot air balloon at dawn. <strong>She said yes. Best moment of my life.</strong>”</p>
+              <p>“Adam really worked hard to make sure our experience was perfect and that we saw as much as possible. His expertise on all aspects of the safari experience was truly impressive and we learned so much about the wildlife, plants, insects and environment. We asked a lot of questions and enjoyed quite a few interesting discussions about Tanzanian history and politics.”</p>
             </div>
             <div class="testimonial-author">
-              <strong>Michael R.</strong> — <em>Proposal Safari, Aug 2025</em>
+              <strong>AN.</strong>
             </div>
             <div class="testimonial-stars">★★★★★</div>
           </div>
@@ -319,10 +321,10 @@
         <div class="testimonial-slide">
           <div class="testimonial-card">
             <div class="testimonial-quote">
-              <p>“Our guide spotted a rhino at 200 meters — before anyone else. <strong>That’s the difference with Top Nature</strong>. Not luck. Mastery.”</p>
+              <p>“We took a (pretty last minute) boys trip to Tanzania to go on safari with Adam and Msafiri at Top Nature. These guys handle everything so we were able to kick back and enjoy this wonderfully curated 8-day journey through the savannah.”</p>
             </div>
             <div class="testimonial-author">
-              <strong>Dr. Elena K.</strong> — <em>Wildlife Photographer, July 2025</em>
+              <strong>Andrew L.</strong>
             </div>
             <div class="testimonial-stars">★★★★★</div>
           </div>
@@ -332,10 +334,10 @@
         <div class="testimonial-slide">
           <div class="testimonial-card">
             <div class="testimonial-quote">
-              <p>“I traveled solo. Felt safer than at home. Adam became my brother. <strong>I left Tanzania with a family</strong>.”</p>
+              <p>“It is our great pleasure to recommend Adam Meshallu  as a Safari guide and his company Top Nature Tanzania Safaris. We recently completed a 2 week safari and had a wonderful time! Adam was amazing with his knowledge of all the wildlife and was able to get us very close to  all the Big 5 and many other animals as well.”</p>
             </div>
             <div class="testimonial-author">
-              <strong>Lisa Chen</strong> — <em>Solo Adventure, June 2025</em>
+              <strong>Glenn & Marci B.</strong>
             </div>
             <div class="testimonial-stars">★★★★★</div>
           </div>
@@ -345,42 +347,35 @@
         <div class="testimonial-slide">
           <div class="testimonial-card">
             <div class="testimonial-quote">
-              <p>“My 8-year-old saw her first elephant. She hasn’t stopped talking about it. <strong>Top Nature gave her a childhood memory for life.</strong>”</p>
+              <p>“Asante Sana for the most marvelous experience and most magical trip I've ever had! Your staff were amazing and took such great care of us, and they really had our best interests at heart. Our safari guides/drivers were the very very best, and how lucky we were to have been chaperoned by them.”</p>
             </div>
             <div class="testimonial-author">
-              <strong>The Patel Family</strong> — <em>Family Safari, May 2025</em>
+              <strong>Robin W.</strong>
             </div>
             <div class="testimonial-stars">★★★★★</div>
           </div>
         </div>
 
       </div>
+    </div>
 
-      <!-- ARROW CONTROLS -->
+    <!-- ARROW CONTROLS -->
+    <div class="lodgeso-nav">
       <button class="slider-prev" aria-label="Previous testimonial">
         <i class="fa-solid fa-chevron-left"></i>
       </button>
+      <span class="lodgeso-tally" id="testimonialTally">1 of 6</span>
       <button class="slider-next" aria-label="Next testimonial">
         <i class="fa-solid fa-chevron-right"></i>
       </button>
-
-      <!-- DOTS -->
-      <div class="slider-dots">
-        <span class="dot active" data-slide="0"></span>
-        <span class="dot" data-slide="1"></span>
-        <span class="dot" data-slide="2"></span>
-        <span class="dot" data-slide="3"></span>
-        <span class="dot" data-slide="4"></span>
-        <span class="dot" data-slide="5"></span>
-      </div>
     </div>
 
     <!-- TRIPADVISOR BADGE -->
-    <div class="testimonial-badge">
+    <a class="testimonial-badge" href="https://www.tripadvisor.com/Attraction_Review-g297913-d28023865-Reviews-Top_Nature_Tanzania_Safaris-Arusha_Arusha_Region.html" target="_blank" rel="noopener noreferrer">
       <p>Ranked <strong>Among the Top Safari Operator in Tanzania</strong> on TripAdvisor</p>
       <div class="badge-stars">★★★★★ <span>Reviews</span></div>
       <img src="https://cdn.trustindex.io/assets/platform/Tripadvisor/logo.svg" alt="TripAdvisor" class="badge-logo">
-    </div>
+    </a>
   </div>
 </section>
 
@@ -393,50 +388,50 @@
 
       <h2 class="impact-heading">Our Impact !</h2>
       <p class="impact-subtitle">
-        Every journey with us supports Tanzania’s people, wildlife, and future.
+        Every journey with us supports Tanzania’s people, wildlife, and future. Protecting tomorrow’s wilderness today.
       </p>
 
       <div class="impact-grid">
         <!-- ITEM 1 -->
         <div class="impact-item">
-          <div class="impact-number">$142,500</div>
-          <div class="impact-text">Donated to wildlife conservation in 2024</div>
+          <div class="impact-number">20%</div>
+          <div class="impact-text">Revenue Stays in Local Communities</div>
         </div>
 
         <!-- ITEM 2 -->
         <div class="impact-item">
-          <div class="impact-number">15,300+</div>
-          <div class="impact-text">Trees planted in Kilimanjaro region</div>
+          <div class="impact-number">1m+ Kilometers</div>
+          <div class="impact-text">Remote wilderness explored with zero trace left behind</div>
         </div>
 
         <!-- ITEM 3 -->
         <div class="impact-item">
-          <div class="impact-number">250+</div>
+          <div class="impact-number">25+</div>
           <div class="impact-text">Full-time jobs created for locals</div>
         </div>
 
         <!-- ITEM 4 -->
         <div class="impact-item">
-          <div class="impact-number">48</div>
-          <div class="impact-text">Children sponsored for education</div>
+          <div class="impact-number">133</div>
+          <div class="impact-text">Students outfitted with new desks, stationary, sports gear, and solar power</div>
         </div>
 
         <!-- ITEM 5 -->
         <div class="impact-item">
-          <div class="impact-number">400+</div>
-          <div class="impact-text">Tonnes of carbon offset annually</div>
+          <div class="impact-number">100%</div>
+          <div class="impact-text">plastic recycling safaris achieved across all tracks</div>
         </div>
 
         <!-- ITEM 6 -->
         <div class="impact-item">
-          <div class="impact-number">$1.2M+</div>
-          <div class="impact-text">Paid in annual taxes to Tanzania</div>
+          <div class="impact-number">100%</div>
+          <div class="impact-text">Local, Fair-Trade Certified Guides & Staff</div>
         </div>
 
         <!-- ITEM 7 -->
         <div class="impact-item">
-          <div class="impact-number">48%</div>
-          <div class="impact-text">Of our team are women</div>
+          <div class="impact-number">648</div>
+          <div class="impact-text">Trees planted in Tanzania</div>
         </div>
       </div>
 
@@ -491,7 +486,7 @@
     </div>
 
     <div class="why-cta">
-      <a href="#contact" class="btn-primary">Speak to a Safari Specialist</a>
+      <a href="contact.html" class="btn-primary">Speak to a Safari Specialist</a>
     </div>
   </div>
 </section>
@@ -510,7 +505,7 @@
     <div class="lodges-horizontal">
 
       <!-- LEFT: TEXT -->
-      <div class="lodges-text">
+      <div class="lodges-text reveal--left">
         <h2 class="section-heading">Our Camps & Lodges</h2>
         <p class="section-subtitle">
           A front-row seat to Africa’s wild heart. Intimate, soulful, and built to leave the land untouched.
@@ -518,27 +513,27 @@
       </div>
 
       <!-- RIGHT: HORIZONTAL SCROLL CONTAINER -->
-      <div class="lodges-scroll-container">
+      <div class="lodges-scroll-container reveal--right">
         <div class="lodges-track">
 
           <!-- Lodge Card 1 -->
           <div class="lodge-card">
             <div class="lodge-image">
-              <img src="images/l1.jpg" alt="Serengeti Safari Camp" loading="lazy">
+              <img src="images/l1.jpg" alt="Siringit Migration Camp" loading="lazy">
             </div>
-            <h3>Serengeti Safari Camp</h3>
+            <h3>Siringit Migration Camp</h3>
             <p>Migration Magic</p>
-            <a href="#book" class="btn-small1">Explore</a>
+            <a href="camps-lodges.html" class="btn-small1">Explore</a>
           </div>
 
           <!-- Lodge Card 2 -->
           <div class="lodge-card">
             <div class="lodge-image">
-              <img src="images/l2.jpg" alt="Kuro Tarangire" loading="lazy">
+              <img src="images/l2.jpg" alt="Tarangire Tree Tops" loading="lazy">
             </div>
-            <h3>Kuro Tarangire</h3>
+            <h3>Tarangire Tree Tops</h3>
             <p>Baobab Kingdom</p>
-            <a href="#book" class="btn-small1">Explore</a>
+            <a href="camps-lodges.html" class="btn-small1">Explore</a>
           </div>
 
           <!-- Lodge Card 3 -->
@@ -548,17 +543,17 @@
             </div>
             <h3>Chada Katavi</h3>
             <p>Wild & Remote</p>
-            <a href="#book" class="btn-small1">Explore</a>
+            <a href="camps-lodges.html" class="btn-small1">Explore</a>
           </div>
 
           <!-- Lodge Card 4 -->
           <div class="lodge-card">
             <div class="lodge-image">
-              <img src="images/l4.jpg" alt="Greystoke Mahale" loading="lazy">
+              <img src="images/l4.jpg" alt="Swala Camp" loading="lazy">
             </div>
-            <h3>Greystoke Mahale</h3>
-            <p>Chimpanzee Forest</p>
-            <a href="#book" class="btn-small1">Explore</a>
+            <h3>Swala Camp</h3>
+            <p>savannah special</p>
+            <a href="camps-lodges.html" class="btn-small1">Explore</a>
           </div>
 
         </div>
@@ -569,11 +564,11 @@
 </section>
 
 <!-- LIFE-CHANGING MOMENTS SECTION -->
-<section class="experiences-hero">
+<section class="experiences-hero" id="experiences">
   <div class="experiences-hero-inner">
 
     <!-- LEFT: IMAGES -->
-    <div class="moment-images">
+    <div class="moment-images reveal--left">
       <div class="moment-image-container moment-image-1">
         <img src="images/bm.jpg" alt="Safari Moment" class="moment-hero-img">
       </div>
@@ -588,7 +583,7 @@
     </div>
 
     <!-- RIGHT: TEXT -->
-    <div class="moment-text-container">
+    <div class="moment-text-container reveal--right">
       <h1 class="moment-title">Life-Changing Moments.</h1>
       <p class="moment-subtitle">Embark on Journeys that Rewrite your Story.</p>
       
@@ -600,10 +595,82 @@
       </p>
 
       <div class="moment-cta-wrapper">
-        <a href="#contact" class="btn-moment">Begin Your Journey</a>
+        <a href="contact.html" class="btn-moment">Begin Your Journey</a>
       </div>
     </div>
 
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <h2 class="faq-heading">Safari Planning FAQs</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          When is the best time to see the Great Migration?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Because the migration is a continuous, year-round loop driven by rainfall, where you need to be depends entirely on the month. The iconic river crossings (over the Mara and Grumeti rivers) usually happen from July to October in the Northern Serengeti. If travelers want to see the calving season—where thousands of wildebeest are born daily—they should visit the Southern plains between January and March.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Is it better to fly in or drive to the Serengeti?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>It depends on budget and time:</p>
+          <ul>
+            <li><strong>Driving (Drive-in):</strong> Usually starts from Arusha, stopping at the Ngorongoro Crater or Lake Manyara along the way. It takes about 7 to 8 hours to reach the Serengeti directly, but it is highly scenic and cost-effective for groups.</li>
+            <li><strong>Flying (Fly-in):</strong> Travelers can fly directly from Arusha or Kilimanjaro International Airport (JRO) to airstrips inside the park (like Seronera or Kogatende) in under 2 hours. It saves massive amounts of travel time but increases the overall itinerary cost.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What is the difference between a luxury lodge and a luxury tented camp?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <ul>
+            <li><strong>Luxury Lodges:</strong> These are permanent structures built from stone and wood, featuring solid walls, traditional hotel amenities, expansive main buildings, and often infinity pools overlooking the plains.</li>
+            <li><strong>Luxury Tented Camps:</strong> These are large, canvas structures built on raised wooden platforms. Don't let the word "tent" fool clients—they feature king-sized beds, running hot water, flush toilets, and polished wood floors. They offer a much more immersive "in the wild" experience where you can hear the sounds of the bush at night.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What health precautions and vaccinations do I need?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>The two major considerations for Tanzania are:</p>
+          <ul>
+            <li><strong>Malaria:</strong> The Serengeti is a malaria-risk zone, so travelers are highly advised to take prescription anti-malarial prophylactics and apply insect repellent containing DEET.</li>
+            <li><strong>Yellow Fever:</strong> A Yellow Fever vaccination certificate is mandatory if entering Tanzania from a country with risk of yellow fever transmission (including layovers lasting longer than 12 hours).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What should I pack, and are there luggage restrictions?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Light, breathable clothing in neutral tones (khaki, olive, beige, brown) is essential to blend in with the environment and avoid attracting insects (bright blue and black attract tsetse flies).</p>
+          <p>More importantly, if travelers are taking domestic bush planes between camps, they are strictly limited to <strong>15 kg (33 lbs)</strong> of luggage, and it must be packed in <strong>soft-sided duffel bags</strong> because hard suitcases cannot fit into the small aircraft cargo holds.</p>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
 
@@ -651,7 +718,7 @@
           <li><a href="#lodges">Our Camps & Lodges</a></li>
           <li><a href="#experiences">Life-Changing Moments</a></li>
           <li><a href="#testimonials">Guest Stories</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="about us.html">About Us</a></li>
         </ul>
       </div>
 
@@ -659,9 +726,9 @@
       <div class="footer-col">
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
-          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
-          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
-          <li><a href="#contact">Request a Callback</a></li>
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
           <li><a href="#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
         </ul>
@@ -676,10 +743,10 @@
           <button type="submit" class="btn-newsletter">Subscribe</button>
         </form>
         <div class="footer-social">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> Chat Now
           </a>
         </div>
@@ -732,7 +799,7 @@
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
       <div class="footer-copyright">
-        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
     </div>
   </div>
@@ -924,7 +991,7 @@
             </div>
 
             <div class="modal-body" id="formContainer">
-                <form id="leadForm" action="https://formsubmit.co/deneen@topnaturesafaris.com" method="POST">
+                <form id="leadForm" action="https://formsubmit.co/Deneen@TopNatureSafaris.com" method="POST">
                     <input type="hidden" name="_subject" value="New Itinerary Request">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">

@@ -4,6 +4,7 @@ html, body {
   padding: 0;
   width: 100%;
   overflow-x: hidden;   /* Prevents any horizontal scroll/white gap */
+  font-family: "Quicksand", sans-serif;
 }
 
 /* Header Container */
@@ -842,12 +843,21 @@ html, body {
 }
 
 .testimonial-badge {
+  display: block;
   margin: 60px auto 40px;
   max-width: 400px;
   padding: 20px;
   background: white;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.testimonial-badge:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
 }
 
 .testimonial-badge p {
@@ -1013,18 +1023,6 @@ html, body {
   .testimonial-card {
     padding: 30px 25px;
   }
-  .slider-prev,
-  .slider-next {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-  .slider-prev {
-    left: 10px;
-  }
-  .slider-next {
-    right: 10px;
-  }
 }
 
 /* Mobile adjustments for headings */
@@ -1047,31 +1045,27 @@ html, body {
 }
 
 .slider-prev, .slider-next {
-   position: absolute;
-   top: 50%;
-   transform: translateY(-50%);
-   z-index: 300;
-   pointer-events: auto;
-   background: rgba(108, 182, 211, 0.4);
-   color: white;
-   border: none;
-   width: 52px;
-   height: 52px;
+   background: transparent;
+   color: #555;
+   border: 1px solid #aaa;
+   width: 36px;
+   height: 36px;
    border-radius: 50%;
-   font-size: 20px;
+   font-size: 14px;
    cursor: pointer;
    display: flex;
    align-items: center;
    justify-content: center;
-   box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+   transition: border-color 0.2s, transform 0.2s;
 }
 
-.slider-prev { left: 15px; }
-.slider-next { right: 15px; }
-
 .slider-prev:hover, .slider-next:hover {
-    background: rgba(3, 75, 104, 0.3);
-    transform: translateY(-50%) scale(1.1);
+    border-color: #143a74;
+    transform: scale(1.08);
+}
+
+.slider-prev:active, .slider-next:active {
+    transform: scale(0.95);
 }
 
 .slider-track {
@@ -1244,7 +1238,7 @@ html, body {
   display: block;
   width: 80px;
   height: 2px;
-  background: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
   margin: 20px auto;
   border-radius: 1px;
 }
@@ -1384,7 +1378,10 @@ html, body {
 
 .lodges-scroll-container {
   flex: 1;
+  min-width: 0;                   /* allow the flex item to shrink below its content width */
   overflow-x: auto;
+  overflow-y: hidden;             /* horizontal only — never scroll this box vertically */
+  scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: #161616 #e5e5e5;
@@ -1415,7 +1412,6 @@ html, body {
   display: flex;
   gap: 28px;
   padding: 10px 10px 30px 10px;   /* extra bottom padding for scrollbar */
-  scroll-snap-type: x mandatory;
   width: max-content;
 }
 
@@ -1435,6 +1431,7 @@ html, body {
 .lodge-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  cursor: pointer;
 }
 
 .lodge-image {
@@ -1494,16 +1491,22 @@ html, body {
 @media (max-width: 1024px) {
   .lodges-horizontal {
     flex-direction: column;
+    align-items: stretch;   /* otherwise the scroll container sizes to its track and never scrolls */
     gap: 50px;
   }
-  
+
   .lodges-text {
     position: static;
     flex: none;
     text-align: center;
     width: 100%;
   }
-  
+
+  .lodges-scroll-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .lodge-card {
     flex: 0 0 300px;
     min-width: 300px;
@@ -1720,7 +1723,7 @@ html, body {
   content: '';
   width: 40px;
   height: 2px;
-  background: #2e8b57;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
   display: block;
   margin-top: 10px;
 }
@@ -2038,18 +2041,18 @@ html, body {
 }
 
 .logo-samsung {
-  width: 55px !important;
-  height: 30px !important;
+  width: 50px !important;
+  height: 50px !important;
 }
 
 .logo-microsoft {
-  width: 45px !important;
-  height: 45px !important;
+  width: 70px !important;
+  height: 70px !important;
 }
 
 .logo-airbnb {
-  width: 40px !important;
-  height: 40px !important;
+  width: 55px !important;
+  height: 55px !important;
 }
 
 /* ====================== MOVED AWARDS TEXT BESIDE LOGO ====================== */
@@ -2876,7 +2879,9 @@ html, body {
 .about-image2 {
   position: relative;
   justify-self: end;
-  width: 70%; /* adjust this to control how far right it sits */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .container2 {
@@ -2895,7 +2900,9 @@ html, body {
 /* Left Side - Text */
 .about-text2 {
   position: relative;
-  width: 400%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .about-text2 h2 {
@@ -2976,8 +2983,8 @@ html, body {
 
 .text-bg-imager {
   position: absolute;
-  top: 180px;
-  left: 10px;
+  top: 160px;
+  left: 0px;
   opacity: 0.3;
   z-index: 1;
   pointer-events: none;
@@ -3014,21 +3021,26 @@ html, body {
 }
 
 .about-image2 > img {
-  width: 700px;
+  width: 100%;
+  max-width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   display: block;
 }
 
 /* Carousel */
 .image-side-carousel5 {
-  margin-top: 30px;
+  margin-top: 14px;
   position: relative;
 }
 
 .carousel-track5 {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
+  padding-top: 16px;
   overflow: hidden;
   scroll-behavior: smooth;
 }
@@ -3040,17 +3052,23 @@ html, body {
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   position: relative;
+  cursor: pointer;
 }
 
 .card5 img {
   width: 100%;
-  height: 180px;
+  height: 270px;
   object-fit: cover;
+  display: block;
 }
 
 .card-overlay5 {
-  padding: 12px 15px;
-  background: rgba(0, 0, 0, 0.75);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 15px 16px;
+  background: none;
   color: white;
   text-align: center;
 }
@@ -3058,11 +3076,13 @@ html, body {
 .card-overlay5 h3 {
   margin: 0 0 5px;
   font-size: 1.1rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.65);
 }
 
 .price5 {
   font-size: 0.95rem;
-  opacity: 0.9;
+  opacity: 0.95;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.65);
 }
 
 .card-hover-overlay23 {
@@ -3107,8 +3127,11 @@ html, body {
 }
 .carousel-track5 {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
+  padding-top: 16px;
   overflow-x: scroll;
+  overflow-y: hidden;    /* horizontal only — never scroll this box vertically */
   scroll-behavior: smooth;
   scrollbar-width: none; /* hide native scrollbar on Firefox */
   -ms-overflow-style: none; /* hide on IE */
@@ -3125,8 +3148,8 @@ html, body {
 
 .carousel-scrollbar5 {
   width: 100%;
-  height: 6px;
-  background: #e0e0e0;
+  height: 8px;
+  background: #e5e5e5; /* match lodges track */
   border-radius: 10px;
   margin-top: 16px;
   position: relative;
@@ -3139,9 +3162,13 @@ html, body {
   left: 0;
   height: 100%;
   width: 40%;
-  background: #1a3c34;
+  background: #143a74; /* match lodges thumb */
   border-radius: 10px;
   cursor: grab;
+}
+
+.carousel-scrollbar-thumb5:hover {
+  background: #1e5a9e; /* lodges thumb hover */
 }
 
 /* ====================== ABOUT SECTION ====================== */
@@ -3267,8 +3294,17 @@ html, body {
 /* ── Image + Text side by side ── */
 .story-content {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 60px;
+}
+
+/* ── Left column: image grid + bottom image, stacked ── */
+.story-image-column {
+  flex: 1.5;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* ── 3 column image grid ── */
@@ -3276,10 +3312,19 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0px;
-  flex: 1.5;
-  min-width: 0;
   font-weight: 600;
   transition: all 0.3s ease;
+  border: 4px solid rgb(43, 43, 43);
+}
+
+/* ── Bottom image — same width/frame as the grid; fixed height, bottom-aligned with the text column via space-between on .story-image-column ── */
+.story-bottom-image {
+  width: 100%;
+  flex: 0 0 auto;
+  height: 380px;
+  margin-top: 40px;
+  object-fit: cover;
+  display: block;
   border: 4px solid rgb(43, 43, 43);
 }
 
@@ -3336,7 +3381,7 @@ html, body {
     flex-direction: column;
   }
 
-  .story-image-grid {
+  .story-image-column {
     width: 95vw; /* almost full screen width */
     flex: none;
     margin: 0 0 -10px -33px;
@@ -3345,6 +3390,13 @@ html, body {
   .story-image-grid img {
     height: 240px !important; /* increase image height on mobile */
     margin-top: 0 !important;
+  }
+
+  .story-bottom-image {
+    flex: none;
+    width: 100%;
+    height: 240px;
+    margin-top: 20px;
   }
 }
 
@@ -3379,17 +3431,17 @@ html, body {
   margin: 0 auto 60px;
 }
 
-/* Carousel Wrapper */
 .team-carousel-wrapper {
   position: relative;
-  overflow: hidden;
-  padding: 0 60px;
+  overflow: visible;          /* Must be visible so carousel-arrow scale hover isn't cut */
+  padding: 0 10px;
 }
 
 /* Carousel Track */
 .team-carousel {
   display: flex;
   gap: 30px;
+  overflow: hidden;           /* Clips off-screen cards as the track translates */
   transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -3404,6 +3456,7 @@ html, body {
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .team-card-overlay {
@@ -3466,7 +3519,7 @@ html, body {
 }
 
 @media (max-width: 768px) {
-  .team-carousel-wrapper { padding: 0 45px; }
+  .team-carousel-wrapper { padding: 0 8px; }
   .team-card { min-width: 280px; height: 420px; }
 }
 
@@ -3969,7 +4022,7 @@ html, body {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(10, 30, 10, 0.45);
+  background: rgba(10, 30, 10, 0.048);
   z-index: 1;
 }
 
@@ -4272,8 +4325,9 @@ html, body {
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  width: 800px;      
+  width: 800px;
   height: 480px;
+  cursor: pointer;
 }
 
 .reel-frame.active {
@@ -4297,14 +4351,15 @@ html, body {
   justify-content: center;
   gap: 32px;
   margin-top: 36px;
+  padding: 6px 0;       /* gives scale(1.08) hover room so next section doesn't paint over the bottom */
 }
 
 .reel-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 36px;
+  height: 36px;
   border: 1px solid rgba(180, 148, 80, 0.4);
   border-radius: 50%;
   background: transparent;
@@ -4323,8 +4378,8 @@ html, body {
 .reel-arrow:active { transform: scale(0.96); }
 
 .reel-arrow svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.6;
@@ -4369,12 +4424,15 @@ html, body {
   transform: translateX(-50%);
   width: 60px;
   height: 2px;
-  background: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
 }
 
-.safari-reel-wrap,
+.safari-reel-wrap {
+  overflow: hidden;           /* Clips the sliding reel track */
+}
+
 .gallery-section {
-  overflow: hidden;           /* Prevents unwanted scrollbars */
+  overflow: visible;          /* Must be visible so reel-arrow scale hover isn't cut */
 }
 
 .reel-arrow {
@@ -4479,7 +4537,7 @@ html, body {
   transform: translateX(-50%);
   width: 60px;
   height: 2px;
-  background: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
 }
 
 .regions-section {
@@ -4565,7 +4623,7 @@ html, body {
   position: absolute;
   width: 80px;
   height: 3px;
-  background-color: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
   top: 65px;
   left: 50%;
   transform: translateX(-50%);
@@ -4616,6 +4674,9 @@ html, body {
   width: 25%;          /* 4 cards visible at once */
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 /* Top white label box */
@@ -4719,3 +4780,488 @@ html, body {
   min-width: 50px;
   text-align: center;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL SCROLL-REVEAL  —  matches explore page style
+   .reveal        = fade + slide up
+   .reveal--left  = fade + slide in from left
+   .reveal--right = fade + slide in from right
+   .visible       = added by JS when element enters viewport
+═══════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal--left {
+  opacity: 0;
+  transform: translateX(-44px);
+  transition: opacity 0.82s ease, transform 0.82s ease;
+}
+.reveal--right {
+  opacity: 0;
+  transform: translateX(44px);
+  transition: opacity 0.82s ease, transform 0.82s ease;
+}
+.reveal--left.visible,
+.reveal--right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal--delay-1 { transition-delay: 0.13s; }
+.reveal--delay-2 { transition-delay: 0.26s; }
+.reveal--delay-3 { transition-delay: 0.40s; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPREHENSIVE MOBILE RESPONSIVENESS
+   Covers all pages sharing styles.css
+   992px = tablet  |  768px = mobile  |  480px = small phone
+════════════════════════════════════════════════════════════════════ */
+
+/* ─── 992px: Tablets ─────────────────────────────────────────────── */
+@media (max-width: 992px) {
+
+  /* Reel gallery frames */
+  .reel-frame { width: 88vw; height: 54vw; max-height: 460px; }
+
+  /* Lodgeso – 2 cards visible */
+  .lodgeo-card { flex: 0 0 46%; }
+
+  /* Experiences hero: stack vertically */
+  .experiences-hero-inner { flex-direction: column; gap: 0; }
+  .moment-images { height: 400px; min-width: unset; width: 100%; }
+  .moment-text-container { min-width: unset; width: 100%; padding: 48px 32px; }
+
+  /* Tour packages: about-text2 width hack fix */
+  .about-text2 { width: 100% !important; }
+  .about-image2 > img { width: 100% !important; max-width: 100% !important; }
+
+  /* Directional reveals → vertical when stacked */
+  .reveal--left,
+  .reveal--right {
+    transform: translateY(40px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal--left.visible,
+  .reveal--right.visible { opacity: 1; transform: translateY(0); }
+
+  /* Tour packages directional reveals → vertical when stacked */
+  .about-grid2 > .about-text2,
+  .about-grid2 > .about-image2,
+  .about-grid2-rev > .about-image2,
+  .about-grid2-rev > .about-text2 {
+    transform: translateY(40px) !important;
+    transition: opacity 0.75s ease, transform 0.75s ease !important;
+  }
+  .about-grid2 > .about-text2.visible,
+  .about-grid2 > .about-image2.visible,
+  .about-grid2-rev > .about-image2.visible,
+  .about-grid2-rev > .about-text2.visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* ─── 768px: Mobile phones ───────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Prevent any section from creating horizontal scroll */
+  section, .container, .container2, .container3 {
+    /* clip (not hidden) so the vertical axis stays `visible` —
+       `overflow-x: hidden` forces overflow-y to compute to `auto`,
+       which makes each section its own vertical scroll container */
+    overflow-x: clip;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ── Containers ── */
+  .container  { padding: 0 16px; }
+  .container2 { padding: 0 16px; }
+  .container3 { padding: 0 16px; }
+
+  /* ── Section headings / typography ── */
+  .section-title    { font-size: 1.8rem; }
+  .section-heading  { font-size: 1.7rem; }
+  .section-heading1 { font-size: 1.5rem; }
+  .section-subtitle,
+  .section-subtitle1 { font-size: 0.95rem; }
+  .moment-title     { font-size: 2rem; }
+  .impact-number    { font-size: 2.4rem; }
+  .allure-main-title { font-size: 1.75rem; }
+  .regions-title    { font-size: 1.7rem; }
+  .regions-text     { font-size: 0.95rem; }
+  .gallery-label span { font-size: 1.65rem; }
+  .gallery-label    { margin-bottom: 28px; }
+
+  /* ── Destination cards: 2 columns ── */
+  .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+  /* ── Why us: 2 columns ── */
+  .why-us-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* ── Impact numbers ── */
+  .impact-number { font-size: 2.4rem; }
+
+  /* ── Gallery / Reel carousel ── */
+  .reel-frame { width: 80vw; height: 52vw; max-height: 320px; }
+  .safari-reel-track { margin-left: 0 !important; gap: 10px; padding: 0 5vw; }
+
+  /* ── Serengeti destination hero ── */
+  .serengeti-hero { height: auto; min-height: 440px; }
+  .serengeti-hero-images { opacity: 0.85; }
+  .serengeti-hero-content { width: 100%; padding: 40px 20px; }
+  .serengeti-hero-text { font-size: 1.5rem; max-width: 100%; }
+  /* Three-image layout on mobile: hide simg-4, flex fills the gap proportionally */
+  .simg-4 { display: none; }
+  .simg-1 { flex: 40; width: auto; margin-left: 0; }
+  .simg-2 { flex: 30; width: auto; }
+  .simg-3 { flex: 20; width: auto; }
+  .serengeti-section { padding: 48px 0; overflow-x: clip; }
+  .containerr { max-width: 100%; box-sizing: border-box; padding: 0 22px; overflow-x: clip; }
+  .gridd { max-width: 100%; box-sizing: border-box; }
+  .left-sidee, .right-sidee { max-width: 100%; overflow: hidden; }
+  .section-titlesere { font-size: 2.2rem !important; text-align: center; }
+  .contentsere { padding: 0; }
+  .contentsere p { font-size: 1rem; line-height: 1.75; }
+
+  /* ── Circular image grid (destination pages) ── */
+  .images-gridd { grid-template-columns: 1fr; justify-items: center; gap: 24px; padding: 0 12px; }
+  .image-cardd-first  { width: min(300px, 78vw); margin: 0 auto; }
+  .image-cardd-second { 
+  width: min(240px, 70vw) !important; 
+  height: min(240px, 70vw) !important; 
+  margin: 0 auto !important; 
+}
+  .image-cardd-second img { width: 100% !important; height: 100% !important; }
+
+  /* ── Highlights grid (Serengeti Allure section) ── */
+  .serengeti-allure-section { padding: 56px 16px 36px; }
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    margin: 0 auto;
+    gap: 20px;
+  }
+  .highlight-card { flex-direction: column; }
+  .highlight-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 12px 12px 0 0;
+  }
+  .card-content { padding: 20px 18px; }
+
+  /* ── Regions section (destination background images) ── */
+  .regions-section { padding: 50px 16px; overflow: hidden; }
+  .regions-container { min-height: auto; padding: 40px 0; }
+  .regions-background { display: none; }
+  .regions-content  { position: relative; max-width: 100%; }
+
+  /* ── Tour packages ── */
+  .about-text2 {
+    width: 100% !important;
+    padding: 24px 16px !important;
+  }
+  .about-image2 > img {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .text-bg-imager { display: none; }
+  .about-section2 { padding: 32px 0; }
+  .package-details4 { font-size: 0.95rem; }
+  .package-name4 { font-size: 1rem; }
+  .package-price4 { display: block; }
+
+  /* ── Tour package page headers ── */
+  .tp-pkg-header { padding: 36px 16px 22px; }
+  .tp-pkg-header h2 { font-size: 1.7rem; }
+  .tp-pkg-header p  { font-size: 0.92rem; }
+  .small-group-header3 { padding: 36px 16px 22px; }
+  .section-title3 h2 { font-size: 1.7rem; }
+
+  /* ── Day cards carousel ── */
+  .card5 { min-width: 240px; }
+  .card5 img { height: 150px; }
+
+  /* ── Lodgeso horizontal scroll (destination pages) ── */
+  .lodgeo-card  { flex: 0 0 100%; }
+  .lodgeo-name  { font-size: 1.2rem; }
+  .lodgeso-section { padding: 0 0 36px; }
+  
+  /* ── Experiences hero ── */
+  .experiences-hero-inner { flex-direction: column; gap: 0; }
+  .moment-images { height: 340px; min-width: unset; width: 100%; }
+  .moment-text-container { width: 100%; padding: 36px 20px; }
+  .moment-body { font-size: 0.95rem; }
+
+  /* ── Footer — see dedicated mobile block below ── */
+
+  /* ── Remove stagger delays on mobile (all load together when scrolled) ── */
+  .reveal--delay-1,
+  .reveal--delay-2,
+  .reveal--delay-3 { transition-delay: 0s; }
+}
+
+/* ─── 480px: Small phones ────────────────────────────────────────── */
+@media (max-width: 480px) {
+
+  /* ── Typography ── */
+  .section-title     { font-size: 1.5rem; }
+  .section-heading   { font-size: 1.45rem; }
+  .section-heading1  { font-size: 1.3rem; }
+  .moment-title      { font-size: 1.65rem; }
+  .allure-main-title { font-size: 1.4rem; }
+  .regions-title     { font-size: 1.35rem; }
+  .gallery-label span { font-size: 1.3rem; }
+  .tp-pkg-header h2  { font-size: 1.4rem; }
+  .section-title3 h2 { font-size: 1.4rem; }
+  .impact-number     { font-size: 2rem; }
+  .serengeti-hero-text { font-size: 1.25rem; }
+
+  /* ── Gallery reel ── */
+  .reel-frame { width: 85vw; height: 56vw; }
+
+  /* ── Grids → 1 column ── */
+  .cards-grid  { grid-template-columns: 1fr; }
+  .why-us-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  /* ── Highlight card image ── */
+  .highlight-card img { height: 180px; }
+  .card-content { padding: 18px 14px; }
+
+  /* ── Lodgeso ── */
+  .lodgeo-card { flex: 0 0 100%; }
+
+  /* ── Moment images ── */
+  .moment-images { height: 260px; }
+
+  /* ── Tour packages ── */
+  .tp-pkg-header { padding: 28px 14px 18px; }
+  .about-section2 { padding: 20px 0; }
+  .tp-pkg-header h2 { font-size: 1.35rem; }
+}
+
+/* ─── FOOTER MOBILE REDESIGN ───────────────────────────────────────
+   Brand    → full-width row 1 (centred)
+   Explore + Connect → side-by-side row 2
+   Newsletter → full-width row 3 (centred)
+   Partners + Copyright → below grid
+────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  .site-footer { padding: 44px 0 16px; }
+
+  /* Remove the left margin that looks off in a single column */
+  .site-footer .container { margin-left: 0; margin-right: 0; padding: 0 18px; }
+
+  /* 2-column grid — brand & newsletter will span both cols */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+
+  /* ── Brand block: full width, centred ── */
+  .footer-col.footer-brand {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 0 12px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 0;
+  }
+  .footer-brand-inner { justify-content: center; margin-bottom: 12px; }
+  .footer-tagline { font-size: 0.9rem; margin-bottom: 16px; }
+  .footer-awards { justify-content: center; margin-bottom: 0; }
+
+  /* ── Explore + Connect: side by side ── */
+  .footer-grid > .footer-col:nth-child(2) {
+    padding: 24px 12px 24px 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer-grid > .footer-col:nth-child(3) {
+    padding: 24px 4px 24px 16px;
+  }
+  .footer-col h3.footer-heading { font-size: 0.9rem; margin-bottom: 12px; }
+  .footer-links li { margin-bottom: 7px; }
+  .footer-links a { font-size: 0.82rem; }
+
+  /* ── Newsletter block: full width, centred ── */
+  .footer-col.footer-newsletter {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 24px 12px 8px;
+    text-align: center;
+  }
+  .newsletter-text { font-size: 0.88rem; margin-bottom: 12px; }
+  .newsletter-form {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .newsletter-form input {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .btn-newsletter {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .footer-social {
+    justify-content: center;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .whatsapp-cta { margin-top: 4px; }
+
+  /* ── Partners ── */
+  .footer-partners {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 22px 0 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .partners-text { white-space: normal; font-size: 0.82rem; }
+  .partners-logos { justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .logo-wrapper { width: 56px; height: 56px; }
+
+  /* ── Copyright bar ── */
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    padding-top: 16px;
+  }
+  .footer-copyright {
+    margin-left: 0;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL-TO-TOP BUTTON
+═══════════════════════════════════════════════════════════ */
+#scrollTopBtn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(20, 58, 116, 0.85);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 400;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+#scrollTopBtn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#scrollTopBtn:hover {
+  background: #143a74;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  #scrollTopBtn {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  /* Sit above the mobile "Plan Your Safari" sticky CTA bar (circuit pages)
+     so the two floating elements never overlap/block each other. */
+  .cp-sticky-cta ~ #scrollTopBtn {
+    bottom: 84px;
+  }
+}
+
+.cl-editorial {
+  position: relative;
+  overflow: hidden;
+}
+
+.cl-editorial__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.cl-editorial__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. Ensure the track container enables horizontal scrolling and doesn't wrap */
+.team-carousel {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* Smooth swiping on iOS */
+  gap: 20px;                         /* Space between cards */
+  padding: 10px 5px 20px 5px;        /* Keeps card shadows visible */
+  width: 100%;
+}
+
+/* Optional: Clean, modern scrollbar styling */
+.team-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.team-carousel::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+/* 2. Fix the individual cards so they never shrink */
+.team-card {
+  flex: 0 0 320px !important;  /* CRITICAL: Prevents cards from shrinking */
+  max-width: 320px;            /* Fixed width for desktop */
+  box-sizing: border-box;
+}
+
+/* Mobile responsive sizing */
+@media (max-width: 768px) {
+  .team-card {
+    flex: 0 0 85% !important;  /* Takes 85% of mobile screen width */
+    max-width: 85%;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-card h3 {
+    font-size: 1.1rem !important; /* E.g., 16px or 17px equivalent */
+  }
+}
+

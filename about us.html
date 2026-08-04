@@ -36,8 +36,8 @@
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
         <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="#travel-info">Travel Info</a></li>
-        <li><a href="about us.html">About Us</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html" style="color:#143a74; font-weight:600;">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
       </ul>
       
@@ -65,7 +65,7 @@
   <a href="index.html">Home</a>
   <a href="destinations.html">Destinations</a>
   <a href="tour-packages.html">Tour Packages</a>
-  <a href="#travel-info">Travel Info</a>
+  <a href="travel-info.html">Travel Info</a>
   <a href="about us.html">About Us</a>
   <a href="contact.html">Contacts</a>
 </div>
@@ -148,18 +148,21 @@ Welcome to Tanzania.</p>
         <h2 class="story-title">Our Story</h2>
 
         <div class="story-content">
-            <!-- 3×3 Image Grid -->
-            <div class="story-image-grid">
-                <img src="images/st1.jpg" alt="Our Story 1">
-                <img src="images/st2.jpg" alt="Our Story 2">
-                <img src="images/st3.jpg" alt="Our Story 3">
-                <img src="images/st4.jpg" alt="Our Story 4">
-                <img src="images/st5.jpg" alt="Our Story 5">
-                <img src="images/st6.jpg" alt="Our Story 6">
-                <img src="images/st7.jpg" alt="Our Story 7">
-                <img src="images/st8.jpg" alt="Our Story 8">
-                <img src="images/st9.jpg" alt="Our Story 9">
-            </div>
+            <!-- 3×3 Image Grid + bottom image, stacked in one column -->
+            <div class="story-image-column">
+                <div class="story-image-grid">
+                    <img src="images/st1.jpg" alt="Our Story 1">
+                    <img src="images/st2.jpg" alt="Our Story 2">
+                    <img src="images/st3.jpg" alt="Our Story 3">
+                    <img src="images/st4.jpg" alt="Our Story 4">
+                    <img src="images/st5.jpg" alt="Our Story 5">
+                    <img src="images/st6.jpg" alt="Our Story 6">
+                    <img src="images/st7.jpg" alt="Our Story 7">
+                    <img src="images/st8.jpg" alt="Our Story 8">
+                    <img src="images/st9.jpg" alt="Our Story 9">
+                </div>
+                <img src="images/top15.jpg" alt="Our Story" class="story-bottom-image">
+            </div> 
 
             <!-- Text beside the grid (on desktop) -->
             <div class="story-text">
@@ -188,21 +191,10 @@ Welcome to Tanzania.</p>
     </p>
 
     <div class="team-carousel-wrapper">
-      <!-- Left Arrow -->
-      <button class="carousel-arrow carousel-arrow-left" aria-label="Previous">
-        <i class="fas fa-chevron-left"></i>
-      </button>
-
-      <!-- Right Arrow -->
-      <button class="carousel-arrow carousel-arrow-right" aria-label="Next">
-        <i class="fas fa-chevron-right"></i>
-      </button>
-
       <!-- Carousel Track -->
       <div class="team-carousel" id="teamCarousel">
-        <!-- 3 FULL SETS = 15 cards → true infinite loop both directions -->
-        <!-- SET 1 -->
-<div class="team-card" style="background-image: url('images/ad1.jpg');">
+<div class="team-card">
+  <img src="images/ad1.jpg" alt="Learning Beyond Borders" class="team-card-img">
   <div class="team-card-overlay"></div>
   <div class="team-card-content">
     <h3>Learning Beyond Borders</h3>
@@ -210,7 +202,8 @@ Welcome to Tanzania.</p>
   </div>
 </div>
 
-<div class="team-card" style="background-image: url('images/ad2.jpg');">
+<div class="team-card">
+  <img src="images/ad2.jpg" alt="Giving Back to Our Communities" class="team-card-img">
   <div class="team-card-overlay"></div>
   <div class="team-card-content">
     <h3>Giving Back to Our Communities</h3>
@@ -218,7 +211,8 @@ Welcome to Tanzania.</p>
   </div>
 </div>
 
-<div class="team-card" style="background-image: url('images/ad3.jpg');">
+<div class="team-card">
+  <img src="images/ad3.jpg" alt="Champions of Conservation" class="team-card-img">
   <div class="team-card-overlay"></div>
   <div class="team-card-content">
     <h3>Champions of Conservation</h3>
@@ -226,7 +220,8 @@ Welcome to Tanzania.</p>
   </div>
 </div>
 
-<div class="team-card" style="background-image: url('images/ad4.jpg');">
+<div class="team-card">
+  <img src="images/ad4.jpg" alt="Inclusive Journeys for All" class="team-card-img">
   <div class="team-card-overlay"></div>
   <div class="team-card-content">
     <h3>Inclusive Journeys for All</h3>
@@ -234,89 +229,8 @@ Welcome to Tanzania.</p>
   </div>
 </div>
 
-<div class="team-card" style="background-image: url('images/ad6.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>The Art of Luxury Safari</h3>
-    <p class="role">Step into the extraordinary. Our luxury safaris redefine exclusivity — blending elegant accommodations, expert-guided adventures, and seamless logistics for a truly effortless experience. With private vehicles, premium lodges, and personalized touches, we create safaris that go beyond luxury — they’re unforgettable stories of Africa, told your way.</p>
-  </div>
-</div>
-
-<!-- SET 2 (exact duplicate for infinite loop) -->
-<div class="team-card" style="background-image: url('images/ad1.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Learning Beyond Borders</h3>
-    <p class="role">At Top Nature Tanzania Safaris, we proudly collaborate with universities and institutions around the world to create transformative educational experiences. From field research to cultural immersion and conservation learning, our programs bridge academics with the wild heart of Africa — inspiring the next generation of global thinkers and explorers.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad2.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Giving Back to Our Communities</h3>
-    <p class="role">We believe true travel leaves a positive footprint. Our team supports local communities through charity initiatives that provide basic needs for orphans, along with school supplies and sports materials for children. Every safari booked contributes to brighter futures and stronger local foundations.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad3.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Champions of Conservation</h3>
-    <p class="role">Protecting nature is at the core of who we are. From our sustainable practices on safari to community outreach, we advocate for preserving Tanzania’s natural heritage. Our founder, Adam, even shared this vision in a U.S. high school talk — inspiring young minds to value and protect the planet we all share.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad4.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Inclusive Journeys for All</h3>
-    <p class="role">Everyone deserves to experience the magic of Tanzania. We offer personalized services for travelers with disabilities, ensuring every comfort, accessibility need, and special requirement is thoughtfully arranged. With care, flexibility, and genuine hospitality, we make the wilderness welcoming to everyone.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad6.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>The Art of Luxury Safari</h3>
-    <p class="role">Step into the extraordinary. Our luxury safaris redefine exclusivity — blending elegant accommodations, expert-guided adventures, and seamless logistics for a truly effortless experience. With private vehicles, premium lodges, and personalized touches, we create safaris that go beyond luxury — they’re unforgettable stories of Africa, told your way.</p>
-  </div>
-</div>
-
-<!-- SET 3 (exact duplicate again — makes infinite loop perfect) -->
-<div class="team-card" style="background-image: url('images/ad1.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Learning Beyond Borders</h3>
-    <p class="role">At Top Nature Tanzania Safaris, we proudly collaborate with universities and institutions around the world to create transformative educational experiences. From field research to cultural immersion and conservation learning, our programs bridge academics with the wild heart of Africa — inspiring the next generation of global thinkers and explorers.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad2.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Giving Back to Our Communities</h3>
-    <p class="role">We believe true travel leaves a positive footprint. Our team supports local communities through charity initiatives that provide basic needs for orphans, along with school supplies and sports materials for children. Every safari booked contributes to brighter futures and stronger local foundations.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad3.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Champions of Conservation</h3>
-    <p class="role">Protecting nature is at the core of who we are. From our sustainable practices on safari to community outreach, we advocate for preserving Tanzania’s natural heritage. Our founder, Adam, even shared this vision in a U.S. high school talk — inspiring young minds to value and protect the planet we all share.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad4.jpg');">
-  <div class="team-card-overlay"></div>
-  <div class="team-card-content">
-    <h3>Inclusive Journeys for All</h3>
-    <p class="role">Everyone deserves to experience the magic of Tanzania. We offer personalized services for travelers with disabilities, ensuring every comfort, accessibility need, and special requirement is thoughtfully arranged. With care, flexibility, and genuine hospitality, we make the wilderness welcoming to everyone.</p>
-  </div>
-</div>
-
-<div class="team-card" style="background-image: url('images/ad6.jpg');">
+<div class="team-card">
+  <img src="images/ad6.jpg" alt="The Art of Luxury Safari" class="team-card-img">
   <div class="team-card-overlay"></div>
   <div class="team-card-content">
     <h3>The Art of Luxury Safari</h3>
@@ -367,11 +281,11 @@ Welcome to Tanzania.</p>
       <div class="footer-col">
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#lodges">Our Camps & Lodges</a></li>
-          <li><a href="#experiences">Life-Changing Moments</a></li>
-          <li><a href="#testimonials">Guest Stories</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
         </ul>
       </div>
 
@@ -379,10 +293,10 @@ Welcome to Tanzania.</p>
       <div class="footer-col">
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
-          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
-          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
-          <li><a href="#contact">Request a Callback</a></li>
-          <li><a href="#faq">FAQs</a></li>
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
         </ul>
       </div>
@@ -396,10 +310,10 @@ Welcome to Tanzania.</p>
           <button type="submit" class="btn-newsletter">Subscribe</button>
         </form>
         <div class="footer-social">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> Chat Now
           </a>
         </div>
@@ -452,7 +366,7 @@ Welcome to Tanzania.</p>
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
       <div class="footer-copyright">
-        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
     </div>
   </div>

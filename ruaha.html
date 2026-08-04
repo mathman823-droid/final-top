@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <title>Ruaha National Park - Top Nature Tanzania Safaris</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- CSS -->
@@ -12,63 +12,58 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
-  </head>
+</head>
 
 <body>
 <header>
   <div class="header-container">
     <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
     </a>
 
     <nav class="nav-menu">
-      <!-- Desktop Menu -->
       <ul class="desktop-menu">
         <li><a href="index.html">Home</a></li>
         <li class="nav-dropdown">
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
         <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
         <li><a href="about us.html">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
       </ul>
-      
 
       <button id="hamburgerBtn" class="hamburger-btn">
-  <div class="hamburger-icon">
-    <span class="line0 line1"></span>
-    <span class="line0 line2"></span>
-    <span class="line0 line3"></span>
-  </div>
-</button>
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
     </nav>
   </div>
 
-  <!-- Mobile Navigation Menu with Logo at Top Right -->
-<div id="mobileMenu" class="mobile-menu">
-  <!-- Logo at Top Right -->
-  <div class="mobile-menu-header">
-    <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
-    </a>
+  <!-- Mobile Navigation Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+      </a>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
   </div>
-
-  <!-- Menu Items -->
-  <a href="index.html">Home</a>
-  <a href="destinations.html">Destinations</a>
-  <a href="tour-packages.html">Tour Packages</a>
-  <a href="#travel-info">Travel Info</a>
-  <a href="about us.html">About Us</a>
-  <a href="contact.html">Contacts</a>
-</div>
 
   <!-- Overlay -->
   <div id="overlay" class="overlay"></div>
@@ -89,7 +84,6 @@
       mobileMenu.classList.toggle('open');
       overlay.classList.toggle('show');
 
-      // 🔥 This is the important part - completely lock the page
       if (isOpen) {
         document.body.style.overflow = 'hidden';
         document.body.style.position = 'fixed';
@@ -114,107 +108,101 @@
   });
 </script>
 
-<!-- Serengeti Hero Section -->
+<!-- Ruaha Hero Section -->
 <section class="serengeti-hero">
-    <div class="serengeti-hero-images">
-    <img src="images/sere.jpg" alt="Serengeti" class="simg-1">
-  <img src="images/sere3.jpg" alt="Serengeti" class="simg-2">
-  <img src="images/sere6.jpg" alt="Serengeti" class="simg-3">
-  <img src="images/sere5.jpg" alt="Serengeti" class="simg-4">
+  <div class="serengeti-hero-images">
+    <img src="images/r1.jpg" alt="Ruaha National Park" class="simg-1">
+    <img src="images/r2.jpg" alt="Ruaha elephants" class="simg-2">
+    <img src="images/r3.jpg" alt="Ruaha landscape" class="simg-3">
+    <img src="images/r4.jpg" alt="Ruaha wildlife" class="simg-4">
   </div>
   <div class="serengeti-hero-content">
-    <h1 class="serengeti-hero-title">The Serengeti National Park</h1>
+    <h1 class="serengeti-hero-title">Ruaha National Park</h1>
     <p class="serengeti-hero-text">
-      The stage for nature’s grandest spectacle.
+      Tanzania's largest park — raw, wild, and magnificently untouched.
     </p>
   </div>
 </section>
 
-<!-- Serengeti Section -->
+<!-- Ruaha Main Section -->
 <section id="serengeti-section" class="serengeti-section">
   <div class="containerr">
     <div class="gridd">
 
       <!-- Left Side - Text -->
       <div class="left-sidee">
-        <h2 class="section-titlesere">Why the Serengeti?</h2>
-        
+        <h2 class="section-titlesere">Why Ruaha?</h2>
+
         <div class="contentsere">
-          <p>The name ‘Serengeti’ comes from the Maasai language and appropriately means an ‘extended place’. With an area of 12,950 square kilometers, roughly as big as Northern Ireland, it lies between the shores of Lake Victoria in the west, Lake Eyasi in the south, and the Great Rift Valley to the east. As such, it offers the most complex and least disturbed ecosystem on earth.</p>
-          
-          <p>Serengeti National Park is undoubtedly the best-known wildlife sanctuary in the world, unequaled for its natural beauty and scientific value. With more than two million wildebeest, half a million Thomson’s gazelle, and a quarter of a million zebra, it has the greatest concentration of plains game in Africa.</p>
-          
-          <p>Explore the Serengeti, a vast and pristine ecosystem that plays host to the Great Migration, one of the seven wonders of the natural world. Witness millions of wildebeest, zebra, and other magnificent species as they traverse the plains and brave the shores of the Mara River.</p>
-          
-          <p>Even when the migration is quiet the Serengeti has the most spectacular game viewing in Africa, with golden-maned lions, herds of buffalo, smaller groups of elephant and giraffe and thousands upon thousands of eland, topi, kongoni, impala, Grant’s gazelle, and specialty bird varieties.</p>
+          <p>Ruaha National Park is Tanzania's largest national park, covering more than 20,000 square kilometres of remote, rugged wilderness in the heart of the country. Its very size guarantees the kind of solitude that has become increasingly rare in African safari destinations — vast bush stretches where you may spend an entire game drive without seeing another vehicle.</p>
+
+          <p>The park is named after the Great Ruaha River, which flows along its southern border and acts as a vital lifeline for the extraordinary concentrations of wildlife that gather on its banks during the dry season. Here, enormous elephant herds — some of the largest surviving populations in East Africa — come to drink alongside hippos, crocodiles, and buffalo in dramatic, photogenic scenes.</p>
+
+          <p>Ruaha is renowned for its exceptional big cat sightings. The park holds one of Africa's highest densities of lions, including several exceptionally large prides, as well as healthy populations of leopards and cheetahs. Wild dogs, one of Africa's most endangered predators, are regularly seen in Ruaha — a rare privilege at any safari destination.</p>
+
+          <p>Beyond the mammals, Ruaha is a birdwatcher's paradise, with over 570 recorded species including the striking Ruaha red-billed hornbill, found nowhere else on earth. The park's landscape shifts dramatically — from open savanna and miombo woodland to rocky escarpments and riverine forest — creating a layered, ever-changing backdrop for every game drive.</p>
         </div>
       </div>
 
       <!-- Right Side - Title + Images -->
       <div class="right-sidee">
-        <h2 class="section-titlesere">The Serengeti Defined</h2>
-        
-        <div class="images-gridd">
-  <div class="image-cardd-first">
-    <img src="images/sere7.jpg" 
-         alt="Serengeti vast plains with acacia trees">
-  </div>
-  <div class="image-cardd-second">
-    <img src="images/africa.jpg" 
-         alt="Wildebeest crossing Mara River - Great Migration">
-  </div>
-</div>
+        <h2 class="section-titlesere">Ruaha Defined</h2>
 
-<!-- New content below the two images -->
-<div class="venture-content">
-  <h3 class="venture-title">Venture into the endless plains</h3>
-  <p class="venture-text">
-    The transition from Arusha to the wild happens in moments. Small planes skip across the sky, dropping you directly onto remote western runways like Grumeti. Below, the urban bustle dissolves into a living tapestry of acacia trees and migrating herds—a vivid reminder that here, the journey itself is the opening act. Experience the Serengeti by arriving through tailored sensory and cinematic perspectives, shifting from the urban landscape to the raw, breathing plains of Tanzania.
-  </p>
-</div>
+        <div class="images-gridd">
+          <div class="image-cardd-first">
+            <img src="images/r5.jpg" alt="Ruaha elephants at the river">
+          </div>
+          <div class="image-cardd-second">
+            <img src="images/r6.jpg" alt="Lions at Ruaha National Park">
+          </div>
+        </div>
+
+        <div class="venture-content">
+          <h3 class="venture-title">Step into Africa's untamed heartland</h3>
+          <p class="venture-text">
+            The journey to Ruaha itself signals a departure from the ordinary. Whether you fly low over the baobab-studded plains into Msembe airstrip or drive through hours of wild miombo woodland, the sense of true remoteness builds steadily. Once inside, the sheer scale of the park rewards the adventurous traveller with an intimacy rarely found elsewhere — a private Africa, where wildlife encounters feel personal, unscripted, and deeply unforgettable.
+          </p>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     SAFARI GALLERY CAROUSEL SECTION
-═══════════════════════════════════════ -->
+<!-- Ruaha Gallery Carousel -->
 <section class="gallery-section">
 
-  <p class="gallery-label"><span>The Serengeti Gallery</span></p>
+  <p class="gallery-label"><span>The Ruaha Gallery</span></p>
 
   <div class="safari-reel-wrap" id="reelWrap">
     <div class="safari-reel-track" id="reelTrack">
 
       <div class="reel-frame">
-        <img src="images/nes1.jpg" alt="Serengeti plains" />
-
+        <img src="images/r7.jpg" alt="Ruaha plains" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes2.jpg" alt="Wildebeest migration" />
+        <img src="images/r8.jpg" alt="Ruaha elephants" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes3.jpg" alt="Golden hour Serengeti" />
+        <img src="images/r9.jpg" alt="Ruaha lions" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes4.jpg" alt="Savanna landscape" />
+        <img src="images/r10.jpg" alt="Ruaha river" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes5.jpg" alt="Aerial view Serengeti" />
+        <img src="images/r11.jpg" alt="Ruaha baobab trees" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes6.jpg" alt="African wildlife" />
+        <img src="images/r12.jpg" alt="Ruaha wild dogs" />
       </div>
 
-    </div><!-- /reel-track -->
-  </div><!-- /reel-wrap -->
+    </div>
+  </div>
 
   <div class="reel-controls">
     <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
@@ -227,63 +215,63 @@
   </div>
 </section>
 
-<!-- Serengeti Allure Highlights -->
+<!-- Ruaha Allure Highlights -->
 <section class="serengeti-allure-section">
-  <h2 class="allure-main-title">The Serengeti Allure</h2>
-  
+  <h2 class="allure-main-title">The Ruaha Allure</h2>
+
   <div class="highlights-grid">
 
     <!-- Card 1 -->
     <div class="highlight-card">
-      <img src="images/balloon.jpg" alt="Hot Air Balloon Safari">
+      <img src="images/r13.jpg" alt="Elephant Herds at Ruaha">
       <div class="card-content">
-        <p class="card-tag">ICONIC SERENGETI EXPERIENCE</p>
-        <p class="card-desc">Drift silently over the vast golden plains as the sun rises, watching herds awaken below.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">ICONIC RUAHA EXPERIENCE</p>
+        <p class="card-desc">Watch vast elephant herds converge on the Great Ruaha River at dusk — a spectacle of raw, unfiltered Africa.</p>
+        <p class="card-location">RUAHA • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 2 -->
     <div class="highlight-card">
-      <img src="images/migration.jpg" alt="Great Migration">
+      <img src="images/r14.jpg" alt="Big Cat Country">
       <div class="card-content">
-        <p class="card-tag">NATURAL WONDER</p>
-        <p class="card-desc">Follow the greatest wildlife spectacle on earth — millions of wildebeest and zebra on their epic journey.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">BIG CAT COUNTRY</p>
+        <p class="card-desc">One of Africa's highest lion densities, alongside leopards, cheetahs, and the rare and elusive wild dog.</p>
+        <p class="card-location">RUAHA • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 3 -->
     <div class="highlight-card">
-      <img src="images/walking.jpg" alt="Guided Walking Safari">
+      <img src="images/r15.jpg" alt="Walking Safari Ruaha">
       <div class="card-content">
-        <p class="card-tag">INTIMATE & IMMERSIVE</p>
-        <p class="card-desc">Walk through the wild with expert guides discovering the smaller wonders of the Serengeti.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">WALKING SAFARIS</p>
+        <p class="card-desc">Explore the wilderness on foot with expert armed rangers — encounter tracks, insects, and the bush up close.</p>
+        <p class="card-location">RUAHA • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 4 -->
     <div class="highlight-card">
-      <img src="images/drive1.jpg" alt="Night Game Drive">
+      <img src="images/r16.jpg" alt="Birdwatching Ruaha">
       <div class="card-content">
-        <p class="card-tag">AFTER DARK ADVENTURE</p>
-        <p class="card-desc">Spot lions, leopards and other nocturnal creatures under a star-filled sky with powerful spotlights.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">BIRDWATCHER'S PARADISE</p>
+        <p class="card-desc">Over 570 species including the endemic Ruaha red-billed hornbill, raptors, and brilliant bee-eaters.</p>
+        <p class="card-location">RUAHA • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 5 -->
     <div class="highlight-card">
-      <img src="images/sundowner.jpg" alt="Bush Dining & Sundowners">
+      <img src="images/r17.jpg" alt="Night Game Drives Ruaha">
       <div class="card-content">
-        <p class="card-tag">UNFORGETTABLE MOMENTS</p>
-        <p class="card-desc">Enjoy exquisite cuisine and cocktails in the heart of the bush as the African sky turns golden.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">NIGHT GAME DRIVES</p>
+        <p class="card-desc">Discover a hidden nocturnal world — genets, civets, and lions on the prowl under a cathedral of stars.</p>
+        <p class="card-location">RUAHA • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
@@ -291,10 +279,10 @@
   </div>
 </section>
 
-<!-- Regions of the Serengeti Section -->
+<!-- Regions of Ruaha Section -->
 <section class="regions-section">
   <div class="regions-container">
-    
+
     <div class="regions-background">
       <div class="region-image region-1"></div>
       <div class="region-image region-2"></div>
@@ -302,19 +290,17 @@
     </div>
 
     <div class="regions-content">
-      <h2 class="regions-title">Regions of the Serengeti</h2>
-      
+      <h2 class="regions-title">Zones of Ruaha</h2>
+
       <p class="regions-text">
-        The Serengeti is a vast, dynamic ecosystem divided into four distinct regions, each offering its own unique wildlife spectacle and dramatic terrain. The <strong>Central Seronera</strong> acts as the park's primal heart, a big-cat capital providing legendary, year-round predator sightings amidst iconic acacia plains. To the north, the <strong>Northern Frontier</strong> serves as a remote, high-stakes stage where the Great Migration braves treacherous river crossings over the Mara River from July to October. Southward, the <strong>Southern Cradle</strong> transforms into a cinematic, short-grass savanna where thousands of wildebeest calves are born daily between January and March, inviting explosive predator action. Finally, the secluded <strong>Western Corridor</strong> offers a mysterious sanctuary of riverine forests and giant crocodiles along the Grumeti River, serving as a private wilderness escape during the mid-year migration transition.
+        Ruaha's immense scale encompasses several distinct ecological zones that reward exploration. The <strong>Ruaha River Circuit</strong> is the park's lifeblood — a dramatic, sun-baked corridor where enormous elephant herds, hippo pools, and hungry crocodiles create one of Africa's most theatrical dry-season wildlife concentrations. The <strong>Miombo Woodland Interior</strong> stretches across the park's vast central plateau, a mosaic of brachystegia trees that shelters rare sable antelope, roan antelope, and wild dogs on their wide-ranging hunts. To the north, the <strong>Ihefu Wetland Basin</strong> forms a critical seasonal floodplain that bursts with bird life and draws enormous buffalo herds during the rains. The <strong>Mwagusi Sand River</strong> region, flanked by ancient baobab trees, provides an intimate, photogenic theatre for leopard and lion sightings in the quietest corners of the park.
       </p>
     </div>
 
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     LODGES CAROUSEL SECTION
-═══════════════════════════════════════ -->
+<!-- Lodges Carousel -->
 <section class="lodgeso-section">
 
   <div class="lodgeso-track-wrap">
@@ -323,55 +309,55 @@
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Serengeti House</h3>
+          <h3 class="lodgeo-name">Kwihala Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge1.jpg" alt="Serengeti House" />
+          <img src="images/r18.jpg" alt="Kwihala Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Nomad Lamai Serengeti</h3>
+          <h3 class="lodgeo-name">Jongomero Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge2.jpg" alt="Nomad Lamai Serengeti" />
+          <img src="images/r19.jpg" alt="Jongomero Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Serengeti Bushtops Camp</h3>
+          <h3 class="lodgeo-name">Mwagusi Safari Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge3.jpg" alt="Serengeti Bushtops Camp" />
+          <img src="images/r20.jpg" alt="Mwagusi Safari Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Lemala Ewanjan Camp</h3>
+          <h3 class="lodgeo-name">Kigelia Ruaha</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge4.jpg" alt="Lemala Ewanjan Camp" />
+          <img src="images/r21.jpg" alt="Kigelia Ruaha" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Four Seasons Serengeti</h3>
+          <h3 class="lodgeo-name">Tandala Tented Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge5.jpg" alt="Four Seasons Serengeti" />
+          <img src="images/r22.jpg" alt="Tandala Tented Camp" />
         </div>
       </div>
 
-    </div><!-- /lodges-track -->
-  </div><!-- /lodges-track-wrap -->
+    </div>
+  </div>
 
   <!-- Navigation -->
   <div class="lodgeso-nav">
@@ -386,83 +372,72 @@
 
 </section>
 
-<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<!-- New Image Section - Text On Image -->
 <div class="new-image-section">
-    <div class="new-image-card">
-        <img src="images/db.jpg" alt="Section Background" class="new-section-image">
-        <div class="new-section-overlay"></div>
-        <div class="new-section-content">
-            <h2>The Serengeti is calling. How will you answer?</h2>
-            <p>A successful Serengeti safari requires aligning your travel dates with the shifting locations of the Great Migration—such as the southern plains for the winter calving season or the northern rivers for summer crossings—while choosing between highly mobile tented camps that follow the herds and permanent luxury lodges. To maximize comfort and wildlife viewing, prioritize fly-in logistics to avoid grueling overland drives, and opt for private vehicles or private concessions to escape the crowds and gain access to exclusive activities like night drives.</p>
-        </div>
+  <div class="new-image-card">
+    <img src="images/db.jpg" alt="Ruaha Banner" class="new-section-image">
+    <div class="new-section-overlay"></div>
+    <div class="new-section-content">
+      <h2>Ruaha is calling. Will you answer?</h2>
+      <p>A Ruaha safari rewards the traveller who seeks Africa without crowds. Plan your visit around the dry season (June–October) when the Ruaha River shrinks and wildlife concentrations become extraordinary. Choose a fly-in itinerary from Dar es Salaam or combine Ruaha with Nyerere for a classic Southern Circuit adventure — two of Africa's wildest, least-visited parks back to back.</p>
     </div>
+  </div>
 </div>
 
+<!-- Ruaha FAQs -->
 <section class="faq-section">
   <div class="faq-inner">
-    <h2 class="faq-heading">Safari Planning FAQs</h2>
+    <h2 class="faq-heading">Ruaha FAQs</h2>
 
     <div class="faq-list">
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          When is the best time to see the Great Migration?
+          Why is Ruaha considered Tanzania's best-kept safari secret?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>Because the migration is a continuous, year-round loop driven by rainfall, where you need to be depends entirely on the month. The iconic river crossings (over the Mara and Grumeti rivers) usually happen from July to October in the Northern Serengeti. If travelers want to see the calving season—where thousands of wildebeest are born daily—they should visit the Southern plains between January and March.</p>
+          <p>Ruaha is Tanzania's largest national park yet receives a fraction of the visitors that the northern parks attract. This means completely private game drives, vast untouched wilderness, and authentic encounters with wildlife that hasn't been desensitised by heavy tourist traffic. It remains one of the last places in East Africa where you can have a truly exclusive safari experience.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          Is it better to fly in or drive to the Serengeti?
+          What is the best time of year to visit Ruaha?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>It depends on budget and time:</p>
-          <ul>
-            <li><strong>Driving (Drive-in):</strong> Usually starts from Arusha, stopping at the Ngorongoro Crater or Lake Manyara along the way. It takes about 7 to 8 hours to reach the Serengeti directly, but it is highly scenic and cost-effective for groups.</li>
-            <li><strong>Flying (Fly-in):</strong> Travelers can fly directly from Arusha or Kilimanjaro International Airport (JRO) to airstrips inside the park (like Seronera or Kogatende) in under 2 hours. It saves massive amounts of travel time but increases the overall itinerary cost.</li>
-          </ul>
+          <p>The dry season from June to October is the prime wildlife-viewing period. As the Great Ruaha River recedes, animals concentrate along its banks in remarkable numbers. The wet season (November–April) brings lush green landscapes, newborn animals, and exceptional bird life — ideal for bird enthusiasts and photographers seeking dramatic skies.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What is the difference between a luxury lodge and a luxury tented camp?
+          Can I see wild dogs in Ruaha?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <ul>
-            <li><strong>Luxury Lodges:</strong> These are permanent structures built from stone and wood, featuring solid walls, traditional hotel amenities, expansive main buildings, and often infinity pools overlooking the plains.</li>
-            <li><strong>Luxury Tented Camps:</strong> These are large, canvas structures built on raised wooden platforms. Don't let the word "tent" fool clients—they feature king-sized beds, running hot water, flush toilets, and polished wood floors. They offer a much more immersive "in the wild" experience where you can hear the sounds of the bush at night.</li>
-          </ul>
+          <p>Yes — Ruaha is one of the best places in Africa to see African wild dogs. The park supports a significant and growing wild dog population, and sightings are relatively common compared to most safari destinations. Our experienced guides know the park's terrain intimately and greatly increase your chances of tracking these highly endangered and charismatic animals.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What health precautions and vaccinations do I need?
+          How do I get to Ruaha National Park?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>The two major considerations for Tanzania are:</p>
-          <ul>
-            <li><strong>Malaria:</strong> The Serengeti is a malaria-risk zone, so travelers are highly advised to take prescription anti-malarial prophylactics and apply insect repellent containing DEET.</li>
-            <li><strong>Yellow Fever:</strong> A Yellow Fever vaccination certificate is mandatory if entering Tanzania from a country with risk of yellow fever transmission (including layovers lasting longer than 12 hours).</li>
-          </ul>
+          <p>The most comfortable and efficient way to reach Ruaha is by a scheduled or charter flight from Dar es Salaam or Arusha to Msembe airstrip inside the park. The flight takes approximately one hour from Dar es Salaam. Alternatively, Ruaha can be reached by road from Iringa town, roughly a 2.5-hour drive through stunning highland scenery.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What should I pack, and are there luggage restrictions?
+          Is Ruaha suitable for families and first-time safari-goers?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>Light, breathable clothing in neutral tones (khaki, olive, beige, brown) is essential to blend in with the environment and avoid attracting insects (bright blue and black attract tsetse flies).</p>
-          <p>More importantly, if travelers are taking domestic bush planes between camps, they are strictly limited to <strong>15 kg (33 lbs)</strong> of luggage, and it must be packed in <strong>soft-sided duffel bags</strong> because hard suitcases cannot fit into the small aircraft cargo holds.</p>
+          <p>Absolutely. While Ruaha's remoteness gives it a true wilderness feel, the lodges and camps are warm, welcoming, and professionally run. Experienced guides adapt every game drive to the pace and interests of their guests. For families, the dramatic elephant herds and guaranteed big cat sightings make Ruaha a deeply memorable introduction to African safari life.</p>
         </div>
       </div>
 
@@ -470,7 +445,7 @@
   </div>
 </section>
 
-<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -510,11 +485,11 @@
       <div class="footer-col">
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#lodges">Our Camps & Lodges</a></li>
-          <li><a href="#experiences">Life-Changing Moments</a></li>
-          <li><a href="#testimonials">Guest Stories</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
         </ul>
       </div>
 
@@ -522,10 +497,10 @@
       <div class="footer-col">
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
-          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
-          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
-          <li><a href="#contact">Request a Callback</a></li>
-          <li><a href="#faq">FAQs</a></li>
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
         </ul>
       </div>
@@ -539,10 +514,10 @@
           <button type="submit" class="btn-newsletter">Subscribe</button>
         </form>
         <div class="footer-social">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> Chat Now
           </a>
         </div>
@@ -595,7 +570,7 @@
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
       <div class="footer-copyright">
-        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
     </div>
   </div>

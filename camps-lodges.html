@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camps &amp; Lodges — Top Nature Tanzania Safaris</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════
+       CAMPS & LODGES — cl- prefix
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --navy:       #143a74;
+      --gold:       #c9a84c;
+      --forest:     #1a4a2e;
+      --cream:      #f5f2ed;
+      --warm:       #f8f5f0;
+      --slate:      #19314e;
+      --text:       #2c2c2c;
+      --muted:      #666;
+      --white:      #ffffff;
+      --transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ══ HERO ══════════════════════════════════ */
+    .cl-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cl-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/bara.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      will-change: transform;
+      transform: scale(1.08);
+    }
+
+    .cl-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 25, 15, 0.12) 0%,
+        rgba(10, 25, 15, 0.04) 22%,
+        rgba(10, 25, 15, 0.58) 65%,
+        rgba(10, 25, 15, 0.93) 100%
+      );
+      z-index: 1;
+    }
+
+    .cl-hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 64px 92px;
+    }
+
+    .cl-hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: cl-fadeUp 0.9s 0.2s ease forwards;
+    }
+
+    .cl-hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .cl-hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6.5vw, 5.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.03;
+      margin: 0 0 16px;
+      text-shadow: 0 4px 28px rgba(0,0,0,0.42);
+      opacity: 0;
+      animation: cl-fadeUp 0.9s 0.38s ease forwards;
+    }
+
+    .cl-hero__title em { font-style: italic; color: var(--gold); }
+
+    .cl-hero__tagline {
+      font-family: 'Corinthia', cursive;
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      color: rgba(255,255,255,0.82);
+      line-height: 1.2;
+      margin: 0 0 20px;
+      opacity: 0;
+      animation: cl-fadeUp 0.9s 0.52s ease forwards;
+    }
+
+    .cl-hero__sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(0.98rem, 1.7vw, 1.18rem);
+      color: rgba(255,255,255,0.76);
+      max-width: 600px;
+      line-height: 1.78;
+      margin: 0 0 44px;
+      opacity: 0;
+      animation: cl-fadeUp 0.9s 0.68s ease forwards;
+    }
+
+    .cl-hero__cta-row {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: cl-fadeUp 0.9s 0.88s ease forwards;
+    }
+
+    .cl-btn-primary {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.83rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      padding: 16px 44px;
+      border: 1.5px solid rgba(255,255,255,0.62);
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .cl-btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      z-index: -1;
+    }
+
+    .cl-btn-primary:hover { border-color: var(--gold); color: var(--slate); }
+    .cl-btn-primary:hover::before { transform: scaleX(1); }
+
+    .cl-btn-ghost {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.83rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .cl-btn-ghost:hover { color: var(--gold); gap: 16px; }
+
+    .cl-hero__scroll {
+      position: absolute;
+      bottom: 40px;
+      right: 64px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: cl-fadeIn 1.2s 1.6s ease forwards;
+    }
+
+    .cl-hero__scroll span {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.48);
+      writing-mode: vertical-rl;
+    }
+
+    .cl-hero__scroll-line {
+      width: 1px;
+      height: 66px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.52), transparent);
+      animation: cl-scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ══ PHILOSOPHY STRIP ══════════════════════ */
+    .cl-philosophy {
+      background: var(--cream);
+      padding: 84px 60px;
+    }
+
+    .cl-philosophy__inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      align-items: start;
+    }
+
+    .cl-philosophy__divider {
+      background: rgba(20,58,116,0.14);
+      height: 100%;
+      min-height: 130px;
+    }
+
+    .cl-philosophy__pillar {
+      padding: 0 58px;
+      text-align: center;
+    }
+
+    .cl-philosophy__pillar:first-child { padding-left: 0; }
+    .cl-philosophy__pillar:last-child  { padding-right: 0; }
+
+    .cl-philosophy__icon {
+      font-size: 1.55rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .cl-philosophy__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .cl-philosophy__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.28;
+    }
+
+    .cl-philosophy__text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.82;
+    }
+
+    /* ══ WHAT MAKES A SAFARI HOME ══════════════ */
+    .cl-sleep {
+      background: var(--white);
+      padding: 104px 60px;
+    }
+
+    .cl-sleep__inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .cl-sleep__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .cl-sleep__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.95rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.18;
+      margin: 0 0 28px;
+    }
+
+    .cl-sleep__divider {
+      width: 52px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .cl-sleep__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.04rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .cl-sleep__body p + p { margin-top: 20px; }
+
+    .cl-acc-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .cl-acc-card {
+      background: var(--cream);
+      padding: 34px 28px;
+      border-left: 3px solid var(--gold);
+      transition: border-color var(--transition), background var(--transition),
+                  transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cl-acc-card:hover {
+      border-color: var(--navy);
+      background: #eceae3;
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.08);
+    }
+
+    .cl-acc-card__icon {
+      font-size: 1.7rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .cl-acc-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .cl-acc-card__text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    /* ══ COLLECTION HEADER ══════════════════════ */
+    .cl-collection-header {
+      background: var(--navy);
+      padding: 84px 60px;
+      text-align: center;
+    }
+
+    .cl-collection-eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .cl-collection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.18;
+      margin: 0 0 18px;
+    }
+
+    .cl-collection-title em { font-style: italic; color: var(--gold); }
+
+    .cl-collection-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.02rem;
+      color: rgba(255,255,255,0.62);
+      max-width: 620px;
+      margin: 0 auto 44px;
+      line-height: 1.82;
+    }
+
+    .cl-property-nav {
+      display: flex;
+      justify-content: center;
+      gap: 44px;
+      flex-wrap: wrap;
+    }
+
+    .cl-property-nav__link {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255,255,255,0.48);
+      padding-bottom: 5px;
+      border-bottom: 1px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .cl-property-nav__link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ══ LODGE ENTRIES ══════════════════════════ */
+    .cl-lodge {
+      display: grid;
+      min-height: 700px;
+    }
+
+    .cl-lodge--img-left  { grid-template-columns: 1.1fr 1fr; }
+    .cl-lodge--img-right { grid-template-columns: 1fr 1.1fr; }
+
+    .cl-lodge--img-right .cl-lodge__media { order: 2; }
+    .cl-lodge--img-right .cl-lodge__info  { order: 1; }
+
+    /* Media/photo side */
+    .cl-lodge__media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cl-lodge__mosaic {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      gap: 3px;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .cl-mosaic-main {
+      grid-row: 1 / 3;
+      overflow: hidden;
+    }
+
+    .cl-mosaic-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.95s ease;
+    }
+
+    .cl-lodge__media:hover .cl-mosaic-img { transform: scale(1.046); }
+
+    .cl-lodge__badge {
+      position: absolute;
+      top: 28px;
+      left: 28px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      z-index: 2;
+    }
+
+    .cl-lodge__num {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5.5rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Info/text side */
+    .cl-lodge__info {
+      background: var(--white);
+      padding: 76px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cl-lodge--alt .cl-lodge__info { background: var(--warm); }
+
+    .cl-lodge__circuit {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .cl-lodge__name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.16;
+      margin: 0 0 10px;
+    }
+
+    .cl-lodge__tagline {
+      font-family: 'Corinthia', cursive;
+      font-size: 1.65rem;
+      color: var(--muted);
+      margin: 0 0 26px;
+      line-height: 1.2;
+    }
+
+    .cl-lodge__divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 26px;
+    }
+
+    .cl-lodge__desc {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      line-height: 1.88;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .cl-lodge__amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 30px;
+    }
+
+    .cl-amenity {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: var(--navy);
+      background: rgba(20,58,116,0.07);
+      border: 1px solid rgba(20,58,116,0.18);
+      padding: 6px 15px;
+      border-radius: 30px;
+      transition: all 0.28s ease;
+    }
+
+    .cl-amenity:hover { background: var(--navy); color: var(--white); }
+
+    /* Collection sections run as several short paragraphs — no gap between
+       them, so each block reads as one essay and stays compact vertically */
+    #lodge-serengeti .cl-lodge__desc,
+    #lodge-tarangire .cl-lodge__desc,
+    #lodge-ngorongoro .cl-lodge__desc { margin-bottom: 0; }
+
+    /* keep breathing room before the amenity chips */
+    #lodge-serengeti .cl-lodge__desc:last-of-type,
+    #lodge-tarangire .cl-lodge__desc:last-of-type,
+    #lodge-ngorongoro .cl-lodge__desc:last-of-type { margin-bottom: 26px; }
+
+    .cl-lodge__meta {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .cl-lodge__meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cl-lodge__meta-item i {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-top: 3px;
+      width: 16px;
+    }
+
+    .cl-lodge__meta-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .cl-lodge__meta-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .cl-lodge__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--gold);
+      width: fit-content;
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .cl-lodge__link:hover { color: var(--gold); gap: 18px; }
+
+    .cl-lodge-sep {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(20,58,116,0.1), transparent);
+    }
+
+    /* ══ EDITORIAL BREAK ════════════════════════ */
+    .cl-editorial {
+      position: relative;
+      height: 74vh;
+      min-height: 440px;
+      overflow: hidden;
+    }
+
+    .cl-editorial__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/mahale.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      filter: brightness(0.46);
+    }
+
+    .cl-editorial__content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .cl-editorial__ornament {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--gold);
+      line-height: 0.6;
+      margin-bottom: 28px;
+      opacity: 0.55;
+    }
+
+    .cl-editorial__quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.65rem);
+      font-style: italic;
+      color: var(--white);
+      max-width: 880px;
+      line-height: 1.5;
+      text-shadow: 0 2px 22px rgba(0,0,0,0.5);
+      margin-bottom: 28px;
+    }
+
+    .cl-editorial__attr {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ══ CAMP LIFE ══════════════════════════════ */
+    .cl-camp-life {
+      background: var(--cream);
+      padding: 104px 60px;
+    }
+
+    .cl-camp-life__header {
+      text-align: center;
+      margin-bottom: 68px;
+    }
+
+    .cl-camp-life__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .cl-camp-life__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.18;
+      margin: 0 0 14px;
+    }
+
+    .cl-camp-life__title em { font-style: italic; color: var(--gold); }
+
+    .cl-camp-life__sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.82;
+    }
+
+    .cl-moments {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .cl-moment-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.38s ease, box-shadow 0.38s ease;
+    }
+
+    .cl-moment-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 52px rgba(0,0,0,0.1);
+    }
+
+    .cl-moment-card__img {
+      height: 290px;
+      overflow: hidden;
+    }
+
+    .cl-moment-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s ease;
+    }
+
+    .cl-moment-card:hover .cl-moment-card__img img { transform: scale(1.065); }
+
+    .cl-moment-card__body { padding: 34px 30px; }
+
+    .cl-moment-card__time {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .cl-moment-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.24;
+    }
+
+    .cl-moment-card__text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.82;
+    }
+
+    /* ══ CONSERVATION ═══════════════════════════ */
+    .cl-conservation {
+      background: var(--forest);
+      padding: 94px 60px;
+    }
+
+    .cl-conservation__inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 84px;
+      align-items: center;
+    }
+
+    .cl-conservation__eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .cl-conservation__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.65rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.22;
+      margin: 0 0 26px;
+    }
+
+    .cl-conservation__heading em { font-style: italic; color: var(--gold); }
+
+    .cl-conservation__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.88;
+    }
+
+    .cl-conservation__body p + p { margin-top: 18px; }
+
+    .cl-conservation__facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cl-con-fact {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 30px 26px;
+      transition: background var(--transition);
+    }
+
+    .cl-con-fact:hover { background: rgba(255,255,255,0.12); }
+
+    .cl-con-fact__num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 9px;
+    }
+
+    .cl-con-fact__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+    }
+
+    /* ══ PLAN CTA ═══════════════════════════════ */
+    .cl-plan {
+      background: var(--cream);
+      padding: 104px 60px;
+    }
+
+    .cl-plan__inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 84px;
+      align-items: center;
+    }
+
+    .cl-plan__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .cl-plan__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.18;
+      margin: 0 0 22px;
+    }
+
+    .cl-plan__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.88;
+      margin-bottom: 40px;
+    }
+
+    .cl-plan__features { display: flex; flex-direction: column; gap: 14px; }
+
+    .cl-plan__feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cl-plan__feature i { color: var(--gold); font-size: 0.9rem; width: 17px; }
+
+    .cl-plan__card { background: var(--navy); padding: 54px 46px; }
+
+    .cl-plan__card-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .cl-plan__card-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .cl-plan__card-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.96rem;
+      color: rgba(255,255,255,0.66);
+      line-height: 1.82;
+      margin-bottom: 36px;
+    }
+
+    .cl-btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--slate);
+      background: var(--gold);
+      padding: 16px 38px;
+      border: 2px solid var(--gold);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .cl-btn-gold:hover { background: transparent; color: var(--gold); }
+
+    /* ══ SCROLL REVEAL ══════════════════════════ */
+    .cl-reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.76s ease, transform 0.76s ease;
+    }
+
+    .cl-reveal.visible { opacity: 1; transform: translateY(0); }
+    .cl-reveal--delay-1 { transition-delay: 0.13s; }
+    .cl-reveal--delay-2 { transition-delay: 0.26s; }
+    .cl-reveal--delay-3 { transition-delay: 0.4s; }
+
+    .cl-reveal--left {
+      opacity: 0;
+      transform: translateX(-44px);
+      transition: opacity 0.82s ease, transform 0.82s ease;
+    }
+
+    .cl-reveal--right {
+      opacity: 0;
+      transform: translateX(44px);
+      transition: opacity 0.82s ease, transform 0.82s ease;
+    }
+
+    .cl-reveal--left.visible,
+    .cl-reveal--right.visible { opacity: 1; transform: translateX(0); }
+
+    
+
+    /* ══ KEYFRAMES ══════════════════════════════ */
+    @keyframes cl-fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cl-fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes cl-scrollPulse {
+      0%, 100% { opacity: 0.32; }
+      50%       { opacity: 1; }
+    }
+
+    /* ══ RESPONSIVE ═════════════════════════════ */
+    @media (max-width: 1100px) {
+      .cl-philosophy__inner {
+        grid-template-columns: 1fr;
+        gap: 52px;
+      }
+      .cl-philosophy__divider { display: none; }
+      .cl-philosophy__pillar  { padding: 0; }
+
+      .cl-sleep__inner        { grid-template-columns: 1fr; gap: 52px; }
+      .cl-acc-types           { grid-template-columns: 1fr 1fr; }
+
+      .cl-lodge               { grid-template-columns: 1fr !important; min-height: auto; }
+      .cl-lodge--img-right .cl-lodge__media { order: 1; }
+      .cl-lodge--img-right .cl-lodge__info  { order: 2; }
+      .cl-lodge__media        { height: 430px; }
+      .cl-lodge__mosaic       { position: absolute; inset: 0; }
+
+      .cl-moments             { grid-template-columns: 1fr 1fr; }
+      .cl-conservation__inner { grid-template-columns: 1fr; gap: 52px; }
+      .cl-plan__inner         { grid-template-columns: 1fr; gap: 52px; }
+    }
+
+    @media (max-width: 768px) {
+      .cl-hero__content       { padding: 0 28px 68px; }
+      .cl-hero__scroll        { display: none; }
+      .cl-philosophy          { padding: 64px 24px; }
+      .cl-sleep               { padding: 72px 24px; }
+      .cl-acc-types           { grid-template-columns: 1fr; }
+      .cl-collection-header   { padding: 68px 28px; }
+      .cl-lodge__info         { padding: 48px 28px; }
+      .cl-lodge__media        { height: 340px; }
+      .cl-lodge__meta         { gap: 20px; }
+      .cl-camp-life           { padding: 72px 24px; }
+      .cl-moments             { grid-template-columns: 1fr; }
+      .cl-conservation        { padding: 72px 24px; }
+      .cl-conservation__facts { grid-template-columns: 1fr 1fr; }
+      .cl-plan                { padding: 72px 24px; }
+      .cl-plan__card          { padding: 40px 28px; }
+      .cl-editorial__bg       { background-attachment: scroll; }
+    }
+
+    @media (max-width: 480px) {
+      .cl-conservation__facts { grid-template-columns: 1fr; }
+      .cl-property-nav        { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     NAVIGATION
+═══════════════════════════ -->
+<header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris" class="logo-img">
+    </a>
+    <nav class="nav-menu">
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown"><a href="destinations.html" class="dropdown-toggle">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="camps-lodges.html" style="color:var(--navy,#143a74); font-weight:700;">Camps &amp; Lodges</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      <button id="hamburgerBtn" class="hamburger-btn">
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a href="index.html"><img src="images/logo.png" alt="Top Nature Tanzania Safaris" class="mobile-menu-logo"></a>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="camps-lodges.html">Camps &amp; Lodges</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div id="overlay" class="overlay"></div>
+</header>
+
+
+<!-- ═══════════════════════════
+     HERO
+═══════════════════════════ -->
+<section class="cl-hero">
+  <div class="cl-hero__bg" id="clHeroParallax"></div>
+  <div class="cl-hero__overlay"></div>
+
+  <div class="cl-hero__content">
+    <span class="cl-hero__eyebrow">Top Nature Tanzania Safaris</span>
+    <h1 class="cl-hero__title"><em>Camps</em> &amp;<br>Lodges</h1>
+    <p class="cl-hero__tagline">Where the Wild Comes to Rest.</p>
+    <p class="cl-hero__sub">
+      Multiple extraordinary properties — from the Serengeti's open plains to the chimpanzee forest above Lake Tanganyika. Each one positioned where the wildlife is, built to leave the land untouched.
+    </p>
+    <div class="cl-hero__cta-row">
+      <a href="#collection" class="cl-btn-primary">Explore Properties</a>
+      <a href="contact.html" class="cl-btn-ghost">
+        Begin Planning <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="cl-hero__scroll">
+    <div class="cl-hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════
+     PHILOSOPHY STRIP
+═══════════════════════════ -->
+<section class="cl-philosophy">
+  <div class="cl-philosophy__inner">
+
+    <div class="cl-philosophy__pillar cl-reveal">
+      <div class="cl-philosophy__icon"><i class="fas fa-map-marker-alt"></i></div>
+      <span class="cl-philosophy__label">Position</span>
+      <h3 class="cl-philosophy__heading">Placed in the Heart of the Wild</h3>
+      <p class="cl-philosophy__text">Every property sits inside — or on the boundary of — a national park or conservancy. Not an hour's drive from one. Your wake-up call is wildlife, not an alarm clock.</p>
+    </div>
+
+    <div class="cl-philosophy__divider"></div>
+
+    <div class="cl-philosophy__pillar cl-reveal cl-reveal--delay-1">
+      <div class="cl-philosophy__icon"><i class="fas fa-moon"></i></div>
+      <span class="cl-philosophy__label">Intimacy</span>
+      <h3 class="cl-philosophy__heading">Small by Design. Private by Nature.</h3>
+      <p class="cl-philosophy__text">No property exceeds 16 guests. Shared game drives are not an option. The African bush belongs to you — and to the animals that were here long before either of us.</p>
+    </div>
+
+    <div class="cl-philosophy__divider"></div>
+
+    <div class="cl-philosophy__pillar cl-reveal cl-reveal--delay-2">
+      <div class="cl-philosophy__icon"><i class="fas fa-leaf"></i></div>
+      <span class="cl-philosophy__label">Stewardship</span>
+      <h3 class="cl-philosophy__heading">Luxury That Leaves No Mark</h3>
+      <p class="cl-philosophy__text">Solar-powered. Zero single-use plastic. Community-built and community-staffed. The price of your stay funds anti-poaching patrols and village education programmes in each ecosystem.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════
+     WHAT MAKES A SAFARI HOME
+═══════════════════════════ -->
+<section class="cl-sleep">
+  <div class="cl-sleep__inner">
+
+    <div class="cl-reveal">
+      <span class="cl-sleep__label">Understanding Your Options</span>
+      <h2 class="cl-sleep__heading">What Makes a <em style="font-style:italic; color:#c9a84c;">Safari Home</em>?</h2>
+      <div class="cl-sleep__divider"></div>
+      <div class="cl-sleep__body">
+        <p>
+          The word "camp" carries a different meaning here. A luxury tented camp is not glamping — it is a permanent canvas structure, raised on hardwood platforms, fitted with king-sized beds, en-suite bathrooms with rainfall showers, and polished teak floors. The only difference between a tent and a lodge is the wall. And that difference is everything.
+        </p>
+        <p>
+          You fall asleep to the sound of the bush. You wake to it. A hyena laughing. An elephant tearing bark from a tree nearby. The slow, oceanic breathing of the wilderness. A lodge offers the same level of refinement within solid stone and timber — often with a plunge pool and wider panoramic views. Choose based on your appetite for immersion.
+        </p>
+      </div>
+    </div>
+
+    <div class="cl-acc-types cl-reveal cl-reveal--delay-1">
+      <div class="cl-acc-card">
+        <div class="cl-acc-card__icon"><i class="fas fa-campground"></i></div>
+        <h4 class="cl-acc-card__title">Luxury Tented Camp</h4>
+        <p class="cl-acc-card__text">Canvas walls on permanent platforms. The sounds of Africa are unfiltered — hyenas calling, lions distant, the breathing of the bush. Our most immersive option. Found at Siringit Migration Camp, Swala Camp, and Greystoke Mahale.</p>
+      </div>
+      <div class="cl-acc-card">
+        <div class="cl-acc-card__icon"><i class="fas fa-building"></i></div>
+        <h4 class="cl-acc-card__title">Wilderness Lodge</h4>
+        <p class="cl-acc-card__text">Stone and timber structures with plunge pools, open decks, and expansive views across the wilderness. A degree more stillness and structure — without any sacrifice of proximity to the wild. Found at Tarangire Sopa Lodge.</p>
+      </div>
+      <div class="cl-acc-card">
+        <div class="cl-acc-card__icon"><i class="fas fa-fire"></i></div>
+        <h4 class="cl-acc-card__title">Fly-Camp Extension</h4>
+        <p class="cl-acc-card__text">One night deep in the wilderness — a bedroll, a mosquito net, and a tracker you trust with your life. The most raw, honest, and unforgettable experience we offer. Available as a supplement to any stay at Swala Camp or Greystoke Mahale.</p>
+      </div>
+      <div class="cl-acc-card">
+        <div class="cl-acc-card__icon"><i class="fas fa-ship"></i></div>
+        <h4 class="cl-acc-card__title">Dhow Sunset Cruise</h4>
+        <p class="cl-acc-card__text">At Greystoke Mahale, a traditional wooden dhow anchored offshore serves as a floating sunset lounge on Africa's oldest inland sea. Optional overnight mooring available — the stars from Lake Tanganyika defy description.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════
+     COLLECTION HEADER
+═══════════════════════════ -->
+<div class="cl-collection-header" id="collection">
+  <span class="cl-collection-eyebrow cl-reveal">Select Camps</span>
+  <h2 class="cl-collection-title cl-reveal cl-reveal--delay-1">
+    Places to <em>Lose Yourself</em>
+  </h2>
+  <p class="cl-collection-sub cl-reveal cl-reveal--delay-2">
+    Chosen for their position, their people, and the quality of encounter they make possible. Some we run ourselves; others are trusted partners we place you with when their location or style is the better fit.
+  </p>
+  <nav class="cl-property-nav cl-reveal cl-reveal--delay-3">
+    <a href="#lodge-serengeti" class="cl-property-nav__link">Serengeti Camps &amp; Lodges</a>
+    <a href="#lodge-tarangire" class="cl-property-nav__link">Tarangire Camps &amp; Lodges</a>
+    <a href="#lodge-ngorongoro" class="cl-property-nav__link">Ngorongoro Camps &amp; Lodges</a>
+    <a href="#lodge-mahale"    class="cl-property-nav__link">Greystoke Mahale</a>
+  </nav>
+</div>
+
+
+<!-- ═══════════════════════════
+     LODGE 01 — SERENGETI
+═══════════════════════════ -->
+<article class="cl-lodge cl-lodge--img-left" id="lodge-serengeti">
+
+  <div class="cl-lodge__media cl-reveal--left">
+    <div class="cl-lodge__mosaic">
+      <div class="cl-mosaic-main">
+        <img src="images/l1.jpg" alt="A partner tented camp on the Serengeti plains" class="cl-mosaic-img">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/serengeti.jpg" alt="Serengeti plains at first light" class="cl-mosaic-img" onerror="this.src='images/wild.jpg'">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/wild.jpg" alt="Migration wildebeest near camp" class="cl-mosaic-img" onerror="this.src='images/l2.jpg'">
+      </div>
+    </div>
+    <span class="cl-lodge__badge">Serengeti National Park</span>
+    <span class="cl-lodge__num">01</span>
+  </div>
+
+  <div class="cl-lodge__info cl-reveal--right">
+    <p class="cl-lodge__circuit">Serengeti National Park · Partner Camps &amp; Lodges</p>
+    <h2 class="cl-lodge__name">Where We Stay in the Serengeti</h2>
+    <p class="cl-lodge__tagline">Migration Magic.</p>
+    <div class="cl-lodge__divider"></div>
+    <p class="cl-lodge__desc">
+      The Serengeti is not one place, and where you sleep in December is the wrong place to sleep in July. So we work with a handful of camps and lodges across the park and place you at whichever suits your dates, your pace, and your budget.
+    </p>
+    <p class="cl-lodge__desc">
+      Siringit Migration Camp moves with the herds — south to Ndutu for the calving, north to the Mara River for the crossings — putting you as close to them as canvas allows.
+    </p>
+    <p class="cl-lodge__desc">
+      Pioneer Camp holds a kopje-strewn rise in the central Serengeti, 1930s in spirit, with resident lion and leopard country on its doorstep year-round.
+    </p>
+    <p class="cl-lodge__desc">
+      Kubu Kubu Tented Lodge offers larger elevated suites, private verandas and a pool above open plains — our choice for families and for space without exclusivity.
+    </p>
+    <p class="cl-lodge__desc">
+      Four Seasons Safari Lodge is the softest landing of the five, built around an elephant waterhole you can watch from the infinity pool, with a spa and a longer stay in mind.
+    </p>
+    <p class="cl-lodge__desc">
+      Serengeti Bushtops sits far north for the river crossings — vast tents, private butler, a hot tub on every deck, and the most indulgent nights in the park.
+    </p>
+    <div class="cl-lodge__amenities">
+      <span class="cl-amenity">5 Partner Properties</span>
+      <span class="cl-amenity">Central, Western &amp; Northern</span>
+      <span class="cl-amenity">Mobile Migration Camp</span>
+      <span class="cl-amenity">Family-Friendly Options</span>
+      <span class="cl-amenity">Private Game Drives</span>
+      <span class="cl-amenity">Balloon Safari Add-On</span>
+      <span class="cl-amenity">Matched to Your Dates</span>
+    </div>
+    <div class="cl-lodge__meta">
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-hotel"></i>
+        <span class="cl-lodge__meta-text">5 Partner Camps
+          <span class="cl-lodge__meta-label">Tented to full-service</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span class="cl-lodge__meta-text">Open Year-Round
+          <span class="cl-lodge__meta-label">Jun – Oct migration peak</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-plane"></i>
+        <span class="cl-lodge__meta-text">Fly-in or Drive
+          <span class="cl-lodge__meta-label">Seronera &amp; Kogatende strips</span>
+        </span>
+      </div>
+    </div>
+    <a href="contact.html" class="cl-lodge__link">
+      Explore With Top Nature <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+</article>
+<div class="cl-lodge-sep"></div>
+
+
+<!-- ═══════════════════════════
+     LODGE 02 — TARANGIRE COLLECTION
+═══════════════════════════ -->
+<article class="cl-lodge cl-lodge--img-right cl-lodge--alt" id="lodge-tarangire">
+
+  <div class="cl-lodge__info cl-reveal--left">
+    <p class="cl-lodge__circuit">Tarangire National Park · Partner Camps &amp; Lodges</p>
+    <h2 class="cl-lodge__name">Where We Stay in Tarangire</h2>
+    <p class="cl-lodge__tagline">Baobab Kingdom.</p>
+    <div class="cl-lodge__divider"></div>
+    <p class="cl-lodge__desc">
+      Tarangire is elephant country, thick with thousand-year-old baobabs and built around a single seasonal river the herds return to each morning. We work with three properties here and match you to the one that fits your route and your budget.
+    </p>
+    <p class="cl-lodge__desc">
+      Tarangire Tree Tops lifts its rooms into the canopy — one built around a living baobab — for a night spent level with the branches rather than under them.
+    </p>
+    <p class="cl-lodge__desc">
+      Tarangire Sopa Lodge is the dependable, good-value option, with generous suites, a pool, and easy reach of the northern game circuit.
+    </p>
+    <p class="cl-lodge__desc">
+      Swala Camp sits remote in the south-west among acacia and palm, tented and quiet, with a waterhole the elephants and lion visit unprompted.
+    </p>
+    <div class="cl-lodge__amenities">
+      <span class="cl-amenity">3 Partner Properties</span>
+      <span class="cl-amenity">Treehouse to Tented</span>
+      <span class="cl-amenity">Elephant Herds</span>
+      <span class="cl-amenity">River-Facing Decks</span>
+      <span class="cl-amenity">Night Drives</span>
+      <span class="cl-amenity">Walking Safaris</span>
+      <span class="cl-amenity">Matched to Your Dates</span>
+    </div>
+    <div class="cl-lodge__meta">
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-hotel"></i>
+        <span class="cl-lodge__meta-text">3 Partner Camps
+          <span class="cl-lodge__meta-label">Canopy, classic &amp; remote</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span class="cl-lodge__meta-text">Jun – Feb Best
+          <span class="cl-lodge__meta-label">Elephant dry season peaks</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-car"></i>
+        <span class="cl-lodge__meta-text">Drive from Arusha
+          <span class="cl-lodge__meta-label">~2.5hr scenic road</span>
+        </span>
+      </div>
+    </div>
+    <a href="contact.html" class="cl-lodge__link">
+      Explore With Top Nature <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="cl-lodge__media cl-reveal--right">
+    <div class="cl-lodge__mosaic">
+      <div class="cl-mosaic-main">
+        <img src="images/hoe.jpg" alt="A partner lodge suite overlooking the Tarangire River" class="cl-mosaic-img">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/ngorongoro.jpg" alt="Baobab trees at dusk in Tarangire" class="cl-mosaic-img" onerror="this.src='images/l3.jpg'">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/l4.jpg" alt="Elephants at the Tarangire riverbank" class="cl-mosaic-img">
+      </div>
+    </div>
+    <span class="cl-lodge__badge">Tarangire National Park</span>
+    <span class="cl-lodge__num">02</span>
+  </div>
+
+</article>
+<div class="cl-lodge-sep"></div>
+
+
+<!-- ═══════════════════════════
+     LODGE 03 — NGORONGORO COLLECTION
+═══════════════════════════ -->
+<article class="cl-lodge cl-lodge--img-left" id="lodge-ngorongoro">
+
+  <div class="cl-lodge__media cl-reveal--left">
+    <div class="cl-lodge__mosaic">
+      <div class="cl-mosaic-main">
+        <img src="images/l3.jpg" alt="A partner lodge on the Ngorongoro crater rim" class="cl-mosaic-img">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/katavi.jpg" alt="The Ngorongoro Crater floor at first light" class="cl-mosaic-img" onerror="this.src='images/l1.jpg'">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/l2.jpg" alt="Game drive on the Ngorongoro crater floor" class="cl-mosaic-img">
+      </div>
+    </div>
+    <span class="cl-lodge__badge">Northern Circuit</span>
+    <span class="cl-lodge__num">03</span>
+  </div>
+
+  <div class="cl-lodge__info cl-reveal--right">
+    <p class="cl-lodge__circuit">Ngorongoro Conservation Area · Partner Camps &amp; Lodges</p>
+    <h2 class="cl-lodge__name">Where We Stay in Ngorongoro</h2>
+    <p class="cl-lodge__tagline">Crater Rim.</p>
+    <div class="cl-lodge__divider"></div>
+    <p class="cl-lodge__desc">
+      Ngorongoro divides into two decisions: sleep on the rim for the earliest possible descent, or down in the farmland of Karatu for more comfort and better value. We hold rooms in both, and place you according to your route and budget.
+    </p>
+    <p class="cl-lodge__desc">
+      Ngorongoro Farm House sits on a working coffee estate outside Karatu, where much of what reaches the table is grown a short walk from it.
+    </p>
+    <p class="cl-lodge__desc">
+      Farm Valley Lodge is the quiet, well-priced choice in the same farmland belt, and our usual answer for a longer northern circuit on a sensible budget.
+    </p>
+    <p class="cl-lodge__desc">
+      The Plantation Lodge is the most characterful of the Karatu group — a restored estate house of gardens, antiques and unhurried dinners.
+    </p>
+    <p class="cl-lodge__desc">
+      Ngorongoro Sopa Lodge holds a rim position on the eastern side with its own descent road, meaning you reach the crater floor ahead of most vehicles.
+    </p>
+    <p class="cl-lodge__desc">
+      Ngorongoro Crater Lodge is the extravagant one, perched on the rim in gilded, glass-fronted suites that look straight down into the caldera.
+    </p>
+    <p class="cl-lodge__desc">
+      Sanctuary Ngorongoro Camp keeps things tented and intimate in forest near the rim, with a fire lit and hot water bottles waiting after the cold descent.
+    </p>
+    <div class="cl-lodge__amenities">
+      <span class="cl-amenity">6 Partner Properties</span>
+      <span class="cl-amenity">Rim &amp; Karatu Options</span>
+      <span class="cl-amenity">Early Crater Descent</span>
+      <span class="cl-amenity">Private Game Drives</span>
+      <span class="cl-amenity">Maasai Village Visits</span>
+      <span class="cl-amenity">Empakaai &amp; Olduvai Add-Ons</span>
+      <span class="cl-amenity">Matched to Your Dates</span>
+    </div>
+    <div class="cl-lodge__meta">
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-hotel"></i>
+        <span class="cl-lodge__meta-text">6 Partner Lodges
+          <span class="cl-lodge__meta-label">Farmland to crater rim</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span class="cl-lodge__meta-text">Open Year-Round
+          <span class="cl-lodge__meta-label">Jun – Oct clearest skies</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-car"></i>
+        <span class="cl-lodge__meta-text">Drive from Arusha
+          <span class="cl-lodge__meta-label">~3.5hr via Karatu</span>
+        </span>
+      </div>
+    </div>
+    <a href="contact.html" class="cl-lodge__link">
+      Explore With Top Nature <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+</article>
+<div class="cl-lodge-sep"></div>
+
+
+<!-- ═══════════════════════════
+     LODGE 04 — GREYSTOKE MAHALE
+═══════════════════════════ -->
+<article class="cl-lodge cl-lodge--img-right cl-lodge--alt" id="lodge-arusha">
+
+  <div class="cl-lodge__info cl-reveal--left">
+    <p class="cl-lodge__circuit">Arusha · Gateway Lodges</p>
+    <h2 class="cl-lodge__name">Where We Stay in Arusha</h2>
+    <p class="cl-lodge__tagline">Northern Gateway.</p>
+    <div class="cl-lodge__divider"></div>
+    <p class="cl-lodge__desc">
+      Arusha sits at the crossroads of northern Tanzania's greatest reserves — a colonial-era town with jacaranda trees, mountain views, and a thriving coffee culture. We partner with four distinct properties here, each within walking distance of town, perfect for a night before or after your safari circuits.
+    </p>
+    <p class="cl-lodge__desc">
+      Legendary Lodge brings understated luxury to the Arusha foothills, with just seven suites set among gardens, a refined restaurant, and easy access to the town's best restaurants and shops.
+    </p>
+    <p class="cl-lodge__desc">
+      Duluti Lodge overlooks the crater lake of the same name from a hillside perch, combining comfortable accommodation with views across the volcanic landscape and coffee plantations below.
+    </p>
+    <p class="cl-lodge__desc">
+      Arusha Coffee Lodge sits on a working coffee farm, where you can walk the estate, learn the harvest, and stay in farm cottages with a genuine connection to northern Tanzania's agricultural heart.
+    </p>
+    <p class="cl-lodge__desc">
+      Kahawa House offers intimate, boutique accommodation in town itself — ideal for those seeking the energy of Arusha, local markets, and easy restaurant access before or after the circuit.
+    </p>
+    <div class="cl-lodge__amenities">
+      <span class="cl-amenity">4 Partner Properties</span>
+      <span class="cl-amenity">Farm to Luxury</span>
+      <span class="cl-amenity">Crater Views</span>
+      <span class="cl-amenity">Coffee Estates</span>
+      <span class="cl-amenity">Walking Town</span>
+      <span class="cl-amenity">Restaurant Access</span>
+      <span class="cl-amenity">Pre/Post Safari</span>
+    </div>
+    <div class="cl-lodge__meta">
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-hotel"></i>
+        <span class="cl-lodge__meta-text">4 Partner Properties
+          <span class="cl-lodge__meta-label">Boutique, farm & luxury</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span class="cl-lodge__meta-text">Year-Round Available
+          <span class="cl-lodge__meta-label">Perfect any season</span>
+        </span>
+      </div>
+      <div class="cl-lodge__meta-item">
+        <i class="fas fa-car"></i>
+        <span class="cl-lodge__meta-text">Gateway Hub
+          <span class="cl-lodge__meta-label">1–3hr to main circuits</span>
+        </span>
+      </div>
+    </div>
+    <a href="contact.html" class="cl-lodge__link">
+      Explore With Top Nature <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="cl-lodge__media cl-reveal--right">
+    <div class="cl-lodge__mosaic">
+      <div class="cl-mosaic-main">
+        <img src="images/l4.jpg" alt="Gateway lodge accommodation in Arusha" class="cl-mosaic-img">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/hoe1.jpg" alt="Arusha coffee plantations and crater views" class="cl-mosaic-img" onerror="this.src='images/chimp.jpg'">
+      </div>
+      <div style="overflow:hidden;">
+        <img src="images/chimp.jpg" alt="Arusha town and surrounding landscape" class="cl-mosaic-img" onerror="this.src='images/l3.jpg'">
+      </div>
+    </div>
+    <span class="cl-lodge__badge">Northern Gateway</span>
+    <span class="cl-lodge__num">01</span>
+  </div>
+
+</article>
+<div class="cl-lodge-sep"></div>
+
+</article>
+
+
+<!-- ═══════════════════════════
+     EDITORIAL BREAK
+═══════════════════════════ -->
+<div class="cl-editorial">
+  <div class="cl-editorial__bg" style="background-image: url('images/hoe6.jpg'); background-size: cover; background-position: center; background-attachment: fixed; opacity: 0.15;"></div>
+  <div class="cl-editorial__content">
+    <div class="cl-editorial__ornament cl-reveal">&ldquo;</div>
+    <blockquote class="cl-editorial__quote cl-reveal cl-reveal--delay-1">
+      I've stayed in some of the finest hotels on earth. Nothing — nothing — has ever made me feel as <em>alive</em> as waking in a tent at 3am, hearing a lion breathe on the other side of the canvas.
+    </blockquote>
+    <p class="cl-editorial__attr cl-reveal cl-reveal--delay-2">
+      — A Top Nature Guest &nbsp;·&nbsp; 2025
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     CAMP LIFE — 3 MOMENTS
+═══════════════════════════ -->
+<section class="cl-camp-life">
+  <div class="cl-camp-life__header cl-reveal">
+    <span class="cl-camp-life__label">A Day at Our Properties</span>
+    <h2 class="cl-camp-life__title">Life at <em>the Camps</em></h2>
+    <p class="cl-camp-life__sub">The hours between game drives are not filler. They are the experience — and they are yours to shape.</p>
+  </div>
+
+  <div class="cl-moments">
+
+    <div class="cl-moment-card cl-reveal">
+      <div class="cl-moment-card__img">
+        <img src="images/hoe5.jpg" alt="Pre-dawn tea before the morning game drive" onerror="this.src='images/l1.jpg'">
+      </div>
+      <div class="cl-moment-card__body">
+        <span class="cl-moment-card__time">05:30 — Dawn Departure</span>
+        <h3 class="cl-moment-card__title">Before the World Wakes</h3>
+        <p class="cl-moment-card__text">Tea and a rusk at the fire while the sky turns ash to amber. Your private vehicle departs before sunrise, in the golden hour when lions are still active, leopards are heading back to their trees, and the light turns every blade of grass to silk. This is why you are here.</p>
+      </div>
+    </div>
+
+    <div class="cl-moment-card cl-reveal cl-reveal--delay-1">
+      <div class="cl-moment-card__img">
+        <img src="images/hoe3.jpg" alt="Bush dinner set under the stars by candlelight" onerror="this.src='images/l2.jpg'">
+      </div>
+      <div class="cl-moment-card__body">
+        <span class="cl-moment-card__time">19:30 — Evening</span>
+        <h3 class="cl-moment-card__title">Dinner Under the Milky Way</h3>
+        <p class="cl-moment-card__text">Tables are set in the bush — white linen, candles, and the silhouettes of acacia against a sky unpolluted by any light but starlight. The food is local, seasonal, and genuinely excellent. Conversation finds its natural depth out here. Things get said on these evenings that don't get said anywhere else.</p>
+      </div>
+    </div>
+
+    <div class="cl-moment-card cl-reveal cl-reveal--delay-2">
+      <div class="cl-moment-card__img">
+        <img src="images/hoe4.jpg" alt="Afternoon rest on the deck of a safari camp" onerror="this.src='images/l3.jpg'">
+      </div>
+      <div class="cl-moment-card__body">
+        <span class="cl-moment-card__time">12:00 — Midday</span>
+        <h3 class="cl-moment-card__title">The Art of Doing Nothing</h3>
+        <p class="cl-moment-card__text">The afternoon heat belongs to you. Plunge pool. A cold gin tonic on the deck. Your naturalist guide available for one-on-one conversations about what you saw this morning — the behaviour, the biology, the meaning. A nap in a tent that makes sleep feel like something you have earned.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════
+     CONSERVATION
+═══════════════════════════ -->
+<section class="cl-conservation">
+  <div class="cl-conservation__inner">
+
+    <div class="cl-reveal">
+      <span class="cl-conservation__eyebrow">Our Responsibility</span>
+      <h2 class="cl-conservation__heading">Built on the Land.<br><em>Built for the Land.</em></h2>
+      <div class="cl-conservation__body">
+        <p>
+          Every property in our collection pays a community conservation levy on top of standard park fees — money that goes directly to the village councils adjacent to each park. Bore holes, school buildings, and human-wildlife conflict mitigation that makes living next to lions a liveable proposition, not an existential threat.
+        </p>
+        <p>
+          Our camps are designed, built, and largely staffed by people from the surrounding communities. Their knowledge of the land — its animals, its moods, its secrets — is the single greatest luxury we offer. When you stay with us, you are not just visiting Tanzania. You are investing in its future.
+        </p>
+      </div>
+    </div>
+
+    <div class="cl-conservation__facts cl-reveal cl-reveal--delay-2">
+      <div class="cl-con-fact">
+        <div class="cl-con-fact__num">100%</div>
+        <div class="cl-con-fact__label">Solar and hybrid power — zero diesel dependency across three of our four properties</div>
+      </div>
+      <div class="cl-con-fact">
+        <div class="cl-con-fact__num">68%</div>
+        <div class="cl-con-fact__label">Of all camp staff hired from villages within 30km of each property boundary</div>
+      </div>
+      <div class="cl-con-fact">
+        <div class="cl-con-fact__num">$0</div>
+        <div class="cl-con-fact__label">Single-use plastic on any of our properties — replaced with glass, steel, and local craft</div>
+      </div>
+      <div class="cl-con-fact">
+        <div class="cl-con-fact__num">14</div>
+        <div class="cl-con-fact__label">Anti-poaching rangers co-funded by guest conservation levies across all four camps</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════
+     PLAN CTA
+═══════════════════════════ -->
+<section class="cl-plan">
+  <div class="cl-plan__inner">
+
+    <div class="cl-reveal">
+      <span class="cl-plan__label">Start Planning</span>
+      <h2 class="cl-plan__heading">Which Camp Is Calling You?</h2>
+      <p class="cl-plan__body">
+        Choosing the right property depends on your travel dates, the wildlife experience you are after, and how deep into the wilderness you want to go. Our specialists have stayed at every camp — not just visited it. We can tell you which tent has the best view, which guide is currently exceptional, and which week the migration will be exactly where you want it to be.
+      </p>
+      <div class="cl-plan__features">
+        <div class="cl-plan__feature"><i class="fas fa-check"></i> Personal property recommendations matched to your brief</div>
+        <div class="cl-plan__feature"><i class="fas fa-check"></i> Seasonal availability and permit windows confirmed before proposing</div>
+        <div class="cl-plan__feature"><i class="fas fa-check"></i> Multi-property itineraries combining camps across circuits</div>
+        <div class="cl-plan__feature"><i class="fas fa-check"></i> Fly-camp extensions, charter flights and boat transfers arranged</div>
+        <div class="cl-plan__feature"><i class="fas fa-check"></i> Response from a specialist — not an algorithm — within 24 hours</div>
+      </div>
+    </div>
+
+    <div class="cl-plan__card cl-reveal cl-reveal--delay-2">
+      <span class="cl-plan__card-label">Request Information</span>
+      <h3 class="cl-plan__card-heading">Tell Us Where You Want to Sleep</h3>
+      <p class="cl-plan__card-text">
+        Share your preferred dates, your party size, and which property or circuit interests you most. We will respond with a bespoke proposal, pricing, and availability confirmation within 24 hours.
+      </p>
+      <a href="contact.html" class="cl-btn-gold">
+        Begin Planning <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════
+     SCRIPTS
+═══════════════════════════ -->
+<script src="script.js"></script>
+<script>
+  /* ── Mobile menu ──────────────────────────── */
+  document.addEventListener('DOMContentLoaded', function () {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const overlay      = document.getElementById('overlay');
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width    = '100%';
+        document.body.style.top      = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width    = '';
+        document.body.style.top      = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('#mobileMenu a').forEach(l => l.addEventListener('click', toggleMenu));
+  });
+
+  /* ── Hero parallax ────────────────────────── */
+  const clBg = document.getElementById('clHeroParallax');
+  window.addEventListener('scroll', function () {
+    if (clBg && window.scrollY < window.innerHeight)
+      clBg.style.transform = `scale(1.08) translateY(${window.scrollY * 0.28}px)`;
+  }, { passive: true });
+
+  /* ── Scroll reveal ────────────────────────── */
+  const revealEls = document.querySelectorAll(
+    '.cl-reveal, .cl-reveal--left, .cl-reveal--right'
+  );
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }),
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  );
+  revealEls.forEach(el => obs.observe(el));
+
+  /* ── Smooth scroll for property nav ──────── */
+  document.querySelectorAll('.cl-property-nav__link').forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>

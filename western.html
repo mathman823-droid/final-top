@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Western Tanzania — Wild Frontiers</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --navy:       #143a74;
+      --gold:       #c9a84c;
+      --forest:     #1a4a2e;   /* Western Tanzania accent — deep jungle green */
+      --cream:      #f5f2ed;
+      --slate:      #19314e;
+      --text:       #2c2c2c;
+      --muted:      #666;
+      --white:      #ffffff;
+      --transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ══ HERO ══ */
+    .cp-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cp-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/mahalele.jpg');
+      background-size: cover;
+      background-position: center 35%;
+      will-change: transform;
+      transform: scale(1.08);
+    }
+
+    .cp-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 20, 10, 0.18) 0%,
+        rgba(5, 20, 10, 0.06) 28%,
+        rgba(5, 20, 10, 0.58) 68%,
+        rgba(5, 20, 10, 0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .cp-hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+    }
+
+    .cp-hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.2s ease forwards;
+    }
+
+    .cp-hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .cp-hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin: 0 0 22px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.4s ease forwards;
+    }
+
+    .cp-hero__title em { font-style: italic; color: var(--gold); }
+
+    .cp-hero__sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 640px;
+      line-height: 1.7;
+      margin: 0 0 40px;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.6s ease forwards;
+    }
+
+    .cp-hero__cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.8s ease forwards;
+    }
+
+    .cp-btn-primary {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      padding: 15px 38px;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .cp-btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      z-index: -1;
+    }
+
+    .cp-btn-primary:hover { border-color: var(--gold); color: var(--slate); }
+    .cp-btn-primary:hover::before { transform: scaleX(1); }
+
+    .cp-btn-ghost {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .cp-btn-ghost:hover { color: var(--gold); gap: 14px; }
+
+    .cp-hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      right: 60px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: cp-fadeIn 1.2s 1.4s ease forwards;
+    }
+
+    .cp-hero__scroll span {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      writing-mode: vertical-rl;
+    }
+
+    .cp-hero__scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: cp-scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ══ INTRO ══ */
+    .cp-intro {
+      background: var(--white);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .cp-intro__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .cp-intro__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0 0 30px;
+    }
+
+    .cp-intro__divider {
+      width: 56px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 30px;
+    }
+
+    .cp-intro__stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .cp-stat__number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      display: block;
+    }
+
+    .cp-stat__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .cp-intro__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .cp-intro__body p + p { margin-top: 20px; }
+
+    /* ══ DESTINATIONS TABS ══ */
+    .cp-destinations {
+      background: var(--cream);
+      padding: 100px 0;
+    }
+
+    .cp-destinations__header {
+      text-align: center;
+      padding: 0 40px;
+      margin-bottom: 70px;
+    }
+
+    .cp-section-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .cp-section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 16px;
+      line-height: 1.2;
+    }
+
+    .cp-section-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .cp-tabs {
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid rgba(20,58,116,0.15);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 40px;
+    }
+
+    .cp-tab {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 16px 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+
+    .cp-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 2px;
+      background: var(--navy);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .cp-tab.active, .cp-tab:hover { color: var(--navy); }
+    .cp-tab.active::after { transform: scaleX(1); }
+
+    .cp-panels { display: none; }
+    .cp-panel  { display: none; }
+
+    .cp-panel.active {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      min-height: 540px;
+    }
+
+    .cp-panel__image { position: relative; overflow: hidden; }
+
+    .cp-panel__image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s ease;
+    }
+
+    .cp-panel__image:hover img { transform: scale(1.04); }
+
+    .cp-panel__badge {
+      position: absolute;
+      top: 28px; left: 28px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+    }
+
+    .cp-panel__info {
+      background: var(--white);
+      padding: 56px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cp-panel__park {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .cp-panel__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0 0 24px;
+    }
+
+    .cp-panel__text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .cp-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .cp-highlight {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--navy);
+      background: rgba(20,58,116,0.07);
+      border: 1px solid rgba(20,58,116,0.18);
+      padding: 6px 16px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .cp-highlight:hover { background: var(--navy); color: var(--white); }
+
+    .cp-panel__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--gold);
+      width: fit-content;
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .cp-panel__link:hover { color: var(--gold); gap: 16px; }
+
+    /* ══ CHIMP ENCOUNTER FEATURE ══ */
+    .cp-chimp {
+      background: var(--forest);
+      padding: 90px 60px;
+    }
+
+    .cp-chimp__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .cp-chimp__eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .cp-chimp__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    .cp-chimp__heading em { font-style: italic; color: var(--gold); }
+
+    .cp-chimp__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.85;
+    }
+
+    .cp-chimp__body p + p { margin-top: 18px; }
+
+    /* Chimp fact cards */
+    .cp-chimp__facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cp-chimp-fact {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 28px 24px;
+      transition: background var(--transition);
+    }
+
+    .cp-chimp-fact:hover { background: rgba(255,255,255,0.12); }
+
+    .cp-chimp-fact__num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .cp-chimp-fact__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* ══ EDITORIAL BREAK ══ */
+    .cp-editorial {
+      position: relative;
+      height: 70vh;
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    .cp-editorial__bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      filter: brightness(0.55);
+    }
+
+    .cp-editorial__content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .cp-editorial__quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+      font-style: italic;
+      color: var(--white);
+      max-width: 820px;
+      line-height: 1.45;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.55);
+      margin-bottom: 24px;
+    }
+
+    .cp-editorial__attr {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ══ SEASONS ══ */
+    .cp-seasons {
+      background: var(--navy);
+      padding: 80px 60px;
+    }
+
+    .cp-seasons__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .cp-seasons__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .cp-seasons__heading em { font-style: italic; color: var(--gold); }
+
+    .cp-seasons__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .cp-season-card {
+      background: rgba(255,255,255,0.04);
+      padding: 30px 24px;
+      transition: background var(--transition);
+    }
+
+    .cp-season-card:hover { background: rgba(255,255,255,0.10); }
+
+    .cp-season-card__months {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .cp-season-card__name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .cp-season-card__desc {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    /* ══ EXPERIENCE MOSAIC ══ */
+    .cp-experiences {
+      padding: 100px 60px;
+      background: var(--white);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .cp-experiences__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .cp-experiences__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 300px 300px;
+      gap: 16px;
+    }
+
+    .cp-exp-card { position: relative; overflow: hidden; background: #ddd; }
+    .cp-exp-card:first-child { grid-row: 1 / 3; }
+
+    .cp-exp-card__img {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s ease;
+    }
+
+    .cp-exp-card:hover .cp-exp-card__img { transform: scale(1.06); }
+
+    .cp-exp-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(5,20,10,0.85) 0%, transparent 55%);
+      transition: background var(--transition);
+    }
+
+    .cp-exp-card:hover .cp-exp-card__overlay {
+      background: linear-gradient(to top, rgba(5,20,10,0.92) 0%, rgba(5,20,10,0.25) 55%);
+    }
+
+    .cp-exp-card__content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 30px;
+    }
+
+    .cp-exp-card__tag {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .cp-exp-card__name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    /* ══ PLAN CTA ══ */
+    .cp-plan {
+      background: var(--cream);
+      padding: 100px 60px;
+    }
+
+    .cp-plan__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .cp-plan__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .cp-plan__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 40px;
+    }
+
+    .cp-plan__features { display: flex; flex-direction: column; gap: 16px; }
+
+    .cp-plan__feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cp-plan__feature i { color: var(--gold); font-size: 1rem; width: 20px; text-align: center; }
+
+    .cp-plan__card { background: var(--navy); padding: 52px 44px; }
+
+    .cp-plan__card-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .cp-plan__card-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .cp-plan__card-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .cp-btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--slate);
+      background: var(--gold);
+      padding: 16px 36px;
+      border: 2px solid var(--gold);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .cp-btn-gold:hover { background: transparent; color: var(--gold); }
+
+    /* ══ REVEAL ANIMATIONS ══ */
+    .cp-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .cp-reveal.visible  { opacity: 1; transform: translateY(0); }
+    .cp-reveal--delay-1 { transition-delay: 0.12s; }
+    .cp-reveal--delay-2 { transition-delay: 0.24s; }
+    .cp-reveal--delay-3 { transition-delay: 0.38s; }
+
+    @keyframes cp-fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cp-fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes cp-scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1024px) {
+      .cp-intro         { grid-template-columns: 1fr; padding: 70px 40px; gap: 40px; }
+      .cp-panel.active  { grid-template-columns: 1fr; }
+      .cp-panel__image  { height: 340px; }
+      .cp-chimp__inner  { grid-template-columns: 1fr; gap: 50px; }
+      .cp-seasons__inner { grid-template-columns: 1fr; gap: 40px; padding: 60px 40px; }
+      .cp-seasons__grid { grid-template-columns: repeat(2, 1fr); }
+      .cp-experiences__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 260px 260px; }
+      .cp-exp-card:first-child { grid-row: auto; grid-column: 1 / 3; }
+      .cp-plan__inner   { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .cp-hero__content { padding: 0 28px 60px; }
+      .cp-hero__scroll  { display: none; }
+      .cp-intro         { padding: 60px 24px; }
+      .cp-intro__stats  { gap: 24px; flex-wrap: wrap; }
+      .cp-tabs          { padding: 0 16px; justify-content: flex-start; }
+      .cp-tab           { padding: 14px 18px; }
+      .cp-panel__info   { padding: 36px 28px; }
+      .cp-chimp         { padding: 60px 24px; }
+      .cp-chimp__facts  { grid-template-columns: 1fr; }
+      .cp-seasons       { padding: 60px 24px; }
+      .cp-seasons__grid { grid-template-columns: 1fr; }
+      .cp-experiences   { padding: 60px 24px; }
+      .cp-experiences__grid  { grid-template-columns: 1fr; grid-template-rows: repeat(5, 240px); }
+      .cp-exp-card:first-child { grid-column: auto; }
+      .cp-experiences__header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .cp-plan          { padding: 60px 24px; }
+      .cp-plan__card    { padding: 36px 28px; }
+      .cp-editorial__bg { background-attachment: scroll; }
+    }
+
+    /* ══════════════════════════════════
+       MOBILE STICKY CTA
+    ══════════════════════════════════ */
+    @media (max-width: 768px) {
+      /* Body bottom padding so sticky CTA never covers content */
+      body { padding-bottom: 68px; }
+    }
+
+    .cp-sticky-cta { display: none; }
+
+    @media (max-width: 768px) {
+      .cp-sticky-cta {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 8000;
+        background: linear-gradient(135deg, #0d1b2e 0%, #143a74 100%);
+        border-top: 2px solid #c9a84c;
+        padding: 10px 20px;
+        /* Respect iOS home indicator */
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+
+      .cp-sticky-cta__btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        background: #c9a84c;
+        color: #19314e;
+        font-family: 'Quicksand', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 14px 20px;
+        border-radius: 2px;
+        transition: background 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .cp-sticky-cta__btn:active {
+        background: #b8943e;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="header-container">
+    <a href="index.html"><img src="images/logo.png" alt="Wild Frontiers Logo" class="logo-img"></a>
+    <nav class="nav-menu">
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown"><a href="destinations.html" class="dropdown-toggle">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      <button id="hamburgerBtn" class="hamburger-btn">
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header"><a href="index.html"><img src="images/logo.png" alt="Wild Frontiers Logo" class="mobile-menu-logo"></a></div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div id="overlay" class="overlay"></div>
+</header>
+
+
+<!-- HERO -->
+<section class="cp-hero">
+  <div class="cp-hero__bg" id="heroParallax"></div>
+  <div class="cp-hero__overlay"></div>
+  <div class="cp-hero__content">
+    <span class="cp-hero__eyebrow">Wild Frontiers Tanzania</span>
+    <h1 class="cp-hero__title"><em>Western</em><br>Tanzania</h1>
+    <p class="cp-hero__sub">
+      The most remote corner of Africa's greatest safari nation. Ancient forests, great lakes, chimpanzees, and a wilderness so intact it feels like the continent's best-kept secret.
+    </p>
+    <div class="cp-hero__cta-row">
+      <a href="contact.html" class="cp-btn-primary">Plan Your Safari</a>
+      <a href="#destinations-section" class="cp-btn-ghost">
+        Explore the west <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  <div class="cp-hero__scroll">
+    <div class="cp-hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- INTRO -->
+<div class="cp-intro cp-reveal">
+  <div>
+    <span class="cp-intro__label">Western Tanzania</span>
+    <h2 class="cp-intro__heading">Where Africa's Last Forests Meet Its Oldest Lakes</h2>
+    <div class="cp-intro__divider"></div>
+    <div class="cp-intro__stats">
+      <div class="cp-stat">
+        <span class="cp-stat__number">3</span>
+        <span class="cp-stat__label">Remote Parks</span>
+      </div>
+      <div class="cp-stat">
+        <span class="cp-stat__number">98%</span>
+        <span class="cp-stat__label">DNA Match to Us</span>
+      </div>
+      <div class="cp-stat">
+        <span class="cp-stat__number">~1,000</span>
+        <span class="cp-stat__label">Wild Chimps</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-intro__body">
+    <p>
+      Western Tanzania is, without question, the most extraordinary and least-visited corner of Africa's greatest safari nation. Pressed against the shores of Lake Tanganyika — the world's second-deepest lake — and concealed within ancient miombo woodland, this region shelters three of Tanzania's most remote national parks.
+    </p>
+    <p>
+      At Mahale Mountains, wild chimpanzees live in the forest above the lake's turquoise shore — a sight that stops every visitor in their tracks. At Gombe Stream, where Jane Goodall conducted her pioneering research, the original chimpanzee community still roams the steep forest valleys. And at Katavi, dry-season hippo pools reach concentrations found nowhere else on the continent.
+    </p>
+    <p>
+      Getting here requires fly-in access, advance planning, and a genuine spirit of adventure. The rewards are encounters that feel like true discoveries — because in many ways, they still are.
+    </p>
+  </div>
+</div>
+
+
+<!-- DESTINATION TABS -->
+<section class="cp-destinations" id="destinations-section">
+  <div class="cp-destinations__header cp-reveal">
+    <span class="cp-section-label">Destinations</span>
+    <h2 class="cp-section-heading">The Parks of Western Tanzania</h2>
+    <p class="cp-section-sub">Three of Africa's most remote and extraordinary parks. Select a destination to explore its world.</p>
+  </div>
+
+  <div class="cp-tabs" role="tablist">
+    <button class="cp-tab active" data-panel="mahale">Mahale Mountains</button>
+    <button class="cp-tab" data-panel="gombe">Gombe Stream</button>
+    <button class="cp-tab" data-panel="katavi">Katavi</button>
+  </div>
+
+  <div class="cp-panels">
+
+    <!-- MAHALE -->
+    <div class="cp-panel active" id="panel-mahale">
+      <div class="cp-panel__image">
+        <img src="images/mah3.jpg" alt="Chimpanzees in Mahale Mountains forest above Lake Tanganyika">
+        <span class="cp-panel__badge">Best: May – Oct</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Mahale Mountains National Park</p>
+        <h3 class="cp-panel__title">Chimps Above the Crystal Lake</h3>
+        <p class="cp-panel__text">
+          Mahale Mountains is among the most breathtaking places on earth — a wall of forested mountains rising directly from the turquoise waters of Lake Tanganyika, sheltering one of Tanzania's largest habituated chimpanzee communities. There are no roads. You arrive by boat, track chimps on foot through ancient forest, and swim in one of the world's clearest freshwater lakes at sunset.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">Chimpanzee Trekking</span>
+          <span class="cp-highlight">Lake Tanganyika</span>
+          <span class="cp-highlight">Snorkelling</span>
+          <span class="cp-highlight">No Roads</span>
+          <span class="cp-highlight">Red-Tailed Monkeys</span>
+        </div>
+        <a href="mahale.html" class="cp-panel__link">
+          Explore Mahale <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- GOMBE -->
+    <div class="cp-panel" id="panel-gombe">
+      <div class="cp-panel__image">
+        <img src="images/gombee.jpg" alt="Chimpanzee in Gombe Stream forest where Jane Goodall researched">
+        <span class="cp-panel__badge">Year-Round</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Gombe Stream National Park</p>
+        <h3 class="cp-panel__title">Where Goodall Changed the World</h3>
+        <p class="cp-panel__text">
+          In 1960, Jane Goodall arrived at Gombe — Tanzania's smallest national park — and began research that would overturn our understanding of what it means to be human. The Kasekela chimpanzee community she studied still roams these forest valleys today, and trekking with them through the steep terrain of the Rift Valley escarpment remains one of the most profound wildlife encounters available to travellers.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">Habituated Chimps</span>
+          <span class="cp-highlight">Jane Goodall Legacy</span>
+          <span class="cp-highlight">Kasekela Community</span>
+          <span class="cp-highlight">Olive Baboons</span>
+          <span class="cp-highlight">Rift Valley Forest</span>
+        </div>
+        <a href="gombe.html" class="cp-panel__link">
+          Explore Gombe <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- KATAVI -->
+    <div class="cp-panel" id="panel-katavi">
+      <div class="cp-panel__image">
+        <img src="images/top14.jpg" alt="Enormous hippo concentration in Katavi dry season pool">
+        <span class="cp-panel__badge">Best: Jun – Oct</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Katavi National Park</p>
+        <h3 class="cp-panel__title">The Most Remote Safari on Earth</h3>
+        <p class="cp-panel__text">
+          Katavi is Tanzania's most isolated park — a vast, untouched floodplain where the dry season concentrates thousands of hippos, crocodiles, and buffalo into shrinking waterholes, attracting lion prides and hyena clans in numbers rarely witnessed elsewhere. The park receives fewer visitors in a year than the Ngorongoro Crater sees in a single morning.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">Hippo Pools</span>
+          <span class="cp-highlight">Buffalo Herds</span>
+          <span class="cp-highlight">Walking Safaris</span>
+          <span class="cp-highlight">Zero Crowds</span>
+          <span class="cp-highlight">Floodplain Predators</span>
+        </div>
+        <a href="katavi.html" class="cp-panel__link">
+          Explore Katavi <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CHIMP ENCOUNTER FEATURE SECTION -->
+<section class="cp-chimp">
+  <div class="cp-chimp__inner">
+
+    <div class="cp-reveal">
+      <span class="cp-chimp__eyebrow">The Signature Experience</span>
+      <h2 class="cp-chimp__heading">Chimpanzee Trekking — An <em>Encounter</em> That Changes Everything</h2>
+      <div class="cp-chimp__body">
+        <p>
+          Sharing 98.7% of our DNA, chimpanzees are our closest living relatives. To track them through dense forest — to sit quietly as a family group moves overhead, to meet the eyes of an elder male watching you with frank, knowing intelligence — is to experience something that sits outside ordinary language.
+        </p>
+        <p>
+          Both Mahale and Gombe offer daily trekking permits with small group sizes (maximum 6 guests per chimp group), ensuring the experience remains intimate and low-impact. Treks typically last 2–5 hours and are led by specialist forest guides who know each individual chimpanzee by name.
+        </p>
+      </div>
+    </div>
+
+    <div class="cp-chimp__facts cp-reveal cp-reveal--delay-2">
+      <div class="cp-chimp-fact">
+        <div class="cp-chimp-fact__num">98.7%</div>
+        <div class="cp-chimp-fact__label">DNA shared with humans — our closest living relative</div>
+      </div>
+      <div class="cp-chimp-fact">
+        <div class="cp-chimp-fact__num">~1,000</div>
+        <div class="cp-chimp-fact__label">Wild chimpanzees across Mahale and Gombe combined</div>
+      </div>
+      <div class="cp-chimp-fact">
+        <div class="cp-chimp-fact__num">Max 6</div>
+        <div class="cp-chimp-fact__label">Visitors per trekking group — for minimal disturbance</div>
+      </div>
+      <div class="cp-chimp-fact">
+        <div class="cp-chimp-fact__num">60+</div>
+        <div class="cp-chimp-fact__label">Years of continuous research at Gombe since Jane Goodall</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- EDITORIAL BREAK -->
+<div class="cp-editorial">
+  <div class="cp-editorial__bg" style="background-image:url('images/top16.jpg')"></div>
+  <div class="cp-editorial__content">
+    <blockquote class="cp-editorial__quote cp-reveal">
+      "A male sat two metres from me and held my gaze for what felt like a minute. I understood, in that moment, that he was not the animal. I was."
+    </blockquote>
+    <p class="cp-editorial__attr cp-reveal cp-reveal--delay-2">— A Wild Frontiers guest, Mahale Mountains 2024</p>
+  </div>
+</div>
+
+
+<!-- SEASONS -->
+<section class="cp-seasons">
+  <div class="cp-seasons__inner">
+    <div class="cp-reveal">
+      <span class="cp-section-label" style="color:var(--gold)">When to Visit</span>
+      <h2 class="cp-seasons__heading"><em>Timing</em> Is Everything<br>in the West</h2>
+    </div>
+    <div class="cp-seasons__grid cp-reveal cp-reveal--delay-2">
+      <div class="cp-season-card">
+        <p class="cp-season-card__months">Jan – Apr</p>
+        <h4 class="cp-season-card__name">Green & Lush</h4>
+        <p class="cp-season-card__desc">Gombe year-round at its greenest. Mahale chimp trekking possible but forest trails harder. Katavi waterholes beginning to fill — fewer dramatic scenes.</p>
+      </div>
+      <div class="cp-season-card">
+        <p class="cp-season-card__months">May – Jun</p>
+        <h4 class="cp-season-card__name">Shoulder Season</h4>
+        <p class="cp-season-card__desc">Mahale and Katavi open after April rains. Chimpanzees descend to lower forest elevations. Lake Tanganyika is at its calmest — ideal for boat arrivals.</p>
+      </div>
+      <div class="cp-season-card">
+        <p class="cp-season-card__months">Jul – Oct</p>
+        <h4 class="cp-season-card__name">Prime Season</h4>
+        <p class="cp-season-card__desc">The dry season peak. Katavi's hippo pools at maximum concentration. Chimpanzee sightings longest as fruiting trees bring communities to open clearings.</p>
+      </div>
+      <div class="cp-season-card">
+        <p class="cp-season-card__months">Nov – Dec</p>
+        <h4 class="cp-season-card__name">Short Rains Begin</h4>
+        <p class="cp-season-card__desc">Katavi closes in November. Gombe and Mahale remain open. Fewer visitors than peak season, but the western circuit's chimp trekking remains exceptional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERIENCE MOSAIC -->
+<section class="cp-experiences">
+  <div class="cp-experiences__header cp-reveal">
+    <div>
+      <span class="cp-section-label">Signature Experiences</span>
+      <h2 class="cp-section-heading" style="margin:0">What Awaits in the West</h2>
+    </div>
+    <a href="tour-packages.html" class="cp-panel__link">
+      View all packages <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="cp-experiences__grid">
+    <div class="cp-exp-card cp-reveal">
+      <div class="cp-exp-card__img" style="background-image:url('images/chapa.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Mahale</span>
+        <h3 class="cp-exp-card__name">Trekking with Wild Chimpanzees</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-1">
+      <div class="cp-exp-card__img" style="background-image:url('images/chapa1.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Katavi</span>
+        <h3 class="cp-exp-card__name">Dry Season Hippo Congregation</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-2">
+      <div class="cp-exp-card__img" style="background-image:url('images/chapa2.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Lake Tanganyika</span>
+        <h3 class="cp-exp-card__name">Snorkelling the World's Second-Deepest Lake</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-1">
+      <div class="cp-exp-card__img" style="background-image:url('images/chapa3.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Gombe</span>
+        <h3 class="cp-exp-card__name">Following the Kasekela Chimpanzee Community</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-2">
+      <div class="cp-exp-card__img" style="background-image:url('images/chapa4.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Katavi</span>
+        <h3 class="cp-exp-card__name">Walking Safari on the Katuma Floodplain</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PLAN CTA -->
+<section class="cp-plan">
+  <div class="cp-plan__inner">
+    <div class="cp-reveal">
+      <span class="cp-section-label">Start Planning</span>
+      <h2 class="cp-plan__heading">Your Western Tanzania Expedition Starts Here</h2>
+      <p class="cp-plan__body">
+        Western Tanzania demands specialist knowledge — fly-in logistics, seasonal park access, and permit booking weeks or months in advance. Wild Frontiers has been arranging western circuit expeditions for years, and we handle every detail so that all you carry into the forest is a sense of wonder.
+      </p>
+      <div class="cp-plan__features">
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Fly-in routing via Arusha, Dar, or Kigoma</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Advance chimpanzee permit booking secured</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Specialist chimp-trekking forest guides</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Combination packages: chimps + Katavi + safari</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Lake Tanganyika boat transfers arranged</div>
+      </div>
+    </div>
+    <div class="cp-plan__card cp-reveal cp-reveal--delay-2">
+      <span class="cp-plan__card-label">Get in Touch</span>
+      <h3 class="cp-plan__card-heading">Request Your Western Tanzania Itinerary</h3>
+      <p class="cp-plan__card-text">
+        Tell us your travel dates and which parks call to you. Our western specialists will respond within 24 hours with a bespoke proposal — and advise on permit availability for your dates.
+      </p>
+      <a href="contact.html" class="cp-btn-gold">
+        Begin Planning <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     MOBILE STICKY CTA
+══════════════════════════════════ -->
+<div class="cp-sticky-cta" role="complementary" aria-label="Book your safari">
+  <a href="contact.html" class="cp-sticky-cta__btn">
+    <i class="fas fa-compass"></i> Plan Your Safari
+  </a>
+</div>
+
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const overlay      = document.getElementById('overlay');
+    let isOpen = false;
+    function toggleMenu() {
+      isOpen = !isOpen;
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width    = '100%';
+        document.body.style.top      = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width    = '';
+        document.body.style.top      = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('#mobileMenu a').forEach(l => l.addEventListener('click', toggleMenu));
+  });
+
+  const heroBg = document.getElementById('heroParallax');
+  window.addEventListener('scroll', function () {
+    if (heroBg && window.scrollY < window.innerHeight)
+      heroBg.style.transform = `scale(1.08) translateY(${window.scrollY * 0.3}px)`;
+  }, { passive: true });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabs   = document.querySelectorAll('.cp-tab');
+    const panels = document.querySelectorAll('.cp-panel');
+    document.querySelector('.cp-panels').style.display = 'block';
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function () {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        const p = document.getElementById('panel-' + this.dataset.panel);
+        if (p) p.classList.add('active');
+      });
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.cp-reveal');
+  const revealObs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } }),
+    { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+  );
+  revealEls.forEach(el => revealObs.observe(el));
+</script>
+
+</body>
+</html>

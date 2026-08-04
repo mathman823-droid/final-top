@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+
+<body>
+    <header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html" style="color:#143a74; font-weight:600;">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+  <div class="hamburger-icon">
+    <span class="line0 line1"></span>
+    <span class="line0 line2"></span>
+    <span class="line0 line3"></span>
+  </div>
+</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+<div id="mobileMenu" class="mobile-menu">
+  <!-- Logo at Top Right -->
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+    </a>
+  </div>
+
+  <!-- Menu Items -->
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="tour-packages.html">Tour Packages</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact.html">Contacts</a>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      // 🔥 This is the important part - completely lock the page
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<section class="about-section">
+  <div class="about-container">
+
+    <!-- Centered Title -->
+    <div class="about-text">
+      <h2 class="title-underline">Our Why</h2>
+    </div>
+
+    <!-- Image left + Paragraph right -->
+    <div class="about-bottom">
+      <div class="about-image">
+        <img src="images/bush.jpg" alt="About us">
+      </div>
+      <p>Tanzania isn’t a destination to us. It’s home.
+It’s the place that taught us what wild really means: raw, unfiltered, and humbling. It’s the crackle of a campfire under a sky so thick with stars you feel you could scoop them with your hands. It’s the breathless moment when a lioness locks eyes with you from ten metres away and you realise, in that heartbeat, who truly belongs here. <br>
+We believe travel should leave you changed—not just with photos, but with dust on your soul and a deeper respect for the planet. <br> We built this company to protect what we love: the endless plains, the shy leopards in the craters, the Maasai communities who have guarded these lands for centuries, and the quiet corners tourists rarely reach. <br>
+Every safari we craft is an act of gratitude.
+Gratitude to the rangers who risk their lives against poachers. Gratitude to the wildlife that lets us witness their unbroken rituals. Gratitude to you—the rare traveller who chooses to tread lightly and see deeply. <br>
+We exist to keep Tanzania’s magic alive, untamed, and authentic.
+To hand it over, not as a product, but as a privilege.
+That is our why.
+And as long as the wildebeest still migrate and Kilimanjaro still wears its snow crown, we’ll be here—boots in the red earth, hearts wide open—sharing it with those who feel the same pull. <br>
+Welcome to Tanzania.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== OUR STORY – NOW WITH 3×3 IMAGE GRID ====== -->
+<section class="our-story-section">
+    <div class="story-container">
+
+        <h2 class="story-title">Our Story</h2>
+
+        <div class="story-content">
+            <!-- 3×3 Image Grid + bottom image, stacked in one column -->
+            <div class="story-image-column">
+                <div class="story-image-grid">
+                    <img src="images/st1.jpg" alt="Our Story 1">
+                    <img src="images/st2.jpg" alt="Our Story 2">
+                    <img src="images/st3.jpg" alt="Our Story 3">
+                    <img src="images/st4.jpg" alt="Our Story 4">
+                    <img src="images/st5.jpg" alt="Our Story 5">
+                    <img src="images/st6.jpg" alt="Our Story 6">
+                    <img src="images/st7.jpg" alt="Our Story 7">
+                    <img src="images/st8.jpg" alt="Our Story 8">
+                    <img src="images/st9.jpg" alt="Our Story 9">
+                </div>
+                <img src="images/top15.jpg" alt="Our Story" class="story-bottom-image">
+            </div> 
+
+            <!-- Text beside the grid (on desktop) -->
+            <div class="story-text">
+                <p>
+                    Top Nature Tanzania Safaris was born under an acacia tree, over a cup of strong chai, and from a promise Adam Stephen made to himself: that one day he would share his Tanzania in a way that honoured every story the land has ever told. <br>
+                    Adam grew up in a modern farming family in northern Tanzania—pioneers in their village. While many neighbours still used ox-ploughs, his parents were early adopters of better seed varieties, simple irrigation systems, and crop rotation, always searching for progress. Yet capital was scarce, and the red soil demanded hard work. Every child in the family went to school, but the day began before sunrise and ended long after dark: milking cows at 5 a.m., walking kilometres to class, then returning home to weed, harvest, and tend livestock under the setting sun. Education and effort were non-negotiable; they were the only inheritance his parents could guarantee. <br>
+                    His passion for the wild pulled him early. After completing his studies at the National College of Tourism with a focus on wildlife management and conservation, Adam spent more than three decades guiding in Tanzania’s most celebrated parks and reserves. He worked with some of the country’s most respected safari companies, earning a reputation for deep knowledge, quiet humility, and an almost uncanny ability to find the rare and the beautiful. His understanding of the savannah — its rhythms, its secrets, and its fragile balance — became legendary among colleagues and guests alike. <br>
+                    Because of that expertise and relentless dedication, Adam was awarded a scholarship to further his studies in South Africa for two years, an opportunity that broadened his vision of conservation and responsible tourism even further. When he returned, he carried not just knowledge, but a quiet determination: one day, he would create a company that honoured Tanzania the way it deserved to be honoured — with respect, integrity, and genuine care. <br>
+                    A passionate world traveller with an exceptional talent for turning dreams into flawless journeys, Deneen came with her family and closest friends through Adam’s Top Nature Tanzania safaris. What began as a trip became something deeper. Adam welcomed them not just into the bush, but into his home—sharing meals, stories, and laughter long into the night. A friendship took root, grounded in mutual respect and a shared belief that travel should be real, kind, and transformative. <br>
+                    That friendship grew into partnership between Adam and Deneen: Adam, the quiet master of the Tanzanian wild, and Deneen, the warm, meticulous heart who ensures every guest feels seen, safe, and wonderstruck. <br>
+                    It is two people — supported by a small, proud team of guides, drivers, and camp staff who grew up under these same skies — doing what we love, the way we believe it should always be done. <br>
+                    Our story is still being written, one guest, one sunrise, one quiet moment of awe at a time. 
+                    And we would be deeply honoured to write the next chapter with you.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== FOUNDERS & TEAM – HORIZONTAL SCROLLING CARDS ====== -->
+<section class="team-section">
+  <div class="team-container">
+    <h2 class="team-title">There is more to our Story.</h2>
+    <p class="team-intro">
+      At Top Nature Tanzania Safaris, we do more than craft journeys — we design experiences that connect people to the soul of Africa. Our dedicated U.S. sales representative, Deneen, and our Tanzania-based founder and lead operator, Adam, work hand in hand to provide seamless support from the first inquiry to the final farewell. With our own fleet of custom safari trucks and luxury transfer vehicles, and strong partnerships with the finest camps and lodges across Tanzania’s key destinations, we ensure every detail reflects comfort, authenticity, and adventure. We proudly collaborate with international travel companies, universities, institutions, and agencies to deliver tailor-made safaris that inspire, educate, and transform.
+    </p>
+
+    <div class="team-carousel-wrapper">
+      <!-- Carousel Track -->
+      <div class="team-carousel" id="teamCarousel">
+<div class="team-card">
+  <img src="images/ad1.jpg" alt="Learning Beyond Borders" class="team-card-img">
+  <div class="team-card-overlay"></div>
+  <div class="team-card-content">
+    <h3>Learning Beyond Borders</h3>
+    <p class="role">At Top Nature Tanzania Safaris, we proudly collaborate with universities and institutions around the world to create transformative educational experiences. From field research to cultural immersion and conservation learning, our programs bridge academics with the wild heart of Africa — inspiring the next generation of global thinkers and explorers.</p>
+  </div>
+</div>
+
+<div class="team-card">
+  <img src="images/ad2.jpg" alt="Giving Back to Our Communities" class="team-card-img">
+  <div class="team-card-overlay"></div>
+  <div class="team-card-content">
+    <h3>Giving Back to Our Communities</h3>
+    <p class="role">We believe true travel leaves a positive footprint. Our team supports local communities through charity initiatives that provide basic needs for orphans, along with school supplies and sports materials for children. Every safari booked contributes to brighter futures and stronger local foundations.</p>
+  </div>
+</div>
+
+<div class="team-card">
+  <img src="images/ad3.jpg" alt="Champions of Conservation" class="team-card-img">
+  <div class="team-card-overlay"></div>
+  <div class="team-card-content">
+    <h3>Champions of Conservation</h3>
+    <p class="role">Protecting nature is at the core of who we are. From our sustainable practices on safari to community outreach, we advocate for preserving Tanzania’s natural heritage. Our founder, Adam, even shared this vision in a U.S. high school talk — inspiring young minds to value and protect the planet we all share.</p>
+  </div>
+</div>
+
+<div class="team-card">
+  <img src="images/ad4.jpg" alt="Inclusive Journeys for All" class="team-card-img">
+  <div class="team-card-overlay"></div>
+  <div class="team-card-content">
+    <h3>Inclusive Journeys for All</h3>
+    <p class="role">Everyone deserves to experience the magic of Tanzania. We offer personalized services for travelers with disabilities, ensuring every comfort, accessibility need, and special requirement is thoughtfully arranged. With care, flexibility, and genuine hospitality, we make the wilderness welcoming to everyone.</p>
+  </div>
+</div>
+
+<div class="team-card">
+  <img src="images/ad6.jpg" alt="The Art of Luxury Safari" class="team-card-img">
+  <div class="team-card-overlay"></div>
+  <div class="team-card-content">
+    <h3>The Art of Luxury Safari</h3>
+    <p class="role">Step into the extraordinary. Our luxury safaris redefine exclusivity — blending elegant accommodations, expert-guided adventures, and seamless logistics for a truly effortless experience. With private vehicles, premium lodges, and personalized touches, we create safaris that go beyond luxury — they’re unforgettable stories of Africa, told your way.</p>
+  </div>
+</div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>

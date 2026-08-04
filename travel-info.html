@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Info | Top Nature Tanzania Safaris</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════
+       TRAVEL INFO PAGE — PAGE-SPECIFIC STYLES
+    ═══════════════════════════════════════ */
+
+    /* ── HERO ── */
+    .ti-hero {
+      position: relative;
+      width: 100%;
+      height: 88vh;
+      min-height: 540px;
+      overflow: hidden;
+    }
+
+    .ti-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(0.72);
+    }
+
+    /* gradient vignette — bottom-heavy so text pops */
+    .ti-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.08) 0%,
+        rgba(0,0,0,0.15) 50%,
+        rgba(0,0,0,0.62) 100%
+      );
+      z-index: 1;
+    }
+
+    .ti-hero-content {
+      position: absolute;
+      bottom: 72px;
+      left: 0;
+      right: 0;
+      padding: 0 60px;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .ti-hero-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .ti-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.15;
+      margin: 0 0 12px 0;
+    }
+
+    .ti-hero-title em {
+      font-style: italic;
+      color: #c9a84c;
+    }
+
+    .ti-hero-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.82);
+      margin: 0;
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    /* ── TAB NAV ── */
+    .ti-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #e5e2dd;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.06);
+    }
+
+    .ti-tabs-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      overflow-x: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .ti-tabs-inner::-webkit-scrollbar { display: none; }
+
+    .ti-tab-btn {
+      flex-shrink: 0;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 22px 28px;
+      cursor: pointer;
+      transition: color 0.25s, border-color 0.25s;
+      white-space: nowrap;
+    }
+
+    .ti-tab-btn:hover { color: #143a74; }
+
+    .ti-tab-btn.active {
+      color: #143a74;
+      border-bottom-color: #143a74;
+    }
+
+    /* ── SECTION BASE ── */
+    .ti-section {
+      display: none;
+      animation: tiFadeIn 0.45s ease forwards;
+    }
+
+    .ti-section.visible { display: block; }
+
+    @keyframes tiFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SHARED SECTION HEADER ── */
+    .ti-section-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 60px 48px;
+    }
+
+    .ti-section-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .ti-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 18px 0;
+      line-height: 1.25;
+    }
+
+    .ti-section-lead {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #555;
+      max-width: 700px;
+      margin: 0;
+    }
+
+    /* ══════════════════════════
+       SECTION 1 — BEST TIME
+    ══════════════════════════ */
+    .ti-seasons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid #e5e2dd;
+    }
+
+    .ti-season-card {
+      padding: 48px 40px 52px;
+      border-right: 1px solid #e5e2dd;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .ti-season-card:last-child { border-right: none; }
+
+    .ti-season-card:hover { background: #f9f7f4; }
+
+    .ti-season-icon {
+      font-size: 1.8rem;
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .ti-season-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .ti-season-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 6px 0;
+    }
+
+    .ti-season-months {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #143a74;
+      margin: 0 0 20px 0;
+      display: block;
+    }
+
+    .ti-season-desc {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: #555;
+      margin: 0;
+    }
+
+    /* Rating dots */
+    .ti-rating {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .ti-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ddd;
+    }
+
+    .ti-dot.filled { background: #c9a84c; }
+
+    /* Migration timeline strip */
+    .ti-migration-strip {
+      background: #0e2448;
+      padding: 56px 60px;
+    }
+
+    .ti-migration-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ti-migration-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.85);
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .ti-migration-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #fff;
+      margin: 0 0 40px 0;
+    }
+
+    .ti-timeline {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 24px;
+    }
+
+    .ti-month {
+      text-align: center;
+      padding: 0 2px;
+    }
+
+    .ti-month-name {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .ti-month-bar {
+      height: 6px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .ti-month-note {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.58rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.4;
+    }
+
+    .bar-south    { background: #4a7fbe; }
+    .bar-calving  { background: #c9a84c; }
+    .bar-north    { background: #2d8a5e; }
+    .bar-crossing { background: #e07b39; }
+    .bar-east     { background: #7b9ed9; }
+    .bar-return   { background: #9bc4a0; }
+    .bar-off      { background: rgba(255,255,255,0.1); }
+
+    .ti-legend {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .ti-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .ti-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════
+       SECTION 2 — VISAS & ENTRY
+    ══════════════════════════ */
+    .ti-entry-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .ti-info-block {
+      margin-bottom: 42px;
+    }
+
+    .ti-info-block:last-child { margin-bottom: 0; }
+
+    .ti-info-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .ti-info-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 14px 0;
+    }
+
+    .ti-info-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: #555;
+      margin: 0;
+    }
+
+    /* Checklist */
+    .ti-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ti-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.96rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .ti-checklist li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #143a74;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6l2.5 2.5 4.5-5' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: cover;
+    }
+
+    /* Sticky sidebar card */
+    .ti-aside-card {
+      background: #0e2448;
+      border-radius: 4px;
+      padding: 40px 36px;
+      color: #fff;
+      position: sticky;
+      top: 80px;
+    }
+
+    .ti-aside-card-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.85);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .ti-aside-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #fff;
+      margin: 0 0 20px 0;
+    }
+
+    .ti-aside-card p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.72);
+      margin: 0 0 28px 0;
+    }
+
+    .ti-aside-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .ti-aside-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .ti-aside-row:last-child { border-bottom: none; }
+
+    .ti-aside-row-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .ti-aside-row-val {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: right;
+    }
+
+    /* ETA pill */
+    .ti-eta-pill {
+      display: inline-block;
+      background: rgba(201,168,76,0.18);
+      color: #c9a84c;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(201,168,76,0.35);
+      margin-top: 24px;
+      display: block;
+    }
+
+    /* ══════════════════════════
+       SECTION 3 — HEALTH
+    ══════════════════════════ */
+    .ti-health-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: #e5e2dd;
+    }
+
+    .ti-health-tile {
+      background: #fff;
+      padding: 44px 36px;
+      transition: background 0.28s;
+    }
+
+    .ti-health-tile:hover { background: #f9f7f4; }
+
+    .ti-health-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #f0ece6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      color: #143a74;
+    }
+
+    .ti-health-tile h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 14px 0;
+    }
+
+    .ti-health-tile p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: #666;
+      margin: 0;
+    }
+
+    /* Alert band */
+    .ti-alert-band {
+      background: #fdf6e8;
+      border-top: 3px solid #c9a84c;
+      border-bottom: 3px solid #c9a84c;
+      padding: 36px 60px;
+      max-width: 100%;
+    }
+
+    .ti-alert-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .ti-alert-icon {
+      font-size: 1.4rem;
+      color: #c9a84c;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ti-alert-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: #4a3800;
+      margin: 0;
+    }
+
+    .ti-alert-text strong {
+      font-weight: 700;
+      color: #3a2d00;
+    }
+
+    /* ══════════════════════════
+       SECTION 4 — PACKING
+    ══════════════════════════ */
+    .ti-pack-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+    }
+
+    .ti-pack-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 60px;
+    }
+
+    .ti-pack-group {
+      margin-bottom: 40px;
+    }
+
+    .ti-pack-group:last-child { margin-bottom: 0; }
+
+    .ti-pack-group-title {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #143a74;
+      display: block;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e2dd;
+    }
+
+    .ti-pack-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ti-pack-list li {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.93rem;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0ece6;
+    }
+
+    .ti-pack-list li:last-child { border-bottom: none; }
+
+    .ti-pack-list li i {
+      color: #c9a84c;
+      font-size: 0.75rem;
+      width: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Luggage tip */
+    .ti-luggage-tip {
+      background: #0e2448;
+      border-radius: 4px;
+      padding: 36px 40px;
+      margin-top: 0;
+    }
+
+    .ti-luggage-tip h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #fff;
+      margin: 0 0 12px 0;
+    }
+
+    .ti-luggage-tip p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.7);
+      margin: 0;
+    }
+
+    /* ══════════════════════════
+       SECTION 5 — MONEY & TIPS
+    ══════════════════════════ */
+    .ti-money-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+    }
+
+    .ti-money-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .ti-money-card {
+      border: 1px solid #e5e2dd;
+      border-radius: 4px;
+      padding: 32px 28px;
+      transition: box-shadow 0.28s, transform 0.28s;
+    }
+
+    .ti-money-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+
+    .ti-money-card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .ti-money-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 12px 0;
+    }
+
+    .ti-money-card p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: #666;
+      margin: 0;
+    }
+
+    /* Tipping guide table */
+    .ti-tipping-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 28px 0;
+    }
+
+    .ti-tip-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ti-tip-table thead th {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      text-align: left;
+      padding: 14px 20px;
+      border-bottom: 2px solid #e5e2dd;
+      font-weight: 400;
+    }
+
+    .ti-tip-table tbody tr {
+      border-bottom: 1px solid #f0ece6;
+      transition: background 0.2s;
+    }
+
+    .ti-tip-table tbody tr:hover { background: #faf8f5; }
+
+    .ti-tip-table tbody td {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.93rem;
+      color: #444;
+      padding: 18px 20px;
+    }
+
+    .ti-tip-table tbody td:nth-child(2) {
+      font-weight: 700;
+      color: #143a74;
+    }
+
+    .ti-tip-table tbody td:last-child {
+      font-size: 0.82rem;
+      color: #888;
+    }
+
+    /* ══════════════════════════
+       SECTION 6 — CULTURE
+    ══════════════════════════ */
+    .ti-culture-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+    }
+
+    .ti-culture-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 64px;
+    }
+
+    /* Do / Don't two-column */
+    .ti-do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .ti-do-col, .ti-dont-col {
+      padding: 32px 28px;
+      border-radius: 4px;
+    }
+
+    .ti-do-col {
+      background: #f0f7f4;
+      border-top: 3px solid #2d8a5e;
+    }
+
+    .ti-dont-col {
+      background: #fef4f2;
+      border-top: 3px solid #c9502a;
+    }
+
+    .ti-do-col h4, .ti-dont-col h4 {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin: 0 0 20px 0;
+    }
+
+    .ti-do-col h4 { color: #2d8a5e; }
+    .ti-dont-col h4 { color: #c9502a; }
+
+    .ti-do-col ul, .ti-dont-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ti-do-col ul li, .ti-dont-col ul li {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      color: #444;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .ti-do-col ul li::before {
+      content: '✓';
+      color: #2d8a5e;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ti-dont-col ul li::before {
+      content: '✕';
+      color: #c9502a;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Swahili phrases */
+    .ti-phrases-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin: 0 0 28px 0;
+    }
+
+    .ti-phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .ti-phrase-card {
+      background: #f9f7f4;
+      border-radius: 4px;
+      padding: 22px 20px;
+      border-left: 2px solid #c9a84c;
+    }
+
+    .ti-phrase-swahili {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #143a74;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ti-phrase-english {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: #888;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    /* ══════════════════════════
+       CTA BANNER
+    ══════════════════════════ */
+    .ti-cta-banner {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 42vw, 460px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ti-cta-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+    }
+
+    .ti-cta-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px;
+    }
+
+    .ti-cta-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.9);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .ti-cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      color: #fff;
+      margin: 0 0 14px 0;
+    }
+
+    .ti-cta-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.72);
+      margin: 0 0 36px 0;
+    }
+
+    .ti-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0e2448;
+      background: #c9a84c;
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: background 0.28s, transform 0.28s;
+    }
+
+    .ti-cta-btn:hover {
+      background: #dbbe6a;
+      transform: translateY(-3px);
+    }
+
+    /* ══════════════════════════
+       RESPONSIVE
+    ══════════════════════════ */
+    @media (max-width: 1024px) {
+      .ti-seasons-grid { grid-template-columns: repeat(2, 1fr); }
+      .ti-health-grid { grid-template-columns: repeat(2, 1fr); }
+      .ti-money-cards { grid-template-columns: repeat(2, 1fr); }
+      .ti-phrases-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .ti-hero-content { bottom: 48px; padding: 0 24px; }
+      .ti-section-header { padding: 48px 24px 32px; }
+      .ti-seasons-grid { grid-template-columns: 1fr; }
+      .ti-season-card { border-right: none; border-bottom: 1px solid #e5e2dd; }
+      .ti-season-card:last-child { border-bottom: none; }
+      .ti-migration-strip { padding: 40px 24px; }
+      .ti-timeline { grid-template-columns: repeat(6, 1fr); gap: 4px; }
+      .ti-entry-layout { grid-template-columns: 1fr; gap: 40px; padding: 0 24px 60px; }
+      .ti-aside-card { position: static; }
+      .ti-health-grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
+      .ti-alert-band { padding: 28px 24px; }
+      .ti-pack-section { padding: 0 24px 60px; }
+      .ti-pack-columns { grid-template-columns: 1fr; gap: 32px; }
+      .ti-money-layout { padding: 0 24px 60px; }
+      .ti-money-cards { grid-template-columns: 1fr; }
+      .ti-culture-layout { padding: 0 24px 60px; }
+      .ti-culture-split { grid-template-columns: 1fr; gap: 40px; }
+      .ti-do-dont { grid-template-columns: 1fr; }
+      .ti-phrases-grid { grid-template-columns: 1fr 1fr; }
+      .ti-tabs-inner { padding: 0 16px; }
+      .ti-tab-btn { padding: 18px 18px; font-size: 0.72rem; }
+    }
+
+    @media (max-width: 480px) {
+      .ti-phrases-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Hide hamburger on desktop, show on mobile */
+    @media (min-width: 769px) {
+      .hamburger-btn { display: none; }
+      .desktop-menu { display: flex !important; }
+    }
+    @media (max-width: 768px) {
+      .desktop-menu { display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="logo-img">
+    </a>
+    <nav class="nav-menu">
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html" style="color:#143a74; font-weight:600;">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      <button id="hamburgerBtn" class="hamburger-btn">
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Logo" class="mobile-menu-logo">
+      </a>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const overlay      = document.getElementById('overlay');
+    let isOpen = false;
+    function toggleMenu() {
+      isOpen = !isOpen;
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('#mobileMenu a').forEach(l => l.addEventListener('click', toggleMenu));
+  });
+</script>
+
+<!-- ══════ HERO ══════ -->
+<section class="ti-hero">
+  <img
+    src="images/tra.jpg"
+    alt="Savanna plains of Tanzania at golden hour"
+    class="ti-hero-img">
+  <div class="ti-hero-content">
+    <span class="ti-hero-eyebrow">Tanzania Safari Intelligence</span>
+    <h1 class="ti-hero-title">
+      Everything you need<br>to know before you <em>arrive.</em>
+    </h1>
+    <p class="ti-hero-sub">Visas, vaccines, what to pack, when to go — the practical detail that turns a good trip into a seamless one.</p>
+  </div>
+</section>
+
+<!-- ══════ STICKY TAB NAV ══════ -->
+<nav class="ti-tabs" aria-label="Travel info sections">
+  <div class="ti-tabs-inner">
+    <button class="ti-tab-btn active" data-target="best-time">When to Go</button>
+    <button class="ti-tab-btn" data-target="visas">Visas &amp; Entry</button>
+    <button class="ti-tab-btn" data-target="health">Health &amp; Safety</button>
+    <button class="ti-tab-btn" data-target="packing">What to Pack</button>
+    <button class="ti-tab-btn" data-target="money">Money &amp; Tipping</button>
+    <button class="ti-tab-btn" data-target="culture">Culture &amp; Etiquette</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — BEST TIME TO VISIT
+══════════════════════════════════════ -->
+<section id="best-time" class="ti-section visible">
+  <div class="ti-section-header">
+    <span class="ti-section-eyebrow">Timing Is Everything</span>
+    <h2 class="ti-section-title">When to Visit Tanzania</h2>
+    <p class="ti-section-lead">Tanzania's seasons are shaped by two rains and one of nature's greatest spectacles. Understanding them is the single most important planning decision you'll make.</p>
+  </div>
+
+  <div class="ti-seasons-grid">
+    <!-- Jan–Mar -->
+    <div class="ti-season-card">
+      <span class="ti-season-icon">🌦️</span>
+      <span class="ti-season-label">Short Rains Wind Down</span>
+      <h3 class="ti-season-name">Green Season</h3>
+      <span class="ti-season-months">January – March</span>
+      <div class="ti-rating">
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot"></span>
+        <span class="ti-dot"></span>
+      </div>
+      <p class="ti-season-desc">The Serengeti is emerald-lush. Wildebeest calving peaks in late January and February, drawing vast predator activity around the Ndutu plains. Ngorongoro crater fills with zebra and gazelle. Fewer crowds, lower rates, and a certain wild intimacy define this season.</p>
+    </div>
+
+    <!-- Apr–May -->
+    <div class="ti-season-card">
+      <span class="ti-season-icon">🌧️</span>
+      <span class="ti-season-label">Long Rains</span>
+      <h3 class="ti-season-name">Low Season</h3>
+      <span class="ti-season-months">April – May</span>
+      <div class="ti-rating">
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot"></span>
+        <span class="ti-dot"></span>
+        <span class="ti-dot"></span>
+      </div>
+      <p class="ti-season-desc">The long rains bring heavy afternoon downpours and some inaccessible roads. Many camps close. However, the landscape is spectacular, birdlife peaks, and those who do travel enjoy rock-bottom prices and virtually private game drives.</p>
+    </div>
+
+    <!-- Jun–Oct -->
+    <div class="ti-season-card">
+      <span class="ti-season-icon">☀️</span>
+      <span class="ti-season-label">Peak Season</span>
+      <h3 class="ti-season-name">Dry Season</h3>
+      <span class="ti-season-months">June – October</span>
+      <div class="ti-rating">
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+      </div>
+      <p class="ti-season-desc">Tanzania's finest wildlife window. Dry conditions concentrate animals at water sources. The Great Migration thunders north through the Grumeti and Mara River. Nights cool pleasantly. Book 9–12 months ahead for top camps. The Mara River crossings (July–September) are the highlight of the year.</p>
+    </div>
+
+    <!-- Nov–Dec -->
+    <div class="ti-season-card">
+      <span class="ti-season-icon">🌤️</span>
+      <span class="ti-season-label">Short Rains</span>
+      <h3 class="ti-season-name">Shoulder Season</h3>
+      <span class="ti-season-months">November – December</span>
+      <div class="ti-rating">
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot filled"></span>
+        <span class="ti-dot"></span>
+      </div>
+      <p class="ti-season-desc">Brief afternoon showers freshen the plains without closing tracks. Wildebeest begin their return south. Zanzibar's beaches are perfect — warm and dry. An excellent value window with good game viewing, especially for bird enthusiasts and photographers seeking green landscapes and dramatic skies.</p>
+    </div>
+  </div>
+
+  <!-- Migration timeline -->
+  <div class="ti-migration-strip">
+    <div class="ti-migration-inner">
+      <span class="ti-migration-label">Annual Movement Tracker</span>
+      <h3 class="ti-migration-title">The Great Migration — Month by Month</h3>
+      <div class="ti-timeline">
+        <div class="ti-month">
+          <span class="ti-month-name">Jan</span>
+          <div class="ti-month-bar bar-calving"></div>
+          <div class="ti-month-note">Calving</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Feb</span>
+          <div class="ti-month-bar bar-calving"></div>
+          <div class="ti-month-note">Calving</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Mar</span>
+          <div class="ti-month-bar bar-south"></div>
+          <div class="ti-month-note">S. Serengeti</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Apr</span>
+          <div class="ti-month-bar bar-south"></div>
+          <div class="ti-month-note">Moving West</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">May</span>
+          <div class="ti-month-bar bar-south"></div>
+          <div class="ti-month-note">W. Corridor</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Jun</span>
+          <div class="ti-month-bar bar-crossing"></div>
+          <div class="ti-month-note">Grumeti</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Jul</span>
+          <div class="ti-month-bar bar-crossing"></div>
+          <div class="ti-month-note">Mara River!</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Aug</span>
+          <div class="ti-month-bar bar-north"></div>
+          <div class="ti-month-note">Masai Mara</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Sep</span>
+          <div class="ti-month-bar bar-north"></div>
+          <div class="ti-month-note">Masai Mara</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Oct</span>
+          <div class="ti-month-bar bar-return"></div>
+          <div class="ti-month-note">Returning</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Nov</span>
+          <div class="ti-month-bar bar-east"></div>
+          <div class="ti-month-note">E. Serengeti</div>
+        </div>
+        <div class="ti-month">
+          <span class="ti-month-name">Dec</span>
+          <div class="ti-month-bar bar-calving"></div>
+          <div class="ti-month-note">Ndutu Area</div>
+        </div>
+      </div>
+      <div class="ti-legend">
+        <div class="ti-legend-item"><span class="ti-legend-dot" style="background:#c9a84c;"></span> Calving Season</div>
+        <div class="ti-legend-item"><span class="ti-legend-dot" style="background:#4a7fbe;"></span> Southern Serengeti</div>
+        <div class="ti-legend-item"><span class="ti-legend-dot" style="background:#e07b39;"></span> River Crossings</div>
+        <div class="ti-legend-item"><span class="ti-legend-dot" style="background:#2d8a5e;"></span> Masai Mara (Kenya)</div>
+        <div class="ti-legend-item"><span class="ti-legend-dot" style="background:#7b9ed9;"></span> Eastern Serengeti</div>
+        <div class="ti-legend-item"><span class="ti-legend-dot" style="background:#9bc4a0;"></span> Returning South</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — VISAS & ENTRY
+══════════════════════════════════════ -->
+<section id="visas" class="ti-section">
+  <div class="ti-section-header">
+    <span class="ti-section-eyebrow">Documentation</span>
+    <h2 class="ti-section-title">Visas &amp; Entry Requirements</h2>
+    <p class="ti-section-lead">Tanzania welcomes visitors with a straightforward entry process. Most nationalities can obtain a visa on arrival or apply online in advance — we strongly recommend the latter.</p>
+  </div>
+
+  <div class="ti-entry-layout">
+    <div>
+      <div class="ti-info-block">
+        <span class="ti-info-label">Online Application (Recommended)</span>
+        <h3 class="ti-info-heading">Tanzania eVisa</h3>
+        <p class="ti-info-text">Apply at <strong>eservices.immigration.go.tz</strong> a minimum of 14 days before travel. Processing typically takes 5–10 business days. Your approval email is printed and presented alongside your passport at the immigration desk at JRO (Kilimanjaro International Airport) or DAR (Julius Nyerere International Airport).</p>
+      </div>
+
+      <div class="ti-info-block">
+        <span class="ti-info-label">Passport Requirements</span>
+        <h3 class="ti-info-heading">What Your Passport Must Show</h3>
+        <ul class="ti-checklist">
+          <li>Valid for at least 6 months beyond your departure date from Tanzania</li>
+          <li>At least 2 blank visa pages remaining</li>
+          <li>A return or onward airline ticket</li>
+          <li>Proof of sufficient funds for your stay</li>
+          <li>Yellow fever certificate (if arriving from endemic countries)</li>
+        </ul>
+      </div>
+
+      <div class="ti-info-block">
+        <span class="ti-info-label">Zanzibar — Separate Notes</span>
+        <h3 class="ti-info-heading">Visiting Zanzibar</h3>
+        <p class="ti-info-text">Zanzibar uses the same Tanzania single-entry visa. However, if you fly Mainland → Zanzibar → back to Mainland, be aware that some nationalities may be charged twice under a dual-use interpretation. We'll advise based on your nationality. A multi-entry visa is the safe choice for itineraries combining both.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="ti-aside-card">
+        <span class="ti-aside-card-label">Quick Reference</span>
+        <h3>Visa at a Glance</h3>
+        <p>Standard tourist single-entry visa. Most nationalities are eligible online or on arrival.</p>
+        <div class="ti-aside-rows">
+          <div class="ti-aside-row">
+            <span class="ti-aside-row-label">Single Entry</span>
+            <span class="ti-aside-row-val">USD $50</span>
+          </div>
+          <div class="ti-aside-row">
+            <span class="ti-aside-row-label">Multiple Entry</span>
+            <span class="ti-aside-row-val">USD $100</span>
+          </div>
+          <div class="ti-aside-row">
+            <span class="ti-aside-row-label">Transit Visa</span>
+            <span class="ti-aside-row-val">USD $30</span>
+          </div>
+          <div class="ti-aside-row">
+            <span class="ti-aside-row-label">Duration of Stay</span>
+            <span class="ti-aside-row-val">Up to 90 days</span>
+          </div>
+          <div class="ti-aside-row">
+            <span class="ti-aside-row-label">Currency at Entry</span>
+            <span class="ti-aside-row-val">USD cash only</span>
+          </div>
+          <div class="ti-aside-row">
+            <span class="ti-aside-row-label">East African Tourist Visa</span>
+            <span class="ti-aside-row-val">USD $100 — covers TZ, KE, UG</span>
+          </div>
+        </div>
+        <span class="ti-eta-pill">✦ Visa fees subject to change — verify at time of travel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — HEALTH & SAFETY
+══════════════════════════════════════ -->
+<section id="health" class="ti-section">
+  <div class="ti-section-header">
+    <span class="ti-section-eyebrow">Wellbeing on Safari</span>
+    <h2 class="ti-section-title">Health &amp; Safety Essentials</h2>
+    <p class="ti-section-lead">Staying healthy on safari is largely a matter of preparation. Your doctor and a travel medicine clinic are your first stop — we've compiled the key considerations to guide that conversation.</p>
+  </div>
+
+  <div class="ti-alert-band">
+    <div class="ti-alert-inner">
+      <span class="ti-alert-icon"><i class="fas fa-triangle-exclamation"></i></span>
+      <p class="ti-alert-text"><strong>Consult a travel medicine specialist 6–8 weeks before departure.</strong> Tanzania is in a malaria-endemic zone. Prophylaxis, together with the practical precautions below, dramatically reduces your risk. We are not medical professionals — this page is a guide, not medical advice.</p>
+    </div>
+  </div>
+
+  <div class="ti-health-grid">
+    <div class="ti-health-tile">
+      <div class="ti-health-icon"><i class="fas fa-mosquito"></i></div>
+      <h3>Malaria Prevention</h3>
+      <p>Tanzania has year-round malaria transmission, with higher risk during and after the rains. Antimalarial medication (atovaquone-proguanil, doxycycline, or mefloquine) is strongly recommended. Use DEET-based insect repellent, wear long sleeves at dusk, and sleep under a net — all quality camps provide these.</p>
+    </div>
+
+    <div class="ti-health-tile">
+      <div class="ti-health-icon"><i class="fas fa-syringe"></i></div>
+      <h3>Recommended Vaccines</h3>
+      <p>Ensure your routine vaccines are current, then speak with your doctor about: Hepatitis A &amp; B, Typhoid, Meningitis, Rabies (if trekking or camping), and Yellow Fever (mandatory if arriving from endemic countries). Proof of Yellow Fever vaccination may be required at the border.</p>
+    </div>
+
+    <div class="ti-health-tile">
+      <div class="ti-health-icon"><i class="fas fa-droplet"></i></div>
+      <h3>Food &amp; Water</h3>
+      <p>Drink only bottled or lodge-provided filtered water — never tap. Avoid ice in towns and street food where preparation hygiene is uncertain. Safari camps maintain high standards and water is always supplied. Carry oral rehydration sachets; the equatorial sun dehydrates faster than you expect.</p>
+    </div>
+
+    <div class="ti-health-tile">
+      <div class="ti-health-icon"><i class="fas fa-sun"></i></div>
+      <h3>Sun &amp; Heat</h3>
+      <p>Tanzania sits near the equator. SPF 50+ sunscreen, a wide-brimmed hat, and UV-blocking sunglasses are non-negotiable. Altitude in areas like Ngorongoro (2,300m / 7,500ft) adds UV intensity and can cause mild altitude sickness — rest and hydrate on arrival day.</p>
+    </div>
+
+    <div class="ti-health-tile">
+      <div class="ti-health-icon"><i class="fas fa-kit-medical"></i></div>
+      <h3>Travel Insurance</h3>
+      <p>Medical evacuation from remote safari areas can cost upwards of $30,000 USD. Comprehensive travel insurance that explicitly covers emergency evacuation and medical treatment is <strong>essential</strong> — not optional. We require proof of coverage before your final itinerary is confirmed.</p>
+    </div>
+
+    <div class="ti-health-tile">
+      <div class="ti-health-icon"><i class="fas fa-shield-halved"></i></div>
+      <h3>Wildlife Safety</h3>
+      <p>Tanzania is generally very safe for tourists. Always follow your guide's instructions in the bush. Keep vehicle windows up around lion and buffalo. In Arusha and Dar es Salaam, use hotel-recommended taxis, keep valuables concealed, and avoid walking alone at night in unfamiliar areas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — WHAT TO PACK
+══════════════════════════════════════ -->
+<section id="packing" class="ti-section">
+  <div class="ti-section-header">
+    <span class="ti-section-eyebrow">The Safari Kit</span>
+    <h2 class="ti-section-title">What to Pack</h2>
+    <p class="ti-section-lead">The golden rule: neutral earth tones and light layers. Safari vehicles are open-sided, mornings at altitude are cold, and afternoons can reach 35°C. Pack for contrast.</p>
+  </div>
+
+  <div class="ti-pack-section">
+    <div class="ti-pack-columns">
+      <div>
+        <div class="ti-pack-group">
+          <span class="ti-pack-group-title">Clothing</span>
+          <ul class="ti-pack-list">
+            <li><i class="fas fa-circle-dot"></i> Lightweight long-sleeved shirts in khaki, olive, or tan</li>
+            <li><i class="fas fa-circle-dot"></i> 2–3 pairs of quick-dry safari trousers</li>
+            <li><i class="fas fa-circle-dot"></i> Fleece or lightweight down jacket (mornings are cold)</li>
+            <li><i class="fas fa-circle-dot"></i> Comfortable walking shoes &amp; one pair of sandals</li>
+            <li><i class="fas fa-circle-dot"></i> Wide-brimmed hat (packable)</li>
+            <li><i class="fas fa-circle-dot"></i> Light rain jacket (especially Nov–May)</li>
+            <li><i class="fas fa-circle-dot"></i> Swimwear for lodges with pools &amp; Zanzibar</li>
+            <li><i class="fas fa-circle-dot"></i> Smart-casual evening wear for dinner at camps</li>
+          </ul>
+        </div>
+
+        <div class="ti-pack-group">
+          <span class="ti-pack-group-title">Colours to Avoid</span>
+          <ul class="ti-pack-list">
+            <li><i class="fas fa-circle-dot"></i> White — shows dust and can startle wildlife</li>
+            <li><i class="fas fa-circle-dot"></i> Bright red or orange — distresses some animals</li>
+            <li><i class="fas fa-circle-dot"></i> Dark navy or black — attracts tsetse flies</li>
+            <li><i class="fas fa-circle-dot"></i> Camouflage — illegal in Tanzania (military association)</li>
+          </ul>
+        </div>
+
+        <div class="ti-luggage-tip">
+          <h3>Soft-sided Bags Only</h3>
+          <p>Light aircraft fly-in safari routes have strict luggage restrictions: typically 15 kg (33 lbs) total, in a soft duffel bag only — no hard-shell suitcases. We'll advise your exact allowance at itinerary confirmation. Store extra luggage securely at your Arusha hotel.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="ti-pack-group">
+          <span class="ti-pack-group-title">Optics &amp; Electronics</span>
+          <ul class="ti-pack-list">
+            <li><i class="fas fa-circle-dot"></i> Binoculars — 8×42 or 10×42 recommended</li>
+            <li><i class="fas fa-circle-dot"></i> Camera with telephoto lens (200–400mm ideal)</li>
+            <li><i class="fas fa-circle-dot"></i> Extra memory cards and batteries</li>
+            <li><i class="fas fa-circle-dot"></i> Universal power adapter (Tanzania uses Type G / UK plugs)</li>
+            <li><i class="fas fa-circle-dot"></i> Portable power bank for game drives</li>
+            <li><i class="fas fa-circle-dot"></i> Dust-proof camera bag or dry bag</li>
+          </ul>
+        </div>
+
+        <div class="ti-pack-group">
+          <span class="ti-pack-group-title">Health &amp; Personal</span>
+          <ul class="ti-pack-list">
+            <li><i class="fas fa-circle-dot"></i> Prescribed antimalarial medication</li>
+            <li><i class="fas fa-circle-dot"></i> DEET insect repellent (50% concentration)</li>
+            <li><i class="fas fa-circle-dot"></i> SPF 50+ sunscreen (generous quantities)</li>
+            <li><i class="fas fa-circle-dot"></i> Lip balm with UV protection</li>
+            <li><i class="fas fa-circle-dot"></i> Hand sanitiser &amp; wet wipes</li>
+            <li><i class="fas fa-circle-dot"></i> Personal first aid kit &amp; any prescription medications</li>
+            <li><i class="fas fa-circle-dot"></i> Reusable water bottle (camps filter water)</li>
+          </ul>
+        </div>
+
+        <div class="ti-pack-group">
+          <span class="ti-pack-group-title">Documents &amp; Finance</span>
+          <ul class="ti-pack-list">
+            <li><i class="fas fa-circle-dot"></i> Passport + printed eVisa approval</li>
+            <li><i class="fas fa-circle-dot"></i> Travel insurance certificate (emergency evacuation cover)</li>
+            <li><i class="fas fa-circle-dot"></i> Itinerary and booking confirmation copies</li>
+            <li><i class="fas fa-circle-dot"></i> USD cash in small denominations for tips &amp; purchases</li>
+            <li><i class="fas fa-circle-dot"></i> Two credit cards (notify your bank before travel)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — MONEY & TIPPING
+══════════════════════════════════════ -->
+<section id="money" class="ti-section">
+  <div class="ti-section-header">
+    <span class="ti-section-eyebrow">Practical Finance</span>
+    <h2 class="ti-section-title">Money &amp; Tipping in Tanzania</h2>
+    <p class="ti-section-lead">The Tanzanian shilling is the local currency, but the US dollar is widely accepted across safari camps, national parks, and tourist services. Here's what you need to know.</p>
+  </div>
+
+  <div class="ti-money-layout">
+    <div class="ti-money-cards">
+      <div class="ti-money-card">
+        <span class="ti-money-card-icon">💵</span>
+        <h3>Currency</h3>
+        <p>The official currency is the Tanzanian Shilling (TZS). USD is universally accepted in tourist areas and for national park fees. Bring new, clean USD bills printed after 2009 — older or marked notes are often refused. Bills of $50 and $100 get the best exchange rates.</p>
+      </div>
+      <div class="ti-money-card">
+        <span class="ti-money-card-icon">🏧</span>
+        <h3>ATMs &amp; Cards</h3>
+        <p>ATMs are available in Arusha, Dar es Salaam, and Zanzibar Stone Town. They dispense Tanzanian shillings only. Major credit cards (Visa, Mastercard) work at larger hotels and shops, but most safari camps are cash-based. Always carry USD as backup — do not rely solely on plastic.</p>
+      </div>
+      <div class="ti-money-card">
+        <span class="ti-money-card-icon">💱</span>
+        <h3>Exchange Tips</h3>
+        <p>Exchange at authorised bureaux de change in Arusha or the airport rather than unofficial street exchanges. Avoid exchanging money at hotels — rates are poor. The USD/TZS rate fluctuates; check it the week before travel. Don't exchange more than you need as converting TZS back to USD is difficult.</p>
+      </div>
+    </div>
+
+    <!-- Tipping table -->
+    <h3 class="ti-tipping-title">Tipping Guide</h3>
+    <p style="font-family:'Quicksand',sans-serif; font-size:0.96rem; color:#666; margin: 0 0 28px 0; line-height:1.72;">Gratuities are an important part of safari staff income. The following amounts are widely respected guidelines — not obligations. Your guide's outstanding local knowledge, your tracker's sharp eyes, and the camp team's warmth all make your safari what it is.</p>
+    <table class="ti-tip-table">
+      <thead>
+        <tr>
+          <th>Who</th>
+          <th>Suggested Amount</th>
+          <th>How &amp; When</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Safari Guide</td>
+          <td>USD $15–25 / person / day</td>
+          <td>Cash directly, last morning of safari</td>
+        </tr>
+        <tr>
+          <td>Tracker / Scout</td>
+          <td>USD $5–10 / person / day</td>
+          <td>Cash directly, or via guide</td>
+        </tr>
+        <tr>
+          <td>Camp Team (general)</td>
+          <td>USD $10–15 / person / day</td>
+          <td>Into the camp's communal tip box</td>
+        </tr>
+        <tr>
+          <td>Lodge Butler / Steward</td>
+          <td>USD $3–5 / day</td>
+          <td>Directly, at end of your stay</td>
+        </tr>
+        <tr>
+          <td>Airport / Hotel Porter</td>
+          <td>USD $1–2 per bag</td>
+          <td>At time of service</td>
+        </tr>
+        <tr>
+          <td>Restaurant (in town)</td>
+          <td>10–15% of bill</td>
+          <td>Cash, at the table</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 6 — CULTURE & ETIQUETTE
+══════════════════════════════════════ -->
+<section id="culture" class="ti-section">
+  <div class="ti-section-header">
+    <span class="ti-section-eyebrow">Respect &amp; Connection</span>
+    <h2 class="ti-section-title">Culture &amp; Etiquette</h2>
+    <p class="ti-section-lead">Tanzania is home to over 120 ethnic groups with a shared culture of warmth, dignity, and welcome. A few thoughtful habits make all the difference between being a visitor and being a guest.</p>
+  </div>
+
+  <div class="ti-culture-layout">
+    <div class="ti-culture-split">
+      <div>
+        <div class="ti-info-block">
+          <span class="ti-info-label">Religion</span>
+          <h3 class="ti-info-heading">A Respectfully Balanced Society</h3>
+          <p class="ti-info-text">Tanzania's mainland is roughly equally Muslim and Christian, with traditional beliefs widely observed alongside both. Zanzibar is predominantly Muslim. During Ramadan, eating, drinking, or smoking in public during daylight hours is considered highly disrespectful. Dress modestly when visiting mosques, churches, or local villages.</p>
+        </div>
+        <div class="ti-info-block">
+          <span class="ti-info-label">Greetings</span>
+          <h3 class="ti-info-heading">Take Time to Say Hello</h3>
+          <p class="ti-info-text">Tanzanians place great value on greetings. Rushing past without acknowledgment is considered rude. A warm "Habari?" (How are things?) with a handshake (right hand, left hand supporting the right wrist as a sign of respect) goes a long way. Elders are addressed with "Shikamoo" — a mark of respect that will always earn a smile.</p>
+        </div>
+      </div>
+      <div>
+        <div class="ti-info-block">
+          <span class="ti-info-label">Photography</span>
+          <h3 class="ti-info-heading">Always Ask First</h3>
+          <p class="ti-info-text">Wildlife photography in the parks is freely enjoyed. Photography of people — especially Maasai and local communities — requires explicit permission. Some communities charge a small fee for portraits; this is entirely fair and supports local income. Never photograph military installations, airports, or government buildings.</p>
+        </div>
+        <div class="ti-info-block">
+          <span class="ti-info-label">Dress</span>
+          <h3 class="ti-info-heading">Dress with Awareness</h3>
+          <p class="ti-info-text">On safari, practical neutral clothing is the norm. In Arusha and towns, casual western dress is accepted. On Zanzibar, cover shoulders and knees outside the resort areas — a light scarf is the simplest solution for both men and women. Swimwear is for the beach and pool only.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Do / Don't -->
+    <div class="ti-do-dont">
+      <div class="ti-do-col">
+        <h4>Cultural Do's</h4>
+        <ul>
+          <li>Greet people warmly before asking anything of them</li>
+          <li>Accept food or drink offered to you — refusal can offend</li>
+          <li>Remove shoes before entering a home or mosque</li>
+          <li>Use your right hand for eating, giving, and receiving</li>
+          <li>Ask permission before entering a village or photographing anyone</li>
+          <li>Dress modestly in towns and especially on Zanzibar</li>
+          <li>Support local artisans by buying directly from markets</li>
+        </ul>
+      </div>
+      <div class="ti-dont-col">
+        <h4>Cultural Don'ts</h4>
+        <ul>
+          <li>Never rush a greeting — slowing down is a sign of respect</li>
+          <li>Don't photograph police, soldiers, or government buildings</li>
+          <li>Avoid public displays of affection (including same-sex couples)</li>
+          <li>Don't offer children sweets or money — it creates dependency</li>
+          <li>Never point with your index finger — use your whole hand</li>
+          <li>Don't bargain aggressively — it's seen as disrespectful</li>
+          <li>Avoid discussing Zanzibar independence or politics publicly</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Swahili phrases -->
+    <h3 class="ti-phrases-title">Essential Swahili Phrases</h3>
+    <div class="ti-phrases-grid">
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Jambo / Habari</span>
+        <span class="ti-phrase-english">Hello / How are you?</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Shikamoo</span>
+        <span class="ti-phrase-english">Respectful greeting to an elder</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Asante sana</span>
+        <span class="ti-phrase-english">Thank you very much</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Karibu</span>
+        <span class="ti-phrase-english">Welcome / You're welcome</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Tafadhali</span>
+        <span class="ti-phrase-english">Please</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Twende!</span>
+        <span class="ti-phrase-english">Let's go!</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Pole pole</span>
+        <span class="ti-phrase-english">Slowly, slowly (Tanzania's motto)</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Hakuna matata</span>
+        <span class="ti-phrase-english">No worries — it really is a thing</span>
+      </div>
+      <div class="ti-phrase-card">
+        <span class="ti-phrase-swahili">Samahani</span>
+        <span class="ti-phrase-english">Excuse me / I'm sorry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CTA BANNER ══════ -->
+<div class="ti-cta-banner">
+  <img src="images/tra1.jpg" alt="Golden hour in the Serengeti" class="ti-cta-img">
+  <div class="ti-cta-content">
+    <span class="ti-cta-eyebrow">Your Safari Awaits</span>
+    <h2 class="ti-cta-title">Ready to start planning?</h2>
+    <p class="ti-cta-sub">Our team handles every detail — from visas to the moment you see your first lion.</p>
+    <a href="contact.html" class="ti-cta-btn">
+      <i class="fas fa-arrow-right"></i> Talk to Us
+    </a>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- ══════ TAB SWITCHING SCRIPT ══════ -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabBtns   = document.querySelectorAll('.ti-tab-btn');
+    const sections  = document.querySelectorAll('.ti-section');
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = this.dataset.target;
+
+        // Update buttons
+        tabBtns.forEach(function (b) { b.classList.remove('active'); });
+        this.classList.add('active');
+
+        // Update sections
+        sections.forEach(function (s) { s.classList.remove('visible'); });
+        const targetSection = document.getElementById(target);
+        if (targetSection) {
+          targetSection.classList.add('visible');
+
+          // Smooth scroll to just below the sticky tab bar
+          const tabH = document.querySelector('.ti-tabs').offsetHeight;
+          const top  = targetSection.getBoundingClientRect().top + window.scrollY - tabH - 8;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // FAQ accordion (reuse from site-wide script)
+    document.querySelectorAll('.faq-question').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const answer = this.nextElementSibling;
+        const isOpen = this.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.faq-question').forEach(function (o) {
+          o.setAttribute('aria-expanded', 'false');
+          o.nextElementSibling.classList.remove('open');
+        });
+        if (!isOpen) {
+          this.setAttribute('aria-expanded', 'true');
+          answer.classList.add('open');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
