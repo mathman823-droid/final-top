@@ -3,14 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Camps &amp; Lodges — Top Nature Tanzania Safaris</title>
+  <title>Tanzania Safari Camps &amp; Lodges | Top Nature Safaris</title>
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Analytics & cookie consent: GA4 (Consent Mode v2) + Microsoft Clarity. Logic: consent.js, analytics.js -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    // Returning visitor who already accepted the cookie banner (consent.js stores the choice)
+    try {
+      if (localStorage.getItem('cookieConsent') === 'granted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted'
+        });
+      }
+    } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-TDF51G0PTB');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDF51G0PTB"></script>
+  <!-- Microsoft Clarity: inert until the visitor accepts cookies (consent.js activates it) -->
+  <script type="text/plain" data-consent="analytics">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yy2dsf2bfb");
+  </script>
+  <link rel="stylesheet" href="consent.css">
+  <script src="consent.js" defer></script>
+  <script src="analytics.js" defer></script>
+  <!-- /Analytics & cookie consent -->
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="top wahala.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/bara.jpg" fetchpriority="high">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <!-- Fonts: self-hosted copies of the Google Fonts this page uses (fonts/ folder) -->
+  <link rel="preload" href="fonts/quicksand-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Corinthia';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/corinthia-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Corinthia';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/corinthia-normal-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/playfair-display-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/playfair-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/quicksand-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/quicksand-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/quicksand-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/quicksand-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  </style>
 
   <style>
     /* ═══════════════════════════════════════════
@@ -689,7 +747,7 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.55rem, 3.2vw, 2.65rem);
       font-style: italic;
-      color: var(--white);
+      color: #000;
       max-width: 880px;
       line-height: 1.5;
       text-shadow: 0 2px 22px rgba(0,0,0,0.5);
@@ -1084,6 +1142,49 @@
       .cl-property-nav        { gap: 24px; }
     }
   </style>
+  <!-- SEO: description, canonical, social previews, structured data -->
+  <meta name="description" content="Hand-picked safari camps and lodges in the Serengeti, Tarangire, Ngorongoro and Arusha, each inside or on the edge of a park. Small, private, low-impact.">
+  <link rel="canonical" href="https://topnaturesafaris.com/camps-lodges.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Top Nature Tanzania Safaris">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Tanzania Safari Camps &amp; Lodges | Top Nature Safaris">
+  <meta property="og:description" content="Hand-picked safari camps and lodges in the Serengeti, Tarangire, Ngorongoro and Arusha, each inside or on the edge of a park. Small, private, low-impact.">
+  <meta property="og:url" content="https://topnaturesafaris.com/camps-lodges.html">
+  <meta property="og:image" content="https://topnaturesafaris.com/images/nes5.jpg">
+  <meta property="og:image:width" content="2227">
+  <meta property="og:image:height" content="1172">
+  <meta property="og:image:alt" content="Lantern-lit safari tents beneath an acacia tree at dusk">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tanzania Safari Camps &amp; Lodges | Top Nature Safaris">
+  <meta name="twitter:description" content="Hand-picked safari camps and lodges in the Serengeti, Tarangire, Ngorongoro and Arusha, each inside or on the edge of a park. Small, private, low-impact.">
+  <meta name="twitter:image" content="https://topnaturesafaris.com/images/nes5.jpg">
+  <meta name="twitter:image:alt" content="Lantern-lit safari tents beneath an acacia tree at dusk">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://topnaturesafaris.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Camps & Lodges",
+            "item": "https://topnaturesafaris.com/camps-lodges.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO -->
 </head>
 <body>
 
@@ -1093,7 +1194,7 @@
 <header>
   <div class="header-container">
     <a href="index.html">
-      <img src="images/logo.png" alt="Top Nature Tanzania Safaris" class="logo-img">
+      <img src="images/logo.webp" alt="Top Nature Tanzania Safaris" class="logo-img">
     </a>
     <nav class="nav-menu">
       <ul class="desktop-menu">
@@ -1117,7 +1218,7 @@
 
   <div id="mobileMenu" class="mobile-menu">
     <div class="mobile-menu-header">
-      <a href="index.html"><img src="images/logo.png" alt="Top Nature Tanzania Safaris" class="mobile-menu-logo"></a>
+      <a href="index.html"><img src="images/logo.webp" alt="Top Nature Tanzania Safaris" class="mobile-menu-logo"></a>
     </div>
     <a href="index.html">Home</a>
     <a href="destinations.html">Destinations</a>
@@ -1270,13 +1371,13 @@
   <div class="cl-lodge__media cl-reveal--left">
     <div class="cl-lodge__mosaic">
       <div class="cl-mosaic-main">
-        <img src="images/l1.jpg" alt="A partner tented camp on the Serengeti plains" class="cl-mosaic-img">
+        <img src="images/l1.webp" alt="A partner tented camp on the Serengeti plains" class="cl-mosaic-img" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/serengeti.jpg" alt="Serengeti plains at first light" class="cl-mosaic-img" onerror="this.src='images/wild.jpg'">
+        <img src="images/serengeti.webp" alt="Serengeti plains at first light" class="cl-mosaic-img" onerror="this.src='images/wild.webp'" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/wild.jpg" alt="Migration wildebeest near camp" class="cl-mosaic-img" onerror="this.src='images/l2.jpg'">
+        <img src="images/wild.webp" alt="Migration wildebeest near camp" class="cl-mosaic-img" onerror="this.src='images/l2.jpg'" loading="lazy">
       </div>
     </div>
     <span class="cl-lodge__badge">Serengeti National Park</span>
@@ -1403,13 +1504,13 @@
   <div class="cl-lodge__media cl-reveal--right">
     <div class="cl-lodge__mosaic">
       <div class="cl-mosaic-main">
-        <img src="images/hoe.jpg" alt="A partner lodge suite overlooking the Tarangire River" class="cl-mosaic-img">
+        <img src="images/hoe.webp" alt="A partner lodge suite overlooking the Tarangire River" class="cl-mosaic-img" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/ngorongoro.jpg" alt="Baobab trees at dusk in Tarangire" class="cl-mosaic-img" onerror="this.src='images/l3.jpg'">
+        <img src="images/ngorongoro.webp" alt="Baobab trees at dusk in Tarangire" class="cl-mosaic-img" onerror="this.src='images/l3.webp'" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/l4.jpg" alt="Elephants at the Tarangire riverbank" class="cl-mosaic-img">
+        <img src="images/l4.webp" alt="Elephants at the Tarangire riverbank" class="cl-mosaic-img" loading="lazy">
       </div>
     </div>
     <span class="cl-lodge__badge">Tarangire National Park</span>
@@ -1428,13 +1529,13 @@
   <div class="cl-lodge__media cl-reveal--left">
     <div class="cl-lodge__mosaic">
       <div class="cl-mosaic-main">
-        <img src="images/l3.jpg" alt="A partner lodge on the Ngorongoro crater rim" class="cl-mosaic-img">
+        <img src="images/l3.webp" alt="A partner lodge on the Ngorongoro crater rim" class="cl-mosaic-img" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/katavi.jpg" alt="The Ngorongoro Crater floor at first light" class="cl-mosaic-img" onerror="this.src='images/l1.jpg'">
+        <img src="images/l1.webp" alt="The Ngorongoro Crater floor at first light" class="cl-mosaic-img" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/l2.jpg" alt="Game drive on the Ngorongoro crater floor" class="cl-mosaic-img">
+        <img src="images/l2.jpg" alt="Game drive on the Ngorongoro crater floor" class="cl-mosaic-img" loading="lazy">
       </div>
     </div>
     <span class="cl-lodge__badge">Northern Circuit</span>
@@ -1567,13 +1668,13 @@
   <div class="cl-lodge__media cl-reveal--right">
     <div class="cl-lodge__mosaic">
       <div class="cl-mosaic-main">
-        <img src="images/l4.jpg" alt="Gateway lodge accommodation in Arusha" class="cl-mosaic-img">
+        <img src="images/l4.webp" alt="Gateway lodge accommodation in Arusha" class="cl-mosaic-img" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/hoe1.jpg" alt="Arusha coffee plantations and crater views" class="cl-mosaic-img" onerror="this.src='images/chimp.jpg'">
+        <img src="images/hoe1.webp" alt="Arusha coffee plantations and crater views" class="cl-mosaic-img" onerror="this.src='images/chimp.webp'" loading="lazy">
       </div>
       <div style="overflow:hidden;">
-        <img src="images/chimp.jpg" alt="Arusha town and surrounding landscape" class="cl-mosaic-img" onerror="this.src='images/l3.jpg'">
+        <img src="images/chimp.webp" alt="Arusha town and surrounding landscape" class="cl-mosaic-img" onerror="this.src='images/l3.webp'" loading="lazy">
       </div>
     </div>
     <span class="cl-lodge__badge">Northern Gateway</span>
@@ -1590,11 +1691,11 @@
      EDITORIAL BREAK
 ═══════════════════════════ -->
 <div class="cl-editorial">
-  <div class="cl-editorial__bg" style="background-image: url('images/hoe6.jpg'); background-size: cover; background-position: center; background-attachment: fixed; opacity: 0.15;"></div>
+  <div class="cl-editorial__bg" style="background-image: none; background-size: cover; background-position: center; background-attachment: fixed; opacity: 0.15;"></div>
   <div class="cl-editorial__content">
     <div class="cl-editorial__ornament cl-reveal">&ldquo;</div>
     <blockquote class="cl-editorial__quote cl-reveal cl-reveal--delay-1">
-      I've stayed in some of the finest hotels on earth. Nothing — nothing — has ever made me feel as <em>alive</em> as waking in a tent at 3am, hearing a lion breathe on the other side of the canvas.
+      Waking up in a tent in the Serengeti, listening to the wild outside, trully an unforgettable experience
     </blockquote>
     <p class="cl-editorial__attr cl-reveal cl-reveal--delay-2">
       — A Top Nature Guest &nbsp;·&nbsp; 2025
@@ -1617,7 +1718,7 @@
 
     <div class="cl-moment-card cl-reveal">
       <div class="cl-moment-card__img">
-        <img src="images/hoe5.jpg" alt="Pre-dawn tea before the morning game drive" onerror="this.src='images/l1.jpg'">
+        <img src="images/hoe5.webp" alt="Pre-dawn tea before the morning game drive" onerror="this.src='images/l1.webp'" loading="lazy">
       </div>
       <div class="cl-moment-card__body">
         <span class="cl-moment-card__time">05:30 — Dawn Departure</span>
@@ -1628,7 +1729,7 @@
 
     <div class="cl-moment-card cl-reveal cl-reveal--delay-1">
       <div class="cl-moment-card__img">
-        <img src="images/hoe3.jpg" alt="Bush dinner set under the stars by candlelight" onerror="this.src='images/l2.jpg'">
+        <img src="images/hoe3.webp" alt="Bush dinner set under the stars by candlelight" onerror="this.src='images/l2.jpg'" loading="lazy">
       </div>
       <div class="cl-moment-card__body">
         <span class="cl-moment-card__time">19:30 — Evening</span>
@@ -1639,7 +1740,7 @@
 
     <div class="cl-moment-card cl-reveal cl-reveal--delay-2">
       <div class="cl-moment-card__img">
-        <img src="images/hoe4.jpg" alt="Afternoon rest on the deck of a safari camp" onerror="this.src='images/l3.jpg'">
+        <img src="images/hoe4.webp" alt="Afternoon rest on the deck of a safari camp" onerror="this.src='images/l3.webp'" loading="lazy">
       </div>
       <div class="cl-moment-card__body">
         <span class="cl-moment-card__time">12:00 — Midday</span>
@@ -1740,7 +1841,7 @@
   <div class="footer-brand-inner">
     <!-- CIRCULAR LOGO -->
     <div class="footer-logo-circle">
-      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+      <img src="images/logo.webp" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img" loading="lazy">
     </div>
 
     <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
@@ -1756,9 +1857,9 @@
   </p>
   <div class="footer-awards">
   <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
-  <img src="images/awards.jpg" 
+  <img src="images/awards.webp" 
        alt="World Travel Awards 2025 Winner" 
-       class="footer-award-img">
+       class="footer-award-img" loading="lazy">
 
   <span class="award-text">
     Internationally recognized<br>for travel and leisure.
@@ -1771,7 +1872,7 @@
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
           <li><a href="index.html#destinations">Destinations</a></li>
-          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#lodges">Camps & Lodges</a></li>
           <li><a href="index.html#experiences">Life-Changing Moments</a></li>
           <li><a href="index.html#testimonials">Guest Stories</a></li>
           <li><a href="about us.html">About Us</a></li>
@@ -1783,7 +1884,7 @@
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
           <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
-          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=deneen@topnaturesafaris.com" target="_blank" rel="noopener">deneen@topnaturesafaris.com</a></li>
           <li><a href="contact.html">Request a Callback</a></li>
           <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
@@ -1793,7 +1894,7 @@
       <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
       <div class="footer-col footer-newsletter">
         <h3 class="footer-heading">Stay Inspired</h3>
-        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <p class="newsletter-text">Safari and Wildlife Migration Stories.</p>
         <form class="newsletter-form" action="#" method="POST">
           <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
           <button type="submit" class="btn-newsletter">Subscribe</button>
@@ -1810,46 +1911,6 @@
 
     </div>
 
-    <!-- IMPACT BADGES -->
-    <div class="footer-partners">
-  <!-- LEFT TEXT -->
-  <div class="partners-text">
-    Some of our top clients are people from;
-  </div>
-
-  <!-- LOGO WRAPPERS -->
-  <div class="partners-logos">
-
-    <!-- NASA (100px) -->
-    <div class="logo-wrapper logo-wrapper--nasa">
-      <img src="images/nasa.jpg"
-           alt="NASA"
-           class="partner-logo logo-nasa">
-    </div>
-
-    <!-- SAMSUNG (80px) -->
-    <div class="logo-wrapper logo-wrapper--jpmorgan">
-      <img src="images/samsung.jpg"
-           alt="Samsung"
-           class="partner-logo logo-samsung">
-    </div>
-
-    <!-- MICROSOFT -->
-    <div class="logo-wrapper">
-      <img src="images/microsoft.jpg"
-           alt="Microsoft"
-           class="partner-logo logo-microsoft">
-    </div>
-
-    <!-- AIRBNB -->
-    <div class="logo-wrapper">
-      <img src="images/airbnb.jpg"
-           alt="Airbnb"
-           class="partner-logo logo-airbnb">
-    </div>
-
-  </div>
-</div>
     </div>
 
     <!-- BOTTOM BAR -->

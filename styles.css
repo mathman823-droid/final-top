@@ -1986,6 +1986,7 @@ html, body {
   height: 100%;
   object-fit: contain;
   border-radius: 50%;
+  transform: scale(1.18);       /* bigger logo, circle size unchanged */
 }
 
 /* 3. Partners section - "Some of our top clients..." + horizontal circular logos */
@@ -2384,23 +2385,25 @@ html, body {
     display: none;
   }
 
-  /* Slideshow container */
+  /* Slideshow container – pulled out of the flex row so it can't be
+     squeezed by the heading; always centred horizontally below the text */
   .mobile-slideshow {
-    position: relative;
+    position: absolute;
+    left: 50%;
+    bottom: 80px;
+    transform: translateX(-50%);
     width: 90%;
-    height: 350px;
-    margin: 20px auto 0; /* centers below text */
+    height: min(400px, 50vh); /* shrinks on short phones instead of overlapping the text */
     border-radius: 12px;
     overflow: hidden;
-    left: -20%;
-    bottom: -50px;
   }
 
-  /* Slides */
+  /* Slides – contain so the whole animal is always visible (no side cropping) */
   .mobile-slideshow .slide {
     position: absolute;
     inset: 0;
-    background-size: cover;
+    background-size: contain;
+    background-repeat: no-repeat;
     background-position: center;
 
     opacity: 0;
@@ -3788,6 +3791,26 @@ html, body {
   border: 2px solid rgb(43, 43, 43);
 }
 
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contact-form .form-status {
+  display: none;
+  margin-top: 16px;
+  font-weight: 600;
+  color: #1a3c34;
+}
+
+.contact-form .form-status.show {
+  display: block;
+}
+
+.contact-form .form-status.error {
+  color: #b42318;
+}
+
 /* Responsive */
 @media (max-width: 992px) {
   .office-contact-section {
@@ -4571,7 +4594,7 @@ html, body {
 
 /* === Individual Image Positioning === */
 .region-1 {
-  background-image: url('images/reg1.jpg');
+  background-image: url('images/reg1.webp');
   width: 300px;
   height: 200px;
   bottom: 5%;
@@ -4580,7 +4603,7 @@ html, body {
 }
 
 .region-2 {
-  background-image: url('images/reg2.jpg');
+  background-image: url('images/reg2.webp');
   width: 565px;
   height: 330px;
   bottom: 0%;
@@ -4589,7 +4612,7 @@ html, body {
 }
 
 .region-3 {
-  background-image: url('images/reg3.jpg');
+  background-image: url('images/reg3.webp');
   width: 485px;
   height: 370px;
   bottom: 0%;
@@ -5262,6 +5285,40 @@ html, body {
 @media (max-width: 768px) {
   .team-card h3 {
     font-size: 1.1rem !important; /* E.g., 16px or 17px equivalent */
+  }
+}
+
+/* Small phones (e.g. Galaxy A55, ~384px): the longest card texts
+   (first and last cards) overflow the fixed card height and get
+   clipped at the top, so shrink the text and padding to fit. */
+@media (max-width: 576px) {
+  .team-section .team-card-content {
+    padding: 22px 18px 20px;
+  }
+
+  .team-section .team-card-content h3 {
+    font-size: 1rem !important;
+    margin-bottom: 8px;
+  }
+
+  .team-section .team-card-content .role {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}
+
+/* ============================================================
+   LARGE-SCREEN SCALING
+   Design baseline is a 15.6" laptop (1366px viewport) — unchanged
+   below this width. Beyond it, the whole page scales up smoothly
+   so layouts built for 1366px fill bigger screens proportionally
+   instead of staying pinned at the same size with empty space
+   around them. Capped at 1.6x (~2186px) so very wide/4K monitors
+   don't scale indefinitely.
+============================================================ */
+@media (min-width: 1367px) {
+  html {
+    zoom: clamp(1, calc(100vw / 1366px), 1.6);
   }
 }
 

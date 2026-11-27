@@ -105,18 +105,18 @@ let started = false;
 function initMobileSlideshow() {
   if (window.innerWidth > 768 || started) return;
 
-  started = true;
+  // Only pages with the .img-1 … .img-4 hero have a slideshow
+  const slides = ['.img-1', '.img-2', '.img-3', '.img-4']
+    .map(sel => document.querySelector(sel))
+    .filter(Boolean);
+  if (!slides.length) return;
 
-  const slides = [
-    document.querySelector('.img-1'),
-    document.querySelector('.img-2'),
-    document.querySelector('.img-3'),
-    document.querySelector('.img-4')
-  ];
+  started = true;
 
   let current = 0;
 
   slides[current].classList.add('active-slide');
+  if (slides.length < 2) return;
 
   setInterval(() => {
     slides[current].classList.remove('active-slide');
@@ -252,6 +252,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const nextBtn  = document.getElementById('reelNext');
   const tally    = document.getElementById('reelTally');
 
+  // Only pages with the photo reel have these elements
+  if (!track || !wrap || !prevBtn || !nextBtn || !track.children.length) return;
+
   const realSlides = Array.from(track.children);
   const total      = realSlides.length;
   const GAP        = 15;
@@ -291,7 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* Update tally */
     const realIdx = ((activeIndex - 1) % total + total) % total;
-    tally.textContent = `${realIdx + 1} / ${total}`;
+    if (tally) tally.textContent = `${realIdx + 1} / ${total}`;
   }
 
   function next() {
@@ -348,10 +351,13 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   (function () {
     const track   = document.getElementById('lodgesTrack');
-    const wrap    = track.parentElement;
     const prevBtn = document.getElementById('lodgesoPrev');
     const nextBtn = document.getElementById('lodgesoNext');
     const tally   = document.getElementById('lodgesoTally');
+
+    // Only pages with the lodges carousel have these elements
+    if (!track || !prevBtn || !nextBtn) return;
+    const wrap    = track.parentElement;
 
     const cards    = Array.from(track.children);
     const total    = cards.length;
@@ -362,7 +368,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updatePerView() {
       perView = window.innerWidth <= 768 ? 1 : 4;
-      maxIndex = total - perView;
+      maxIndex = Math.max(0, total - perView);
       totalPages = maxIndex + 1;
       if (current > maxIndex) current = maxIndex;
     }
@@ -379,7 +385,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       track.style.transform = `translateX(-${current * (cardW + gap)}px)`;
 
-      tally.textContent = `${current + 1} of ${totalPages}`;
+      if (tally) tally.textContent = `${current + 1} of ${totalPages}`;
       prevBtn.style.opacity = current === 0        ? '0.35' : '1';
       nextBtn.style.opacity = current === maxIndex ? '0.35' : '1';
     }
@@ -556,32 +562,49 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // ==================== CONTACT FORM → EMAIL ====================
+// Sent through FormSubmit: the form's action delivers to deneen@ and the
+// hidden _cc field copies adam@. Posts to the AJAX endpoint so the visitor
+// stays on the page; without JS the plain form action still works.
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.querySelector('.contact-form');
   if (!form) return;
 
+  var button = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.form-status');
+
+  function showStatus(text, isError) {
+    status.textContent = text;
+    status.classList.toggle('error', isError);
+    status.classList.add('show');
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    var name = form.querySelector('#name').value;
-    var email = form.querySelector('#email').value;
-    var phone = form.querySelector('#phone').value;
-    var interestsField = form.querySelector('#interests');
-    var interests = interestsField.options[interestsField.selectedIndex].text;
-    var message = form.querySelector('#message').value;
+    var data = new FormData(form);
+    data.set('_subject', 'New Safari Inquiry from ' + data.get('name'));
 
-    var recipients = 'Deneen@TopNatureSafaris.com,Adam@TopNatureSafaris.com';
-    var subject = 'New Safari Inquiry from ' + name;
-    var body =
-      'Name: ' + name + '\n' +
-      'Email: ' + email + '\n' +
-      'Phone: ' + (phone || 'Not provided') + '\n' +
-      "Interested In: " + interests + '\n\n' +
-      'Message:\n' + message;
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.classList.remove('show');
 
-    window.location.href =
-      'mailto:' + recipients +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (result) {
+        if (String(result.success) !== 'true') throw new Error(result.message);
+        form.reset();
+        showStatus("Thank you! Your message has been sent. We'll be in touch soon.", false);
+      })
+      .catch(function () {
+        showStatus('Sorry, your message could not be sent. Please try again or email us at adam@topnaturesafaris.com.', true);
+      })
+      .finally(function () {
+        button.disabled = false;
+        button.textContent = 'Send Message';
+      });
   });
 });

@@ -1,0 +1,18 @@
+# Netlify redirects - https://docs.netlify.com/routing/redirects/
+# Squarespace invoices, pay links and checkout are still served by Squarespace, not
+# this site. The Pay Invoice button in emails opens /commerce/invoices/pay on the old
+# domain, and after payment Squarespace sends the client to /checkout/... there, so
+# send these to the Squarespace built-in address on any domain. These must stay above
+# the old-domain rules, because Netlify uses the first rule that matches.
+
+/commerce/*  https://frog-grasshopper-wgpz.squarespace.com/commerce/:splat  302!
+/pay-link/*  https://frog-grasshopper-wgpz.squarespace.com/pay-link/:splat  302!
+/checkout/*  https://frog-grasshopper-wgpz.squarespace.com/checkout/:splat  302!
+/cart        https://frog-grasshopper-wgpz.squarespace.com/cart             302!
+
+# The site used to live at topnaturetanzaniasafaris.com. Send every old address to
+# the same page on topnaturesafaris.com with a permanent (301) redirect, so Google
+# treats them as one site and moves its listing, ranking and favicon to the new domain.
+
+https://www.topnaturetanzaniasafaris.com/*  https://topnaturesafaris.com/:splat  301!
+https://topnaturetanzaniasafaris.com/*      https://topnaturesafaris.com/:splat  301!
