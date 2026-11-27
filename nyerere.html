@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <title>Nyerere National Park - Top Nature Tanzania Safaris</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- CSS -->
@@ -12,63 +12,58 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
-  </head>
+</head>
 
 <body>
 <header>
   <div class="header-container">
     <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
     </a>
 
     <nav class="nav-menu">
-      <!-- Desktop Menu -->
       <ul class="desktop-menu">
         <li><a href="index.html">Home</a></li>
         <li class="nav-dropdown">
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
         <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
         <li><a href="about us.html">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
       </ul>
-      
 
       <button id="hamburgerBtn" class="hamburger-btn">
-  <div class="hamburger-icon">
-    <span class="line0 line1"></span>
-    <span class="line0 line2"></span>
-    <span class="line0 line3"></span>
-  </div>
-</button>
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
     </nav>
   </div>
 
-  <!-- Mobile Navigation Menu with Logo at Top Right -->
-<div id="mobileMenu" class="mobile-menu">
-  <!-- Logo at Top Right -->
-  <div class="mobile-menu-header">
-    <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
-    </a>
+  <!-- Mobile Navigation Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+      </a>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
   </div>
-
-  <!-- Menu Items -->
-  <a href="index.html">Home</a>
-  <a href="destinations.html">Destinations</a>
-  <a href="tour-packages.html">Tour Packages</a>
-  <a href="#travel-info">Travel Info</a>
-  <a href="about us.html">About Us</a>
-  <a href="contact.html">Contacts</a>
-</div>
 
   <!-- Overlay -->
   <div id="overlay" class="overlay"></div>
@@ -89,7 +84,6 @@
       mobileMenu.classList.toggle('open');
       overlay.classList.toggle('show');
 
-      // 🔥 This is the important part - completely lock the page
       if (isOpen) {
         document.body.style.overflow = 'hidden';
         document.body.style.position = 'fixed';
@@ -114,107 +108,101 @@
   });
 </script>
 
-<!-- Serengeti Hero Section -->
+<!-- Nyerere Hero Section -->
 <section class="serengeti-hero">
-    <div class="serengeti-hero-images">
-    <img src="images/sere.jpg" alt="Serengeti" class="simg-1">
-  <img src="images/sere3.jpg" alt="Serengeti" class="simg-2">
-  <img src="images/sere6.jpg" alt="Serengeti" class="simg-3">
-  <img src="images/sere5.jpg" alt="Serengeti" class="simg-4">
+  <div class="serengeti-hero-images">
+    <img src="images/ny1.jpg" alt="Nyerere National Park" class="simg-1">
+    <img src="images/ny2.jpg" alt="Nyerere boat safari" class="simg-2">
+    <img src="images/ny3.jpg" alt="Rufiji River" class="simg-3">
+    <img src="images/ny4.jpg" alt="Nyerere wildlife" class="simg-4">
   </div>
   <div class="serengeti-hero-content">
-    <h1 class="serengeti-hero-title">The Serengeti National Park</h1>
+    <h1 class="serengeti-hero-title">Nyerere National Park</h1>
     <p class="serengeti-hero-text">
-      The stage for nature’s grandest spectacle.
+      Africa's largest national park — a watery wilderness unlike any other.
     </p>
   </div>
 </section>
 
-<!-- Serengeti Section -->
+<!-- Nyerere Main Section -->
 <section id="serengeti-section" class="serengeti-section">
   <div class="containerr">
     <div class="gridd">
 
       <!-- Left Side - Text -->
       <div class="left-sidee">
-        <h2 class="section-titlesere">Why the Serengeti?</h2>
-        
+        <h2 class="section-titlesere">Why Nyerere?</h2>
+
         <div class="contentsere">
-          <p>The name ‘Serengeti’ comes from the Maasai language and appropriately means an ‘extended place’. With an area of 12,950 square kilometers, roughly as big as Northern Ireland, it lies between the shores of Lake Victoria in the west, Lake Eyasi in the south, and the Great Rift Valley to the east. As such, it offers the most complex and least disturbed ecosystem on earth.</p>
-          
-          <p>Serengeti National Park is undoubtedly the best-known wildlife sanctuary in the world, unequaled for its natural beauty and scientific value. With more than two million wildebeest, half a million Thomson’s gazelle, and a quarter of a million zebra, it has the greatest concentration of plains game in Africa.</p>
-          
-          <p>Explore the Serengeti, a vast and pristine ecosystem that plays host to the Great Migration, one of the seven wonders of the natural world. Witness millions of wildebeest, zebra, and other magnificent species as they traverse the plains and brave the shores of the Mara River.</p>
-          
-          <p>Even when the migration is quiet the Serengeti has the most spectacular game viewing in Africa, with golden-maned lions, herds of buffalo, smaller groups of elephant and giraffe and thousands upon thousands of eland, topi, kongoni, impala, Grant’s gazelle, and specialty bird varieties.</p>
+          <p>Nyerere National Park — formerly known as the Selous Game Reserve — is Africa's largest protected wildlife area, covering nearly 50,000 square kilometres of southern Tanzania. Renamed in honour of Tanzania's founding father Julius Nyerere, it is a UNESCO World Heritage Site of extraordinary ecological significance, sheltering one of the greatest concentrations of wildlife on the continent.</p>
+
+          <p>What makes Nyerere truly unique among Africa's safari destinations is its water. The mighty Rufiji River — Tanzania's largest — winds through the park in a vast, labyrinthine network of channels, lakes, and flood plains that create a safari experience found nowhere else. Boat safaris on the Rufiji bring guests face-to-face with hippos, crocodiles, and elephants drinking at the water's edge, while fish eagles cry overhead.</p>
+
+          <p>Nyerere holds Africa's largest populations of elephant, hippopotamus, and Nile crocodile, alongside impressive numbers of lion, leopard, buffalo, wild dog, and sable antelope. The park's population of African wild dogs is one of the largest remaining anywhere, and sightings are relatively frequent — a genuine privilege in modern Africa.</p>
+
+          <p>Unlike Tanzania's busier northern parks, Nyerere offers near-total solitude. Vehicle densities are almost non-existent, walking safaris are permitted in wild, unfenced wilderness, and fly-camping — sleeping under the stars in the bush — remains a genuine possibility. This is safari at its most raw and adventurous.</p>
         </div>
       </div>
 
       <!-- Right Side - Title + Images -->
       <div class="right-sidee">
-        <h2 class="section-titlesere">The Serengeti Defined</h2>
-        
-        <div class="images-gridd">
-  <div class="image-cardd-first">
-    <img src="images/sere7.jpg" 
-         alt="Serengeti vast plains with acacia trees">
-  </div>
-  <div class="image-cardd-second">
-    <img src="images/africa.jpg" 
-         alt="Wildebeest crossing Mara River - Great Migration">
-  </div>
-</div>
+        <h2 class="section-titlesere">Nyerere Defined</h2>
 
-<!-- New content below the two images -->
-<div class="venture-content">
-  <h3 class="venture-title">Venture into the endless plains</h3>
-  <p class="venture-text">
-    The transition from Arusha to the wild happens in moments. Small planes skip across the sky, dropping you directly onto remote western runways like Grumeti. Below, the urban bustle dissolves into a living tapestry of acacia trees and migrating herds—a vivid reminder that here, the journey itself is the opening act. Experience the Serengeti by arriving through tailored sensory and cinematic perspectives, shifting from the urban landscape to the raw, breathing plains of Tanzania.
-  </p>
-</div>
+        <div class="images-gridd">
+          <div class="image-cardd-first">
+            <img src="images/ny5.jpg" alt="Rufiji River boat safari">
+          </div>
+          <div class="image-cardd-second">
+            <img src="images/ny6.jpg" alt="Hippos in Nyerere">
+          </div>
+        </div>
+
+        <div class="venture-content">
+          <h3 class="venture-title">Discover Africa's watery heart</h3>
+          <p class="venture-text">
+            The Rufiji River is Nyerere's soul. As your boat drifts silently upstream, massive hippo pods surface and submerge around you, crocodiles bask on sun-bleached sandbars, and flocks of carmine bee-eaters ignite the sky in bursts of colour. On the banks, elephants wade belly-deep to drink. This is a form of wildlife viewing that no game drive can replicate — unhurried, eye-level, and profoundly intimate with the wildest waterway in East Africa.
+          </p>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     SAFARI GALLERY CAROUSEL SECTION
-═══════════════════════════════════════ -->
+<!-- Nyerere Gallery Carousel -->
 <section class="gallery-section">
 
-  <p class="gallery-label"><span>The Serengeti Gallery</span></p>
+  <p class="gallery-label"><span>The Nyerere Gallery</span></p>
 
   <div class="safari-reel-wrap" id="reelWrap">
     <div class="safari-reel-track" id="reelTrack">
 
       <div class="reel-frame">
-        <img src="images/nes1.jpg" alt="Serengeti plains" />
-
+        <img src="images/ny12.jpg" alt="Rufiji River at sunrise" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes2.jpg" alt="Wildebeest migration" />
+        <img src="images/ny7.jpg" alt="Hippos in Nyerere" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes3.jpg" alt="Golden hour Serengeti" />
+        <img src="images/ny8.jpg" alt="Elephant herd at the river" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes4.jpg" alt="Savanna landscape" />
+        <img src="images/ny9.jpg" alt="Boat safari on the Rufiji" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes5.jpg" alt="Aerial view Serengeti" />
+        <img src="images/ny10.jpg" alt="Wild dogs of Nyerere" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes6.jpg" alt="African wildlife" />
+        <img src="images/ny11.jpg" alt="Nyerere landscape" />
       </div>
 
-    </div><!-- /reel-track -->
-  </div><!-- /reel-wrap -->
+    </div>
+  </div>
 
   <div class="reel-controls">
     <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
@@ -227,63 +215,63 @@
   </div>
 </section>
 
-<!-- Serengeti Allure Highlights -->
+<!-- Nyerere Allure Highlights -->
 <section class="serengeti-allure-section">
-  <h2 class="allure-main-title">The Serengeti Allure</h2>
-  
+  <h2 class="allure-main-title">The Nyerere Allure</h2>
+
   <div class="highlights-grid">
 
     <!-- Card 1 -->
     <div class="highlight-card">
-      <img src="images/balloon.jpg" alt="Hot Air Balloon Safari">
+      <img src="images/ny13.jpg" alt="Boat Safari Rufiji River">
       <div class="card-content">
-        <p class="card-tag">ICONIC SERENGETI EXPERIENCE</p>
-        <p class="card-desc">Drift silently over the vast golden plains as the sun rises, watching herds awaken below.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">ICONIC NYERERE EXPERIENCE</p>
+        <p class="card-desc">Drift along the Rufiji River on a guided boat safari — hippos, crocs, and elephants at water's edge, all at eye level.</p>
+        <p class="card-location">NYERERE • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 2 -->
     <div class="highlight-card">
-      <img src="images/migration.jpg" alt="Great Migration">
+      <img src="images/ny14.jpg" alt="Wild Dogs Nyerere">
       <div class="card-content">
-        <p class="card-tag">NATURAL WONDER</p>
-        <p class="card-desc">Follow the greatest wildlife spectacle on earth — millions of wildebeest and zebra on their epic journey.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">WILD DOG CAPITAL</p>
+        <p class="card-desc">Home to one of Africa's largest wild dog populations — track packs on wide-ranging hunts through the miombo woodland.</p>
+        <p class="card-location">NYERERE • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 3 -->
     <div class="highlight-card">
-      <img src="images/walking.jpg" alt="Guided Walking Safari">
+      <img src="images/ny15.jpg" alt="Walking Safari Nyerere">
       <div class="card-content">
-        <p class="card-tag">INTIMATE & IMMERSIVE</p>
-        <p class="card-desc">Walk through the wild with expert guides discovering the smaller wonders of the Serengeti.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">WALKING & FLY-CAMPING</p>
+        <p class="card-desc">Sleep under a blaze of stars in the untouched bush — walking safaris and fly-camping offer the ultimate wilderness immersion.</p>
+        <p class="card-location">NYERERE • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 4 -->
     <div class="highlight-card">
-      <img src="images/drive1.jpg" alt="Night Game Drive">
+      <img src="images/ny16.jpg" alt="Fishing on the Rufiji">
       <div class="card-content">
-        <p class="card-tag">AFTER DARK ADVENTURE</p>
-        <p class="card-desc">Spot lions, leopards and other nocturnal creatures under a star-filled sky with powerful spotlights.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">SPORT FISHING</p>
+        <p class="card-desc">The Rufiji River teems with tigerfish and catfish — a thrilling angling experience set against one of Africa's wildest backdrops.</p>
+        <p class="card-location">NYERERE • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 5 -->
     <div class="highlight-card">
-      <img src="images/sundowner.jpg" alt="Bush Dining & Sundowners">
+      <img src="images/ny17.jpg" alt="Birdwatching Nyerere">
       <div class="card-content">
-        <p class="card-tag">UNFORGETTABLE MOMENTS</p>
-        <p class="card-desc">Enjoy exquisite cuisine and cocktails in the heart of the bush as the African sky turns golden.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">EXCEPTIONAL BIRDLIFE</p>
+        <p class="card-desc">Over 440 bird species including the pel's fishing owl, palm-nut vulture, and spectacular carmine bee-eaters along the river.</p>
+        <p class="card-location">NYERERE • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
@@ -291,10 +279,10 @@
   </div>
 </section>
 
-<!-- Regions of the Serengeti Section -->
+<!-- Zones of Nyerere Section -->
 <section class="regions-section">
   <div class="regions-container">
-    
+
     <div class="regions-background">
       <div class="region-image region-1"></div>
       <div class="region-image region-2"></div>
@@ -302,19 +290,17 @@
     </div>
 
     <div class="regions-content">
-      <h2 class="regions-title">Regions of the Serengeti</h2>
-      
+      <h2 class="regions-title">Zones of Nyerere</h2>
+
       <p class="regions-text">
-        The Serengeti is a vast, dynamic ecosystem divided into four distinct regions, each offering its own unique wildlife spectacle and dramatic terrain. The <strong>Central Seronera</strong> acts as the park's primal heart, a big-cat capital providing legendary, year-round predator sightings amidst iconic acacia plains. To the north, the <strong>Northern Frontier</strong> serves as a remote, high-stakes stage where the Great Migration braves treacherous river crossings over the Mara River from July to October. Southward, the <strong>Southern Cradle</strong> transforms into a cinematic, short-grass savanna where thousands of wildebeest calves are born daily between January and March, inviting explosive predator action. Finally, the secluded <strong>Western Corridor</strong> offers a mysterious sanctuary of riverine forests and giant crocodiles along the Grumeti River, serving as a private wilderness escape during the mid-year migration transition.
+        Nyerere's vast protected landscape can be understood through several distinct ecological zones, each offering a different dimension of the wilderness experience. The <strong>Rufiji River System</strong> is the park's crowning feature — a braided network of channels, oxbow lakes, and flood plains where boat safaris reveal Africa's most dramatic waterside wildlife spectacle. The <strong>Northern Miombo Woodlands</strong> stretch away from the river into a sea of brachystegia trees that provide critical habitat for wild dogs, sable antelope, and a spectacular diversity of birds. The <strong>Open Grass Plains</strong> around Lake Nzerakera and Manze attract massive herds of buffalo and wildebeest in the dry season, drawing prides of lions and packs of wild dogs in their wake. The remote <strong>Stiegler's Gorge</strong> corridor, carved by the Rufiji, offers one of the park's most dramatic landscapes — towering cliffs reflected in dark, fast-flowing water that few visitors ever witness.
       </p>
     </div>
 
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     LODGES CAROUSEL SECTION
-═══════════════════════════════════════ -->
+<!-- Lodges Carousel -->
 <section class="lodgeso-section">
 
   <div class="lodgeso-track-wrap">
@@ -323,55 +309,55 @@
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Serengeti House</h3>
+          <h3 class="lodgeo-name">Roho ya Selous</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge1.jpg" alt="Serengeti House" />
+          <img src="images/ny18.jpg" alt="Roho ya Selous" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Nomad Lamai Serengeti</h3>
+          <h3 class="lodgeo-name">Siwandu Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge2.jpg" alt="Nomad Lamai Serengeti" />
+          <img src="images/ny19.jpg" alt="Siwandu Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Serengeti Bushtops Camp</h3>
+          <h3 class="lodgeo-name">Selous Impala Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge3.jpg" alt="Serengeti Bushtops Camp" />
+          <img src="images/ny20.jpg" alt="Selous Impala Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Lemala Ewanjan Camp</h3>
+          <h3 class="lodgeo-name">Rufiji River Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge4.jpg" alt="Lemala Ewanjan Camp" />
+          <img src="images/ny21.jpg" alt="Rufiji River Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Four Seasons Serengeti</h3>
+          <h3 class="lodgeo-name">Lake Manze Adventure Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge5.jpg" alt="Four Seasons Serengeti" />
+          <img src="images/ny22.jpg" alt="Lake Manze Adventure Camp" />
         </div>
       </div>
 
-    </div><!-- /lodges-track -->
-  </div><!-- /lodges-track-wrap -->
+    </div>
+  </div>
 
   <!-- Navigation -->
   <div class="lodgeso-nav">
@@ -386,83 +372,72 @@
 
 </section>
 
-<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<!-- New Image Section - Text On Image -->
 <div class="new-image-section">
-    <div class="new-image-card">
-        <img src="images/db.jpg" alt="Section Background" class="new-section-image">
-        <div class="new-section-overlay"></div>
-        <div class="new-section-content">
-            <h2>The Serengeti is calling. How will you answer?</h2>
-            <p>A successful Serengeti safari requires aligning your travel dates with the shifting locations of the Great Migration—such as the southern plains for the winter calving season or the northern rivers for summer crossings—while choosing between highly mobile tented camps that follow the herds and permanent luxury lodges. To maximize comfort and wildlife viewing, prioritize fly-in logistics to avoid grueling overland drives, and opt for private vehicles or private concessions to escape the crowds and gain access to exclusive activities like night drives.</p>
-        </div>
+  <div class="new-image-card">
+    <img src="images/db.jpg" alt="Nyerere Banner" class="new-section-image">
+    <div class="new-section-overlay"></div>
+    <div class="new-section-content">
+      <h2>Nyerere is calling. Are you ready to explore?</h2>
+      <p>A Nyerere safari pairs perfectly with Ruaha for the ultimate Southern Circuit adventure. Fly in from Dar es Salaam in under an hour and let the Rufiji River set the pace of your experience. The dry season from June to October delivers the most dramatic wildlife concentrations, while a wet-season visit rewards with lush scenery, abundant bird life, and a park to yourself.</p>
     </div>
+  </div>
 </div>
 
+<!-- Nyerere FAQs -->
 <section class="faq-section">
   <div class="faq-inner">
-    <h2 class="faq-heading">Safari Planning FAQs</h2>
+    <h2 class="faq-heading">Nyerere FAQs</h2>
 
     <div class="faq-list">
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          When is the best time to see the Great Migration?
+          What is the difference between Nyerere National Park and the old Selous Game Reserve?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>Because the migration is a continuous, year-round loop driven by rainfall, where you need to be depends entirely on the month. The iconic river crossings (over the Mara and Grumeti rivers) usually happen from July to October in the Northern Serengeti. If travelers want to see the calving season—where thousands of wildebeest are born daily—they should visit the Southern plains between January and March.</p>
+          <p>Nyerere National Park was established in 2019 by upgrading the northern tourism zone of the former Selous Game Reserve, which was Africa's largest protected area. The park was renamed in honour of Tanzania's first President, Julius Nyerere. The tourism experience remains the same — and the wildlife, boat safaris, and walking safaris that made the Selous famous are all still available under the new name.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          Is it better to fly in or drive to the Serengeti?
+          What makes a boat safari in Nyerere so special?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>It depends on budget and time:</p>
-          <ul>
-            <li><strong>Driving (Drive-in):</strong> Usually starts from Arusha, stopping at the Ngorongoro Crater or Lake Manyara along the way. It takes about 7 to 8 hours to reach the Serengeti directly, but it is highly scenic and cost-effective for groups.</li>
-            <li><strong>Flying (Fly-in):</strong> Travelers can fly directly from Arusha or Kilimanjaro International Airport (JRO) to airstrips inside the park (like Seronera or Kogatende) in under 2 hours. It saves massive amounts of travel time but increases the overall itinerary cost.</li>
-          </ul>
+          <p>Boat safaris on the Rufiji River provide a completely different dimension of wildlife viewing not available in Tanzania's landlocked parks. You experience wildlife at the same level — floating quietly past hippo pods, drifting close to crocodiles, and watching elephants swim across channels. The combination of water, forest, open sky, and extraordinary wildlife density is unique to Nyerere in Tanzania.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What is the difference between a luxury lodge and a luxury tented camp?
+          Can I do a walking safari in Nyerere?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <ul>
-            <li><strong>Luxury Lodges:</strong> These are permanent structures built from stone and wood, featuring solid walls, traditional hotel amenities, expansive main buildings, and often infinity pools overlooking the plains.</li>
-            <li><strong>Luxury Tented Camps:</strong> These are large, canvas structures built on raised wooden platforms. Don't let the word "tent" fool clients—they feature king-sized beds, running hot water, flush toilets, and polished wood floors. They offer a much more immersive "in the wild" experience where you can hear the sounds of the bush at night.</li>
-          </ul>
+          <p>Yes — and Nyerere is one of Tanzania's best destinations for walking safaris. Escorted by armed, highly experienced Tanzania National Parks (TANAPA) rangers, walks take you into the heart of genuine, unfenced wilderness where you track animals on foot and develop a deep connection with the bush environment. Night walks and fly-camping under the stars are also available for the most adventurous travellers.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What health precautions and vaccinations do I need?
+          How do I get to Nyerere National Park?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>The two major considerations for Tanzania are:</p>
-          <ul>
-            <li><strong>Malaria:</strong> The Serengeti is a malaria-risk zone, so travelers are highly advised to take prescription anti-malarial prophylactics and apply insect repellent containing DEET.</li>
-            <li><strong>Yellow Fever:</strong> A Yellow Fever vaccination certificate is mandatory if entering Tanzania from a country with risk of yellow fever transmission (including layovers lasting longer than 12 hours).</li>
-          </ul>
+          <p>Nyerere is the most accessible of Tanzania's southern parks. Scheduled flights operate daily from Dar es Salaam to several airstrips within the park, with a flight time of under one hour. An alternative option is the scenic overnight train journey from Dar es Salaam to Fuga station, a classic old-style adventure. We handle all logistics seamlessly as part of every itinerary we plan.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What should I pack, and are there luggage restrictions?
+          Is Nyerere safe for solo travellers?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>Light, breathable clothing in neutral tones (khaki, olive, beige, brown) is essential to blend in with the environment and avoid attracting insects (bright blue and black attract tsetse flies).</p>
-          <p>More importantly, if travelers are taking domestic bush planes between camps, they are strictly limited to <strong>15 kg (33 lbs)</strong> of luggage, and it must be packed in <strong>soft-sided duffel bags</strong> because hard suitcases cannot fit into the small aircraft cargo holds.</p>
+          <p>Absolutely. All activities in Nyerere are conducted with experienced, professional guides and rangers. Our private vehicles mean solo travellers enjoy the same attentive, personalised service as a family group. The camps are secure and welcoming, and the intimacy of the park — combined with the guiding quality — makes Nyerere an exceptionally rewarding destination for solo adventurers.</p>
         </div>
       </div>
 
@@ -470,7 +445,7 @@
   </div>
 </section>
 
-<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -510,11 +485,11 @@
       <div class="footer-col">
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#lodges">Our Camps & Lodges</a></li>
-          <li><a href="#experiences">Life-Changing Moments</a></li>
-          <li><a href="#testimonials">Guest Stories</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
         </ul>
       </div>
 
@@ -522,10 +497,10 @@
       <div class="footer-col">
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
-          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
-          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
-          <li><a href="#contact">Request a Callback</a></li>
-          <li><a href="#faq">FAQs</a></li>
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
         </ul>
       </div>
@@ -539,10 +514,10 @@
           <button type="submit" class="btn-newsletter">Subscribe</button>
         </form>
         <div class="footer-social">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> Chat Now
           </a>
         </div>
@@ -595,7 +570,7 @@
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
       <div class="footer-copyright">
-        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
     </div>
   </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <title>Mikumi National Park - Top Nature Tanzania Safaris</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- CSS -->
@@ -12,63 +12,58 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
-  </head>
+</head>
 
 <body>
 <header>
   <div class="header-container">
     <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
     </a>
 
     <nav class="nav-menu">
-      <!-- Desktop Menu -->
       <ul class="desktop-menu">
         <li><a href="index.html">Home</a></li>
         <li class="nav-dropdown">
           <a href="destinations.html" class="dropdown-toggle">Destinations</a>
         </li>
         <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="#travel-info">Travel Info</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
         <li><a href="about us.html">About Us</a></li>
         <li><a href="contact.html">Contacts</a></li>
       </ul>
-      
 
       <button id="hamburgerBtn" class="hamburger-btn">
-  <div class="hamburger-icon">
-    <span class="line0 line1"></span>
-    <span class="line0 line2"></span>
-    <span class="line0 line3"></span>
-  </div>
-</button>
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
     </nav>
   </div>
 
-  <!-- Mobile Navigation Menu with Logo at Top Right -->
-<div id="mobileMenu" class="mobile-menu">
-  <!-- Logo at Top Right -->
-  <div class="mobile-menu-header">
-    <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
-    </a>
+  <!-- Mobile Navigation Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+      </a>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
   </div>
-
-  <!-- Menu Items -->
-  <a href="index.html">Home</a>
-  <a href="destinations.html">Destinations</a>
-  <a href="tour-packages.html">Tour Packages</a>
-  <a href="#travel-info">Travel Info</a>
-  <a href="about us.html">About Us</a>
-  <a href="contact.html">Contacts</a>
-</div>
 
   <!-- Overlay -->
   <div id="overlay" class="overlay"></div>
@@ -89,7 +84,6 @@
       mobileMenu.classList.toggle('open');
       overlay.classList.toggle('show');
 
-      // 🔥 This is the important part - completely lock the page
       if (isOpen) {
         document.body.style.overflow = 'hidden';
         document.body.style.position = 'fixed';
@@ -114,107 +108,101 @@
   });
 </script>
 
-<!-- Serengeti Hero Section -->
+<!-- Mikumi Hero Section -->
 <section class="serengeti-hero">
-    <div class="serengeti-hero-images">
-    <img src="images/sere.jpg" alt="Serengeti" class="simg-1">
-  <img src="images/sere3.jpg" alt="Serengeti" class="simg-2">
-  <img src="images/sere6.jpg" alt="Serengeti" class="simg-3">
-  <img src="images/sere5.jpg" alt="Serengeti" class="simg-4">
+  <div class="serengeti-hero-images">
+    <img src="images/mi1.jpg" alt="Mikumi National Park" class="simg-1">
+    <img src="images/mi2.jpg" alt="Mikumi lions" class="simg-2">
+    <img src="images/mi3.jpg" alt="Mikumi landscape" class="simg-3">
+    <img src="images/mi4.jpg" alt="Mikumi wildlife" class="simg-4">
   </div>
   <div class="serengeti-hero-content">
-    <h1 class="serengeti-hero-title">The Serengeti National Park</h1>
+    <h1 class="serengeti-hero-title">Mikumi National Park</h1>
     <p class="serengeti-hero-text">
-      The stage for nature’s grandest spectacle.
+      Tanzania's most accessible wilderness — the Serengeti of the south.
     </p>
   </div>
 </section>
 
-<!-- Serengeti Section -->
+<!-- Mikumi Main Section -->
 <section id="serengeti-section" class="serengeti-section">
   <div class="containerr">
     <div class="gridd">
 
       <!-- Left Side - Text -->
       <div class="left-sidee">
-        <h2 class="section-titlesere">Why the Serengeti?</h2>
-        
+        <h2 class="section-titlesere">Why Mikumi?</h2>
+
         <div class="contentsere">
-          <p>The name ‘Serengeti’ comes from the Maasai language and appropriately means an ‘extended place’. With an area of 12,950 square kilometers, roughly as big as Northern Ireland, it lies between the shores of Lake Victoria in the west, Lake Eyasi in the south, and the Great Rift Valley to the east. As such, it offers the most complex and least disturbed ecosystem on earth.</p>
-          
-          <p>Serengeti National Park is undoubtedly the best-known wildlife sanctuary in the world, unequaled for its natural beauty and scientific value. With more than two million wildebeest, half a million Thomson’s gazelle, and a quarter of a million zebra, it has the greatest concentration of plains game in Africa.</p>
-          
-          <p>Explore the Serengeti, a vast and pristine ecosystem that plays host to the Great Migration, one of the seven wonders of the natural world. Witness millions of wildebeest, zebra, and other magnificent species as they traverse the plains and brave the shores of the Mara River.</p>
-          
-          <p>Even when the migration is quiet the Serengeti has the most spectacular game viewing in Africa, with golden-maned lions, herds of buffalo, smaller groups of elephant and giraffe and thousands upon thousands of eland, topi, kongoni, impala, Grant’s gazelle, and specialty bird varieties.</p>
+          <p>Mikumi National Park is Tanzania's fourth-largest national park and its most accessible major safari destination, located just 300 kilometres from Dar es Salaam along the main Morogoro highway. Covering approximately 3,230 square kilometres of diverse and beautiful wilderness, Mikumi offers a genuine big-game safari experience with remarkable ease of access, making it a superb choice for short breaks from the coast and weekend safari escapes.</p>
+
+          <p>The park's open Mkata flood plain — often called the "mini Serengeti" — is the beating heart of Mikumi's wildlife experience. Vast herds of wildebeest, zebra, buffalo, and impala move across these open grasslands, attracting lions, leopards, and hyenas that patrol the plains in numbers that consistently impress even seasoned safari-goers.</p>
+
+          <p>Mikumi is especially celebrated for its elephant population — large herds are commonly encountered both on the flood plain and in the park's dense woodlands. The park also supports good populations of giraffe, eland, sable antelope, and hippos in the Mkata River pools, which are reliably one of the most photogenic wildlife scenes in southern Tanzania.</p>
+
+          <p>For visitors combining a Tanzania coast holiday with a taste of the bush, or for those looking for a two-to-three day safari without long travel times, Mikumi is simply unbeatable. It also forms a natural gateway to the wilder southern parks of Ruaha and Nyerere, making it a versatile and rewarding part of any Southern Circuit itinerary.</p>
         </div>
       </div>
 
       <!-- Right Side - Title + Images -->
       <div class="right-sidee">
-        <h2 class="section-titlesere">The Serengeti Defined</h2>
-        
-        <div class="images-gridd">
-  <div class="image-cardd-first">
-    <img src="images/sere7.jpg" 
-         alt="Serengeti vast plains with acacia trees">
-  </div>
-  <div class="image-cardd-second">
-    <img src="images/africa.jpg" 
-         alt="Wildebeest crossing Mara River - Great Migration">
-  </div>
-</div>
+        <h2 class="section-titlesere">Mikumi Defined</h2>
 
-<!-- New content below the two images -->
-<div class="venture-content">
-  <h3 class="venture-title">Venture into the endless plains</h3>
-  <p class="venture-text">
-    The transition from Arusha to the wild happens in moments. Small planes skip across the sky, dropping you directly onto remote western runways like Grumeti. Below, the urban bustle dissolves into a living tapestry of acacia trees and migrating herds—a vivid reminder that here, the journey itself is the opening act. Experience the Serengeti by arriving through tailored sensory and cinematic perspectives, shifting from the urban landscape to the raw, breathing plains of Tanzania.
-  </p>
-</div>
+        <div class="images-gridd">
+          <div class="image-cardd-first">
+            <img src="images/mi5.jpg" alt="Mikumi flood plain with wildlife">
+          </div>
+          <div class="image-cardd-second">
+            <img src="images/mi6.jpg" alt="Elephants in Mikumi">
+          </div>
+        </div>
+
+        <div class="venture-content">
+          <h3 class="venture-title">Tanzania's most accessible wild heart</h3>
+          <p class="venture-text">
+            The road from Dar es Salaam unspools through the Uluguru Mountains before the landscape opens suddenly and dramatically into Mikumi's wide Mkata plain. Within minutes of entering the park gate, you may encounter your first lion resting under an acacia, your first elephant crossing the road, or a tower of giraffe silhouetted against the Uluguru peaks. Mikumi proves, definitively, that one of Africa's greatest wildlife theatres needs no long-haul flight to find.
+          </p>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     SAFARI GALLERY CAROUSEL SECTION
-═══════════════════════════════════════ -->
+<!-- Mikumi Gallery Carousel -->
 <section class="gallery-section">
 
-  <p class="gallery-label"><span>The Serengeti Gallery</span></p>
+  <p class="gallery-label"><span>The Mikumi Gallery</span></p>
 
   <div class="safari-reel-wrap" id="reelWrap">
     <div class="safari-reel-track" id="reelTrack">
 
       <div class="reel-frame">
-        <img src="images/nes1.jpg" alt="Serengeti plains" />
-
+        <img src="images/mi7.jpg" alt="Mikumi Mkata flood plain" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes2.jpg" alt="Wildebeest migration" />
+        <img src="images/mi8.jpg" alt="Mikumi elephants" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes3.jpg" alt="Golden hour Serengeti" />
+        <img src="images/mi9.jpg" alt="Mikumi lions" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes4.jpg" alt="Savanna landscape" />
+        <img src="images/mi10.jpg" alt="Mikumi hippo pool" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes5.jpg" alt="Aerial view Serengeti" />
+        <img src="images/mi11.jpg" alt="Mikumi giraffe" />
       </div>
 
       <div class="reel-frame">
-        <img src="images/nes6.jpg" alt="African wildlife" />
+        <img src="images/mi12.jpg" alt="Mikumi sunset" />
       </div>
 
-    </div><!-- /reel-track -->
-  </div><!-- /reel-wrap -->
+    </div>
+  </div>
 
   <div class="reel-controls">
     <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
@@ -227,63 +215,63 @@
   </div>
 </section>
 
-<!-- Serengeti Allure Highlights -->
+<!-- Mikumi Allure Highlights -->
 <section class="serengeti-allure-section">
-  <h2 class="allure-main-title">The Serengeti Allure</h2>
-  
+  <h2 class="allure-main-title">The Mikumi Allure</h2>
+
   <div class="highlights-grid">
 
     <!-- Card 1 -->
     <div class="highlight-card">
-      <img src="images/balloon.jpg" alt="Hot Air Balloon Safari">
+      <img src="images/mi13.jpg" alt="Mkata Flood Plain">
       <div class="card-content">
-        <p class="card-tag">ICONIC SERENGETI EXPERIENCE</p>
-        <p class="card-desc">Drift silently over the vast golden plains as the sun rises, watching herds awaken below.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">ICONIC MIKUMI EXPERIENCE</p>
+        <p class="card-desc">The vast Mkata flood plain rivals the Serengeti for open savanna drama — buffalo herds, zebra, wildebeest, and resident lion prides at every turn.</p>
+        <p class="card-location">MIKUMI • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 2 -->
     <div class="highlight-card">
-      <img src="images/migration.jpg" alt="Great Migration">
+      <img src="images/mi14.jpg" alt="Hippo Pools Mikumi">
       <div class="card-content">
-        <p class="card-tag">NATURAL WONDER</p>
-        <p class="card-desc">Follow the greatest wildlife spectacle on earth — millions of wildebeest and zebra on their epic journey.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">THE HIPPO POOLS</p>
+        <p class="card-desc">The Mkata River pools teem with hippos and crocodiles — a serene, photogenic scene that rewards quiet observation at any time of day.</p>
+        <p class="card-location">MIKUMI • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 3 -->
     <div class="highlight-card">
-      <img src="images/walking.jpg" alt="Guided Walking Safari">
+      <img src="images/mi15.jpg" alt="Elephants Mikumi">
       <div class="card-content">
-        <p class="card-tag">INTIMATE & IMMERSIVE</p>
-        <p class="card-desc">Walk through the wild with expert guides discovering the smaller wonders of the Serengeti.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">ELEPHANT ENCOUNTERS</p>
+        <p class="card-desc">Large elephant herds roam freely across the park — gentle giants framed against the Uluguru Mountains in breathtaking, unforgettable scenes.</p>
+        <p class="card-location">MIKUMI • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 4 -->
     <div class="highlight-card">
-      <img src="images/drive1.jpg" alt="Night Game Drive">
+      <img src="images/mi16.jpg" alt="Birdwatching Mikumi">
       <div class="card-content">
-        <p class="card-tag">AFTER DARK ADVENTURE</p>
-        <p class="card-desc">Spot lions, leopards and other nocturnal creatures under a star-filled sky with powerful spotlights.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">RICH BIRDLIFE</p>
+        <p class="card-desc">Over 400 bird species call Mikumi home, from lilac-breasted rollers and martial eagles to vibrant bee-eaters along the waterways.</p>
+        <p class="card-location">MIKUMI • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
 
     <!-- Card 5 -->
     <div class="highlight-card">
-      <img src="images/sundowner.jpg" alt="Bush Dining & Sundowners">
+      <img src="images/mi17.jpg" alt="Mikumi Sundowner Drive">
       <div class="card-content">
-        <p class="card-tag">UNFORGETTABLE MOMENTS</p>
-        <p class="card-desc">Enjoy exquisite cuisine and cocktails in the heart of the bush as the African sky turns golden.</p>
-        <p class="card-location">SERENGETI • TANZANIA</p>
+        <p class="card-tag">SUNSET GAME DRIVES</p>
+        <p class="card-desc">As the African sun drops behind the Uluguru Mountains, the golden light transforms the Mkata plain into a photographer's dream.</p>
+        <p class="card-location">MIKUMI • TANZANIA</p>
         <button class="card-cta">Discover</button>
       </div>
     </div>
@@ -291,10 +279,10 @@
   </div>
 </section>
 
-<!-- Regions of the Serengeti Section -->
+<!-- Zones of Mikumi Section -->
 <section class="regions-section">
   <div class="regions-container">
-    
+
     <div class="regions-background">
       <div class="region-image region-1"></div>
       <div class="region-image region-2"></div>
@@ -302,19 +290,17 @@
     </div>
 
     <div class="regions-content">
-      <h2 class="regions-title">Regions of the Serengeti</h2>
-      
+      <h2 class="regions-title">Zones of Mikumi</h2>
+
       <p class="regions-text">
-        The Serengeti is a vast, dynamic ecosystem divided into four distinct regions, each offering its own unique wildlife spectacle and dramatic terrain. The <strong>Central Seronera</strong> acts as the park's primal heart, a big-cat capital providing legendary, year-round predator sightings amidst iconic acacia plains. To the north, the <strong>Northern Frontier</strong> serves as a remote, high-stakes stage where the Great Migration braves treacherous river crossings over the Mara River from July to October. Southward, the <strong>Southern Cradle</strong> transforms into a cinematic, short-grass savanna where thousands of wildebeest calves are born daily between January and March, inviting explosive predator action. Finally, the secluded <strong>Western Corridor</strong> offers a mysterious sanctuary of riverine forests and giant crocodiles along the Grumeti River, serving as a private wilderness escape during the mid-year migration transition.
+        Mikumi's compact but diverse landscape packs a remarkable variety of habitats into its 3,230 square kilometres. The <strong>Mkata Flood Plain</strong> is the undisputed centrepiece — a wide, open grassland that mirrors the Serengeti in its scale of wildlife movement, hosting resident lion prides, enormous zebra herds, and daily predator-prey dramas. The <strong>Mkata River Corridor</strong> winds along the park's northern boundary, providing hippo pools, riverine forest, and exceptional year-round bird and reptile watching along its shaded banks. Rising to the east, the <strong>Uluguru Mountain Foothills</strong> create a dramatic scenic backdrop and shelter dense miombo woodlands where sable antelope, lesser kudu, and leopards move in the shadows. The <strong>Choga Wale Area</strong> in the park's western reaches is a quieter zone favoured by giraffe, eland, and large elephant family groups grazing through open woodland glades.
       </p>
     </div>
 
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════
-     LODGES CAROUSEL SECTION
-═══════════════════════════════════════ -->
+<!-- Lodges Carousel -->
 <section class="lodgeso-section">
 
   <div class="lodgeso-track-wrap">
@@ -323,55 +309,55 @@
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Serengeti House</h3>
+          <h3 class="lodgeo-name">Vuma Hills Tented Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge1.jpg" alt="Serengeti House" />
+          <img src="images/mi18.jpg" alt="Vuma Hills Tented Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Nomad Lamai Serengeti</h3>
+          <h3 class="lodgeo-name">Mikumi Wildlife Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge2.jpg" alt="Nomad Lamai Serengeti" />
+          <img src="images/mi19.jpg" alt="Mikumi Wildlife Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Serengeti Bushtops Camp</h3>
+          <h3 class="lodgeo-name">Stanley's Kopje Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge3.jpg" alt="Serengeti Bushtops Camp" />
+          <img src="images/mi20.jpg" alt="Stanley's Kopje Camp" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Lemala Ewanjan Camp</h3>
+          <h3 class="lodgeo-name">Tan-Swiss Lodge</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge4.jpg" alt="Lemala Ewanjan Camp" />
+          <img src="images/mi21.jpg" alt="Tan-Swiss Lodge" />
         </div>
       </div>
 
       <div class="lodgeo-card">
         <div class="lodgeo-card-top">
           <span class="lodgeo-region">Tanzania</span>
-          <h3 class="lodgeo-name">Four Seasons Serengeti</h3>
+          <h3 class="lodgeo-name">Kikoboga Camp</h3>
         </div>
         <div class="lodgeo-card-image">
-          <img src="images/lodge5.jpg" alt="Four Seasons Serengeti" />
+          <img src="images/mi22.jpg" alt="Kikoboga Camp" />
         </div>
       </div>
 
-    </div><!-- /lodges-track -->
-  </div><!-- /lodges-track-wrap -->
+    </div>
+  </div>
 
   <!-- Navigation -->
   <div class="lodgeso-nav">
@@ -386,83 +372,72 @@
 
 </section>
 
-<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<!-- New Image Section - Text On Image -->
 <div class="new-image-section">
-    <div class="new-image-card">
-        <img src="images/db.jpg" alt="Section Background" class="new-section-image">
-        <div class="new-section-overlay"></div>
-        <div class="new-section-content">
-            <h2>The Serengeti is calling. How will you answer?</h2>
-            <p>A successful Serengeti safari requires aligning your travel dates with the shifting locations of the Great Migration—such as the southern plains for the winter calving season or the northern rivers for summer crossings—while choosing between highly mobile tented camps that follow the herds and permanent luxury lodges. To maximize comfort and wildlife viewing, prioritize fly-in logistics to avoid grueling overland drives, and opt for private vehicles or private concessions to escape the crowds and gain access to exclusive activities like night drives.</p>
-        </div>
+  <div class="new-image-card">
+    <img src="images/db.jpg" alt="Mikumi Banner" class="new-section-image">
+    <div class="new-section-overlay"></div>
+    <div class="new-section-content">
+      <h2>Mikumi is closer than you think. Are you ready?</h2>
+      <p>Mikumi is the ideal introduction to Tanzania's southern safari circuit — just a 4-hour drive or a short flight from Dar es Salaam. Combine it with Nyerere and Ruaha for a full southern circuit that rivals anything the north has to offer. Year-round accessibility, consistent wildlife, and a fraction of the crowds make Mikumi a safari destination that consistently exceeds expectations.</p>
     </div>
+  </div>
 </div>
 
+<!-- Mikumi FAQs -->
 <section class="faq-section">
   <div class="faq-inner">
-    <h2 class="faq-heading">Safari Planning FAQs</h2>
+    <h2 class="faq-heading">Mikumi FAQs</h2>
 
     <div class="faq-list">
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          When is the best time to see the Great Migration?
+          Why is Mikumi called the "Serengeti of the South"?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>Because the migration is a continuous, year-round loop driven by rainfall, where you need to be depends entirely on the month. The iconic river crossings (over the Mara and Grumeti rivers) usually happen from July to October in the Northern Serengeti. If travelers want to see the calving season—where thousands of wildebeest are born daily—they should visit the Southern plains between January and March.</p>
+          <p>Mikumi's Mkata flood plain closely resembles the open short-grass savanna of the Serengeti, with wide, unobstructed views across grasslands teeming with wildebeest, zebra, buffalo, and predators. The comparison is apt — though Mikumi is far smaller and more accessible, the quality and drama of open-plain game viewing genuinely mirrors what makes the Serengeti so famous.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          Is it better to fly in or drive to the Serengeti?
+          How far is Mikumi from Dar es Salaam?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>It depends on budget and time:</p>
-          <ul>
-            <li><strong>Driving (Drive-in):</strong> Usually starts from Arusha, stopping at the Ngorongoro Crater or Lake Manyara along the way. It takes about 7 to 8 hours to reach the Serengeti directly, but it is highly scenic and cost-effective for groups.</li>
-            <li><strong>Flying (Fly-in):</strong> Travelers can fly directly from Arusha or Kilimanjaro International Airport (JRO) to airstrips inside the park (like Seronera or Kogatende) in under 2 hours. It saves massive amounts of travel time but increases the overall itinerary cost.</li>
-          </ul>
+          <p>Mikumi is approximately 300 kilometres from Dar es Salaam, accessed via a good tarmac road through Morogoro. The drive takes around 4 to 5 hours and is scenic, passing through the lush Uluguru Mountain highlands. Alternatively, charter flights land directly at the park's airstrip in under an hour, making Mikumi an effortless short-break destination from the coast.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What is the difference between a luxury lodge and a luxury tented camp?
+          What is the best time of year to visit Mikumi?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <ul>
-            <li><strong>Luxury Lodges:</strong> These are permanent structures built from stone and wood, featuring solid walls, traditional hotel amenities, expansive main buildings, and often infinity pools overlooking the plains.</li>
-            <li><strong>Luxury Tented Camps:</strong> These are large, canvas structures built on raised wooden platforms. Don't let the word "tent" fool clients—they feature king-sized beds, running hot water, flush toilets, and polished wood floors. They offer a much more immersive "in the wild" experience where you can hear the sounds of the bush at night.</li>
-          </ul>
+          <p>Mikumi is a rewarding year-round destination. The dry season from June to October offers the best wildlife concentrations as animals gather around permanent water sources. The wet season from November to April brings lush green scenery, active bird life including many migratory species, and newborn animals. The short rains in November–December are usually light and do not significantly impact game drives.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What health precautions and vaccinations do I need?
+          Can I combine Mikumi with Nyerere or Ruaha?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>The two major considerations for Tanzania are:</p>
-          <ul>
-            <li><strong>Malaria:</strong> The Serengeti is a malaria-risk zone, so travelers are highly advised to take prescription anti-malarial prophylactics and apply insect repellent containing DEET.</li>
-            <li><strong>Yellow Fever:</strong> A Yellow Fever vaccination certificate is mandatory if entering Tanzania from a country with risk of yellow fever transmission (including layovers lasting longer than 12 hours).</li>
-          </ul>
+          <p>Yes — Mikumi sits at the natural gateway to both Nyerere National Park and Ruaha National Park, making it the perfect starting point for a multi-park Southern Circuit itinerary. A typical Southern Circuit might spend two nights in Mikumi, then fly to Nyerere for two nights on the Rufiji River, before finishing with two nights in wild, remote Ruaha. This combination delivers an extraordinary breadth of ecosystems and wildlife experiences.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          What should I pack, and are there luggage restrictions?
+          Is Mikumi suitable for families with young children?
           <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
-          <p>Light, breathable clothing in neutral tones (khaki, olive, beige, brown) is essential to blend in with the environment and avoid attracting insects (bright blue and black attract tsetse flies).</p>
-          <p>More importantly, if travelers are taking domestic bush planes between camps, they are strictly limited to <strong>15 kg (33 lbs)</strong> of luggage, and it must be packed in <strong>soft-sided duffel bags</strong> because hard suitcases cannot fit into the small aircraft cargo holds.</p>
+          <p>Mikumi is one of Tanzania's most family-friendly safari parks. Its proximity to Dar es Salaam means short travel times, the wildlife is prolific and easy to spot on open plains, and the lodges cater warmly to families of all ages. For children experiencing their first safari, the reliable elephant and lion sightings on the Mkata plain create memories that last a lifetime.</p>
         </div>
       </div>
 
@@ -470,7 +445,7 @@
   </div>
 </section>
 
-<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -510,11 +485,11 @@
       <div class="footer-col">
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#lodges">Our Camps & Lodges</a></li>
-          <li><a href="#experiences">Life-Changing Moments</a></li>
-          <li><a href="#testimonials">Guest Stories</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
         </ul>
       </div>
 
@@ -522,10 +497,10 @@
       <div class="footer-col">
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
-          <li><a href="tel:+255123456789">+255 764 202 287</a></li>
-          <li><a href="mailto:hello@yoursafari.com">deneen@topnaturesafaris.com</a></li>
-          <li><a href="#contact">Request a Callback</a></li>
-          <li><a href="#faq">FAQs</a></li>
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
         </ul>
       </div>
@@ -539,10 +514,10 @@
           <button type="submit" class="btn-newsletter">Subscribe</button>
         </form>
         <div class="footer-social">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp" class="whatsapp-cta">
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> Chat Now
           </a>
         </div>
@@ -595,7 +570,7 @@
     <!-- BOTTOM BAR -->
     <div class="footer-bottom">
       <div class="footer-copyright">
-        © 2025 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
       </div>
     </div>
   </div>

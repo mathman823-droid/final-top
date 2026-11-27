@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Kilimanjaro — Wild Frontiers Tanzania</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --navy:       #143a74;
+      --gold:       #c9a84c;
+      --ice:        #e8f0f7;   /* Kilimanjaro accent — cool, glacial */
+      --cream:      #f7f5f2;
+      --slate:      #19314e;
+      --text:       #2c2c2c;
+      --muted:      #666;
+      --white:      #ffffff;
+      --transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ══ HERO ══ */
+    .cp-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cp-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/kilii.jpg');
+      background-size: cover;
+      background-position: center 25%;
+      will-change: transform;
+      transform: scale(1.08);
+    }
+
+    .cp-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 18, 35, 0.15) 0%,
+        rgba(8, 18, 35, 0.05) 25%,
+        rgba(8, 18, 35, 0.55) 68%,
+        rgba(8, 18, 35, 0.90) 100%
+      );
+      z-index: 1;
+    }
+
+    .cp-hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+    }
+
+    .cp-hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.2s ease forwards;
+    }
+
+    .cp-hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .cp-hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin: 0 0 22px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.4s ease forwards;
+    }
+
+    .cp-hero__title em { font-style: italic; color: var(--gold); }
+
+    .cp-hero__elevation {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: 'Playfair Display', serif;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.5s ease forwards;
+    }
+
+    .cp-hero__elevation strong {
+      font-size: 2rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .cp-hero__elevation span {
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .cp-hero__sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 620px;
+      line-height: 1.7;
+      margin: 0 0 40px;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.65s ease forwards;
+    }
+
+    .cp-hero__cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: cp-fadeUp 0.9s 0.82s ease forwards;
+    }
+
+    .cp-btn-primary {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      padding: 15px 38px;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .cp-btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      z-index: -1;
+    }
+
+    .cp-btn-primary:hover { border-color: var(--gold); color: var(--slate); }
+    .cp-btn-primary:hover::before { transform: scaleX(1); }
+
+    .cp-btn-ghost {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .cp-btn-ghost:hover { color: var(--gold); gap: 14px; }
+
+    .cp-hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      right: 60px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: cp-fadeIn 1.2s 1.4s ease forwards;
+    }
+
+    .cp-hero__scroll span {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      writing-mode: vertical-rl;
+    }
+
+    .cp-hero__scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: cp-scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ══ ELEVATION BANNER ══ */
+    .cp-stats-band {
+      background: var(--navy);
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .cp-stat-item {
+      padding: 40px 36px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      transition: background var(--transition);
+    }
+
+    .cp-stat-item:last-child { border-right: none; }
+    .cp-stat-item:hover { background: rgba(255,255,255,0.05); }
+
+    .cp-stat-item__num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cp-stat-item__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ══ INTRO ══ */
+    .cp-intro {
+      background: var(--white);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .cp-intro__label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .cp-intro__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0 0 30px;
+    }
+
+    .cp-intro__divider {
+      width: 56px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 30px;
+    }
+
+    .cp-intro__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .cp-intro__body p + p { margin-top: 20px; }
+
+    /* ══ ROUTES — TAB SYSTEM ══ */
+    .cp-routes {
+      background: var(--cream);
+      padding: 100px 0;
+    }
+
+    .cp-routes__header {
+      text-align: center;
+      padding: 0 40px;
+      margin-bottom: 70px;
+    }
+
+    .cp-section-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .cp-section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 16px;
+      line-height: 1.2;
+    }
+
+    .cp-section-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .cp-tabs {
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid rgba(20,58,116,0.15);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 40px;
+    }
+
+    .cp-tab {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 16px 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+
+    .cp-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 2px;
+      background: var(--navy);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .cp-tab.active, .cp-tab:hover { color: var(--navy); }
+    .cp-tab.active::after { transform: scaleX(1); }
+
+    .cp-panels { display: none; }
+    .cp-panel  { display: none; }
+
+    .cp-panel.active {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      min-height: 560px;
+    }
+
+    .cp-panel__image { position: relative; overflow: hidden; }
+
+    .cp-panel__image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s ease;
+    }
+
+    .cp-panel__image:hover img { transform: scale(1.04); }
+
+    .cp-panel__badge {
+      position: absolute;
+      top: 28px; left: 28px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+    }
+
+    .cp-panel__info {
+      background: var(--white);
+      padding: 56px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cp-panel__park {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .cp-panel__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+
+    /* Route meta row */
+    .cp-route-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(20,58,116,0.1);
+    }
+
+    .cp-route-meta__item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cp-route-meta__value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cp-route-meta__key {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cp-panel__text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .cp-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .cp-highlight {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--navy);
+      background: rgba(20,58,116,0.07);
+      border: 1px solid rgba(20,58,116,0.18);
+      padding: 6px 16px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .cp-highlight:hover { background: var(--navy); color: var(--white); }
+
+    .cp-panel__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--gold);
+      width: fit-content;
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .cp-panel__link:hover { color: var(--gold); gap: 16px; }
+
+    /* ══ ALTITUDE ZONES STRIP ══ */
+    .cp-zones {
+      background: var(--navy);
+      padding: 90px 60px;
+    }
+
+    .cp-zones__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cp-zones__header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .cp-zones__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .cp-zones__heading em { font-style: italic; color: var(--gold); }
+
+    .cp-zones__intro {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+    }
+
+    /* Altitude zone timeline */
+    .cp-zone-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    /* Connecting line above cards */
+    .cp-zone-list::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, #2e8b57, #6ab8a0, #a8cfe0, var(--white), var(--gold));
+      z-index: 1;
+    }
+
+    .cp-zone-card {
+      background: rgba(255,255,255,0.04);
+      padding: 36px 24px 32px;
+      position: relative;
+      transition: background var(--transition);
+    }
+
+    .cp-zone-card:hover { background: rgba(255,255,255,0.09); }
+
+    .cp-zone-card__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .cp-zone-card__alt {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .cp-zone-card__name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .cp-zone-card__desc {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* ══ EDITORIAL BREAK ══ */
+    .cp-editorial {
+      position: relative;
+      height: 70vh;
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    .cp-editorial__bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 40%;
+      background-attachment: fixed;
+      filter: brightness(0.55);
+    }
+
+    .cp-editorial__content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .cp-editorial__quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+      font-style: italic;
+      color: var(--white);
+      max-width: 820px;
+      line-height: 1.45;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.55);
+      margin-bottom: 24px;
+    }
+
+    .cp-editorial__attr {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ══ PREPARATION GRID ══ */
+    .cp-prep {
+      background: var(--white);
+      padding: 100px 60px;
+    }
+
+    .cp-prep__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cp-prep__header {
+      margin-bottom: 60px;
+    }
+
+    .cp-prep__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .cp-prep-card {
+      padding: 40px 36px;
+      border: 1px solid rgba(20,58,116,0.12);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .cp-prep-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(20,58,116,0.08);
+    }
+
+    .cp-prep-card__icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .cp-prep-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .cp-prep-card__text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ══ EXPERIENCE MOSAIC ══ */
+    .cp-experiences {
+      padding: 100px 60px;
+      background: var(--cream);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .cp-experiences__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .cp-experiences__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 300px 300px;
+      gap: 16px;
+    }
+
+    .cp-exp-card { position: relative; overflow: hidden; background: #ddd; }
+    .cp-exp-card:first-child { grid-row: 1 / 3; }
+
+    .cp-exp-card__img {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s ease;
+    }
+
+    .cp-exp-card:hover .cp-exp-card__img { transform: scale(1.06); }
+
+    .cp-exp-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,20,40,0.82) 0%, transparent 55%);
+      transition: background var(--transition);
+    }
+
+    .cp-exp-card:hover .cp-exp-card__overlay {
+      background: linear-gradient(to top, rgba(10,20,40,0.92) 0%, rgba(10,20,40,0.2) 55%);
+    }
+
+    .cp-exp-card__content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 30px;
+    }
+
+    .cp-exp-card__tag {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .cp-exp-card__name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    /* ══ PLAN CTA ══ */
+    .cp-plan {
+      background: var(--white);
+      padding: 100px 60px;
+    }
+
+    .cp-plan__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .cp-plan__heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .cp-plan__body {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 40px;
+    }
+
+    .cp-plan__features { display: flex; flex-direction: column; gap: 16px; }
+
+    .cp-plan__feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cp-plan__feature i { color: var(--gold); font-size: 1rem; width: 20px; text-align: center; }
+
+    .cp-plan__card { background: var(--navy); padding: 52px 44px; }
+
+    .cp-plan__card-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .cp-plan__card-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .cp-plan__card-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .cp-btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--slate);
+      background: var(--gold);
+      padding: 16px 36px;
+      border: 2px solid var(--gold);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .cp-btn-gold:hover { background: transparent; color: var(--gold); }
+
+    /* ══ REVEAL ANIMATIONS ══ */
+    .cp-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .cp-reveal.visible   { opacity: 1; transform: translateY(0); }
+    .cp-reveal--delay-1  { transition-delay: 0.12s; }
+    .cp-reveal--delay-2  { transition-delay: 0.24s; }
+    .cp-reveal--delay-3  { transition-delay: 0.38s; }
+
+    @keyframes cp-fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cp-fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes cp-scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1100px) {
+      .cp-stats-band { grid-template-columns: repeat(2, 1fr); }
+      .cp-zone-list  { grid-template-columns: repeat(3, 1fr); }
+      .cp-prep__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      .cp-intro       { grid-template-columns: 1fr; padding: 70px 40px; gap: 40px; }
+      .cp-panel.active { grid-template-columns: 1fr; }
+      .cp-panel__image { height: 340px; }
+      .cp-zones__header { grid-template-columns: 1fr; gap: 24px; }
+      .cp-experiences__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 260px 260px; }
+      .cp-exp-card:first-child { grid-row: auto; grid-column: 1 / 3; }
+      .cp-plan__inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .cp-hero__content { padding: 0 28px 60px; }
+      .cp-hero__scroll  { display: none; }
+      .cp-stats-band    { grid-template-columns: repeat(2, 1fr); }
+      .cp-stat-item     { padding: 28px 20px; }
+      .cp-intro         { padding: 60px 24px; }
+      .cp-tabs          { padding: 0 16px; justify-content: flex-start; }
+      .cp-tab           { padding: 14px 18px; }
+      .cp-panel__info   { padding: 36px 28px; }
+      .cp-zone-list     { grid-template-columns: 1fr; }
+      .cp-zones         { padding: 60px 24px; }
+      .cp-prep          { padding: 60px 24px; }
+      .cp-prep__grid    { grid-template-columns: 1fr; }
+      .cp-experiences   { padding: 60px 24px; }
+      .cp-experiences__grid  { grid-template-columns: 1fr; grid-template-rows: repeat(5, 240px); }
+      .cp-exp-card:first-child { grid-column: auto; }
+      .cp-experiences__header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .cp-plan          { padding: 60px 24px; }
+      .cp-plan__card    { padding: 36px 28px; }
+      .cp-editorial__bg { background-attachment: scroll; }
+    }
+
+    /* ══════════════════════════════════
+       MOBILE STICKY CTA
+    ══════════════════════════════════ */
+    @media (max-width: 768px) {
+      /* Body bottom padding so sticky CTA never covers content */
+      body { padding-bottom: 68px; }
+    }
+
+    .cp-sticky-cta { display: none; }
+
+    @media (max-width: 768px) {
+      .cp-sticky-cta {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 8000;
+        background: linear-gradient(135deg, #0d1b2e 0%, #143a74 100%);
+        border-top: 2px solid #c9a84c;
+        padding: 10px 20px;
+        /* Respect iOS home indicator */
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+
+      .cp-sticky-cta__btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        background: #c9a84c;
+        color: #19314e;
+        font-family: 'Quicksand', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 14px 20px;
+        border-radius: 2px;
+        transition: background 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .cp-sticky-cta__btn:active {
+        background: #b8943e;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="header-container">
+    <a href="index.html"><img src="images/logo.png" alt="Wild Frontiers Logo" class="logo-img"></a>
+    <nav class="nav-menu">
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown"><a href="destinations.html" class="dropdown-toggle">Destinations</a></li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      <button id="hamburgerBtn" class="hamburger-btn">
+        <div class="hamburger-icon">
+          <span class="line0 line1"></span>
+          <span class="line0 line2"></span>
+          <span class="line0 line3"></span>
+        </div>
+      </button>
+    </nav>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-header"><a href="index.html"><img src="images/logo.png" alt="Wild Frontiers Logo" class="mobile-menu-logo"></a></div>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tour-packages.html">Tour Packages</a>
+    <a href="travel-info.html">Travel Info</a>
+    <a href="about us.html">About Us</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div id="overlay" class="overlay"></div>
+</header>
+
+
+<!-- HERO -->
+<section class="cp-hero">
+  <div class="cp-hero__bg" id="heroParallax"></div>
+  <div class="cp-hero__overlay"></div>
+  <div class="cp-hero__content">
+    <span class="cp-hero__eyebrow">Wild Frontiers Tanzania</span>
+    <h1 class="cp-hero__title">Mount<br><em>Kilimanjaro</em></h1>
+    <div class="cp-hero__elevation">
+      <strong>5,895m</strong>
+      <span>— The Roof of Africa</span>
+    </div>
+    <p class="cp-hero__sub">
+      The world's highest free-standing mountain. Seven distinct ecological zones. One unforgettable summit moment above the clouds.
+    </p>
+    <div class="cp-hero__cta-row">
+      <a href="contact.html" class="cp-btn-primary">Plan Your Safari</a>
+      <a href="#routes-section" class="cp-btn-ghost">
+        Explore the routes <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  <div class="cp-hero__scroll">
+    <div class="cp-hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- KEY STATS BAND -->
+<div class="cp-stats-band">
+  <div class="cp-stat-item">
+    <span class="cp-stat-item__num">5,895m</span>
+    <span class="cp-stat-item__label">Summit Elevation</span>
+  </div>
+  <div class="cp-stat-item">
+    <span class="cp-stat-item__num">6–9</span>
+    <span class="cp-stat-item__label">Days to Summit</span>
+  </div>
+  <div class="cp-stat-item">
+    <span class="cp-stat-item__num">7</span>
+    <span class="cp-stat-item__label">Ecological Zones</span>
+  </div>
+  <div class="cp-stat-item">
+    <span class="cp-stat-item__num">4</span>
+    <span class="cp-stat-item__label">Official Routes</span>
+  </div>
+</div>
+
+
+<!-- INTRO -->
+<div class="cp-intro cp-reveal">
+  <div>
+    <span class="cp-intro__label">The Roof of Africa</span>
+    <h2 class="cp-intro__heading">A Mountain Like No Other on Earth</h2>
+    <div class="cp-intro__divider"></div>
+  </div>
+  <div class="cp-intro__body">
+    <p>
+      Kilimanjaro rises from the savannah floor in one extraordinary sweep — from equatorial rainforest at its base to glaciers and frozen volcanic rock at its summit. It is a mountain that contains an entire continent within its slopes: five distinct vegetation zones through which every climber passes on their ascent to Uhuru Peak.
+    </p>
+    <p>
+      Unlike technical Himalayan climbs, Kilimanjaro requires no specialist mountaineering experience — but it demands respect, preparation, and time. The single greatest gift you can give yourself is choosing the right route: longer itineraries mean better acclimatisation and dramatically higher summit success rates.
+    </p>
+    <p>
+      Wild Frontiers equips every climber with KINAPA-certified guides, quality high-altitude gear, and a pre-climb acclimatisation briefing — so that when you step onto that summit crater rim at dawn, you arrive well-prepared for one of life's great moments.
+    </p>
+  </div>
+</div>
+
+
+<!-- ROUTES — TAB SYSTEM -->
+<section class="cp-routes" id="routes-section">
+  <div class="cp-routes__header cp-reveal">
+    <span class="cp-section-label">Climbing Routes</span>
+    <h2 class="cp-section-heading">Choose Your Path to the Summit</h2>
+    <p class="cp-section-sub">Each route offers a distinct experience of the mountain. Select a route below to explore its character, difficulty, and what makes it unique.</p>
+  </div>
+
+  <div class="cp-tabs" role="tablist">
+    <button class="cp-tab active" data-panel="machame">Machame</button>
+    <button class="cp-tab" data-panel="lemosho">Lemosho</button>
+    <button class="cp-tab" data-panel="marangu">Marangu</button>
+    <button class="cp-tab" data-panel="rongai">Rongai</button>
+  </div>
+
+  <div class="cp-panels">
+
+    <!-- MACHAME -->
+    <div class="cp-panel active" id="panel-machame">
+      <div class="cp-panel__image">
+        <img src="images/kili.jpg" alt="Machame Route Kilimanjaro through cloud forest">
+        <span class="cp-panel__badge">Most Popular Route</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Machame Route</p>
+        <h3 class="cp-panel__title">The Whiskey Route</h3>
+        <div class="cp-route-meta">
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">7</span>
+            <span class="cp-route-meta__key">Days</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Challenging</span>
+            <span class="cp-route-meta__key">Difficulty</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">~85%</span>
+            <span class="cp-route-meta__key">Success Rate</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Scenic</span>
+            <span class="cp-route-meta__key">Character</span>
+          </div>
+        </div>
+        <p class="cp-panel__text">
+          The Machame is Kilimanjaro's most celebrated route — a challenging, scenically spectacular ascent through dense rainforest, moorland, and across the dramatic Southern Glacier. The 7-day itinerary allows for superior acclimatisation with a high-low-high profile and remains our most recommended choice for fit, experienced hikers seeking full immersion in the mountain's landscapes.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">Lava Tower Acclimatisation</span>
+          <span class="cp-highlight">Barranco Wall</span>
+          <span class="cp-highlight">Southern Glacier Views</span>
+          <span class="cp-highlight">Stunning Sunrises</span>
+        </div>
+        <a href="contact.html" class="cp-panel__link">
+          Book the Machame Route <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- LEMOSHO -->
+    <div class="cp-panel" id="panel-lemosho">
+      <div class="cp-panel__image">
+        <img src="images/lemo.jpg" alt="Lemosho Route Western Breach Kilimanjaro">
+        <span class="cp-panel__badge">Best Acclimatisation</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Lemosho Route</p>
+        <h3 class="cp-panel__title">The Scenic Wilderness Route</h3>
+        <div class="cp-route-meta">
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">8</span>
+            <span class="cp-route-meta__key">Days</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Moderate+</span>
+            <span class="cp-route-meta__key">Difficulty</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">~90%</span>
+            <span class="cp-route-meta__key">Success Rate</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Remote</span>
+            <span class="cp-route-meta__key">Character</span>
+          </div>
+        </div>
+        <p class="cp-panel__text">
+          The Lemosho is our recommended choice for climbers who want the full Kilimanjaro experience — greater solitude in the early days, the best acclimatisation profile of any route, and breathtaking panoramic views across the Shira Plateau. Starting from the west, it traverses the entire mountain and shares the final summit push with Machame.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">Shira Plateau Traverse</span>
+          <span class="cp-highlight">Western Approach</span>
+          <span class="cp-highlight">Fewest Crowds</span>
+          <span class="cp-highlight">Longest Acclimatisation</span>
+        </div>
+        <a href="contact.html" class="cp-panel__link">
+          Book the Lemosho Route <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- MARANGU -->
+    <div class="cp-panel" id="panel-marangu">
+      <div class="cp-panel__image">
+        <img src="images/mrng.jpg" alt="Marangu Route hut on Kilimanjaro">
+        <span class="cp-panel__badge">Hut-to-Hut Comfort</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Marangu Route</p>
+        <h3 class="cp-panel__title">The Classic Coca-Cola Route</h3>
+        <div class="cp-route-meta">
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">6</span>
+            <span class="cp-route-meta__key">Days</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Moderate</span>
+            <span class="cp-route-meta__key">Difficulty</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">~65%</span>
+            <span class="cp-route-meta__key">Success Rate</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Hut-Based</span>
+            <span class="cp-route-meta__key">Character</span>
+          </div>
+        </div>
+        <p class="cp-panel__text">
+          Kilimanjaro's only hut-to-hut route, the Marangu is the oldest established path on the mountain — comfortable, well-trodden, and historically the most popular. Its shorter profile makes acclimatisation harder, so we recommend the 7-day variant for anyone who prioritises their summit chances over schedule.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">A-Frame Mountain Huts</span>
+          <span class="cp-highlight">Dormitory Bunks</span>
+          <span class="cp-highlight">Gradual Ascent</span>
+          <span class="cp-highlight">Most Accessible</span>
+        </div>
+        <a href="contact.html" class="cp-panel__link">
+          Book the Marangu Route <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- RONGAI -->
+    <div class="cp-panel" id="panel-rongai">
+      <div class="cp-panel__image">
+        <img src="images/Rong.jpg" alt="Rongai Route north side Kilimanjaro Kenya border">
+        <span class="cp-panel__badge">Northern Approach</span>
+      </div>
+      <div class="cp-panel__info">
+        <p class="cp-panel__park">Rongai Route</p>
+        <h3 class="cp-panel__title">The Northern Wilderness Path</h3>
+        <div class="cp-route-meta">
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">7</span>
+            <span class="cp-route-meta__key">Days</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Moderate</span>
+            <span class="cp-route-meta__key">Difficulty</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">~82%</span>
+            <span class="cp-route-meta__key">Success Rate</span>
+          </div>
+          <div class="cp-route-meta__item">
+            <span class="cp-route-meta__value">Dry & Remote</span>
+            <span class="cp-route-meta__key">Character</span>
+          </div>
+        </div>
+        <p class="cp-panel__text">
+          Approaching from the Kenyan border on the mountain's drier north side, the Rongai is the quietest and most remote of the classic routes. Its gentle northern gradient makes it ideal for those seeking a more gradual ascent, and the final descent via the southern Marangu route provides a complete traverse of the mountain.
+        </p>
+        <div class="cp-highlights">
+          <span class="cp-highlight">Driest Conditions</span>
+          <span class="cp-highlight">Kenya Border Views</span>
+          <span class="cp-highlight">Fewest Climbers</span>
+          <span class="cp-highlight">Full Traverse Option</span>
+        </div>
+        <a href="contact.html" class="cp-panel__link">
+          Book the Rongai Route <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ALTITUDE ZONES -->
+<section class="cp-zones">
+  <div class="cp-zones__inner">
+    <div class="cp-zones__header cp-reveal">
+      <h2 class="cp-zones__heading">Five <em>Worlds</em><br>in a Single Climb</h2>
+      <p class="cp-zones__intro">
+        Climbing Kilimanjaro is unlike any other mountain experience — you ascend through five entirely distinct ecosystems, each with its own climate, flora, and atmosphere. Understanding what awaits at each level is part of the preparation.
+      </p>
+    </div>
+
+    <div class="cp-zone-list cp-reveal cp-reveal--delay-2">
+
+      <div class="cp-zone-card">
+        <div class="cp-zone-card__dot" style="background:#2e8b57"></div>
+        <div class="cp-zone-card__alt">800–1,800m</div>
+        <div class="cp-zone-card__name">Cultivated Zone</div>
+        <p class="cp-zone-card__desc">Coffee and banana plantations on rich volcanic soil. The mountain's inhabited foothills where Chagga culture thrives.</p>
+      </div>
+
+      <div class="cp-zone-card">
+        <div class="cp-zone-card__dot" style="background:#3a9e6f"></div>
+        <div class="cp-zone-card__alt">1,800–2,800m</div>
+        <div class="cp-zone-card__name">Rainforest Zone</div>
+        <p class="cp-zone-card__desc">Dense montane forest cloaked in cloud. Colobus monkeys, birds of prey, and the scent of damp earth greet every climber here.</p>
+      </div>
+
+      <div class="cp-zone-card">
+        <div class="cp-zone-card__dot" style="background:#6ab8a0"></div>
+        <div class="cp-zone-card__alt">2,800–4,000m</div>
+        <div class="cp-zone-card__name">Moorland Zone</div>
+        <p class="cp-zone-card__desc">Open heathland of giant heather and everlasting flowers. Wide views open up as the forest retreats. The first real altitude challenge.</p>
+      </div>
+
+      <div class="cp-zone-card">
+        <div class="cp-zone-card__dot" style="background:#a8cfe0"></div>
+        <div class="cp-zone-card__alt">4,000–5,000m</div>
+        <div class="cp-zone-card__name">Alpine Desert</div>
+        <p class="cp-zone-card__desc">A stark, lunar landscape of rock and scree. Temperatures plunge at night. Acclimatisation camps and summit preparation happen here.</p>
+      </div>
+
+      <div class="cp-zone-card">
+        <div class="cp-zone-card__dot" style="background:var(--gold)"></div>
+        <div class="cp-zone-card__alt">5,000–5,895m</div>
+        <div class="cp-zone-card__name">Arctic Summit Zone</div>
+        <p class="cp-zone-card__desc">Ice fields, glaciers, and the crater rim. At Uhuru Peak, on a clear morning, you can see the curvature of the earth. Nothing quite prepares you for it.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EDITORIAL BREAK -->
+<div class="cp-editorial">
+  <div class="cp-editorial__bg" style="background-image:url('images/kili.jpg')"></div>
+  <div class="cp-editorial__content">
+    <blockquote class="cp-editorial__quote cp-reveal">
+      "When you stand at Uhuru Peak and the sun breaks over the horizon, there are no words. There is only silence, altitude, and gratitude."
+    </blockquote>
+    <p class="cp-editorial__attr cp-reveal cp-reveal--delay-2">— A Wild Frontiers climber, Machame Route 2024</p>
+  </div>
+</div>
+
+
+<!-- PREPARATION GRID -->
+<section class="cp-prep">
+  <div class="cp-prep__inner">
+    <div class="cp-prep__header cp-reveal">
+      <span class="cp-section-label">Preparation</span>
+      <h2 class="cp-section-heading">What You Need to Know Before You Climb</h2>
+    </div>
+
+    <div class="cp-prep__grid">
+
+      <div class="cp-prep-card cp-reveal">
+        <i class="fas fa-mountain cp-prep-card__icon"></i>
+        <h3 class="cp-prep-card__title">Physical Fitness</h3>
+        <p class="cp-prep-card__text">No technical climbing skills are required, but cardiovascular fitness matters significantly. We recommend 3–4 months of regular hiking, stair training, and cardio before your climb. Day hikes with a loaded pack of 15–20 km are excellent preparation.</p>
+      </div>
+
+      <div class="cp-prep-card cp-reveal cp-reveal--delay-1">
+        <i class="fas fa-lungs cp-prep-card__icon"></i>
+        <h3 class="cp-prep-card__title">Altitude Acclimatisation</h3>
+        <p class="cp-prep-card__text">Acute Mountain Sickness (AMS) affects many climbers above 3,000m. Choose a longer route (7–8 days), ascend slowly, hydrate consistently, and listen to your body. We can discuss Diamox with your physician prior to departure. Never rush the mountain.</p>
+      </div>
+
+      <div class="cp-prep-card cp-reveal cp-reveal--delay-2">
+        <i class="fas fa-tshirt cp-prep-card__icon"></i>
+        <h3 class="cp-prep-card__title">Gear & Layering</h3>
+        <p class="cp-prep-card__text">A full layering system is essential: moisture-wicking base layers, insulating mid-layers, and a waterproof shell. Summit night temperatures can drop to -20°C. Quality sleeping bags rated to -10°C minimum, and insulated, waterproof boots are non-negotiable.</p>
+      </div>
+
+      <div class="cp-prep-card cp-reveal">
+        <i class="fas fa-calendar-alt cp-prep-card__icon"></i>
+        <h3 class="cp-prep-card__title">Best Climbing Season</h3>
+        <p class="cp-prep-card__text">Kilimanjaro can be climbed year-round, but the prime windows are January–March and June–October — when skies are clearest and the mountain is driest. Avoid the long rains of April–May and the short rains of November. January offers exceptional visibility.</p>
+      </div>
+
+      <div class="cp-prep-card cp-reveal cp-reveal--delay-1">
+        <i class="fas fa-shield-alt cp-prep-card__icon"></i>
+        <h3 class="cp-prep-card__title">Insurance & Safety</h3>
+        <p class="cp-prep-card__text">Comprehensive travel insurance covering emergency evacuation is mandatory. Kilimanjaro has helicopter evacuation capability, but policies must include high-altitude rescue. Our guides carry supplemental oxygen, a pulse oximeter, and a Gamow bag on every climb.</p>
+      </div>
+
+      <div class="cp-prep-card cp-reveal cp-reveal--delay-2">
+        <i class="fas fa-users cp-prep-card__icon"></i>
+        <h3 class="cp-prep-card__title">Your Guides & Crew</h3>
+        <p class="cp-prep-card__text">Every Wild Frontiers Kilimanjaro team includes a certified lead guide, assistant guides (1:3 ratio minimum), personal porters, a mountain chef, and a medical officer on request. Your crew is the backbone of your success — and treating them well is part of our ethos.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERIENCE MOSAIC -->
+<section class="cp-experiences">
+  <div class="cp-experiences__header cp-reveal">
+    <div>
+      <span class="cp-section-label">On the Mountain</span>
+      <h2 class="cp-section-heading" style="margin:0">The Kilimanjaro Experience</h2>
+    </div>
+    <a href="tour-packages.html" class="cp-panel__link">
+      View climb packages <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="cp-experiences__grid">
+    <div class="cp-exp-card cp-reveal">
+      <div class="cp-exp-card__img" style="background-image:url('images/kili.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Summit</span>
+        <h3 class="cp-exp-card__name">Uhuru Peak at Sunrise — 5,895m</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-1">
+      <div class="cp-exp-card__img" style="background-image:url('images/colobus.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Cloud Forest</span>
+        <h3 class="cp-exp-card__name">Rainforest Ascent & Colobus Monkeys</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-2">
+      <div class="cp-exp-card__img" style="background-image:url('images/rebmann.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Glacier</span>
+        <h3 class="cp-exp-card__name">Walking Among the Rebmann Glacier</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-1">
+      <div class="cp-exp-card__img" style="background-image:url('images/ngoro.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Combine</span>
+        <h3 class="cp-exp-card__name">Post-Climb Ngorongoro Safari</h3>
+      </div>
+    </div>
+    <div class="cp-exp-card cp-reveal cp-reveal--delay-2">
+      <div class="cp-exp-card__img" style="background-image:url('images/zanzibar1.jpg')"></div>
+      <div class="cp-exp-card__overlay"></div>
+      <div class="cp-exp-card__content">
+        <span class="cp-exp-card__tag">Recover</span>
+        <h3 class="cp-exp-card__name">Post-Summit Zanzibar Beach Recovery</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PLAN CTA -->
+<section class="cp-plan">
+  <div class="cp-plan__inner">
+    <div class="cp-reveal">
+      <span class="cp-section-label">Start Planning</span>
+      <h2 class="cp-plan__heading">Your Kilimanjaro Climb Starts Here</h2>
+      <p class="cp-plan__body">
+        Every Wild Frontiers Kilimanjaro expedition is personalised — your chosen route, your pace, your post-climb combination. Whether you summit Kili alone or pair it with a Northern Circuit safari or Zanzibar beach stay, we build your Tanzania journey from the ground up.
+      </p>
+      <div class="cp-plan__features">
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> KINAPA-certified lead guides on every climb</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Full gear list and hire equipment available</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Private porters — 1:1 porter-to-climber ratio</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Mountain chef and hot meals at every camp</div>
+        <div class="cp-plan__feature"><i class="fas fa-check"></i> Combination packages with safari and Zanzibar</div>
+      </div>
+    </div>
+    <div class="cp-plan__card cp-reveal cp-reveal--delay-2">
+      <span class="cp-plan__card-label">Get in Touch</span>
+      <h3 class="cp-plan__card-heading">Request Your Kilimanjaro Itinerary</h3>
+      <p class="cp-plan__card-text">
+        Tell us your preferred route, fitness level, and travel dates. Our climbing specialists will respond within 24 hours with a tailored proposal.
+      </p>
+      <a href="contact.html" class="cp-btn-gold">
+        Begin Planning <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     MOBILE STICKY CTA
+══════════════════════════════════ -->
+<div class="cp-sticky-cta" role="complementary" aria-label="Book your safari">
+  <a href="contact.html" class="cp-sticky-cta__btn">
+    <i class="fas fa-compass"></i> Plan Your Safari
+  </a>
+</div>
+
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const overlay      = document.getElementById('overlay');
+    let isOpen = false;
+    function toggleMenu() {
+      isOpen = !isOpen;
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width    = '100%';
+        document.body.style.top      = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width    = '';
+        document.body.style.top      = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('#mobileMenu a').forEach(l => l.addEventListener('click', toggleMenu));
+  });
+
+  const heroBg = document.getElementById('heroParallax');
+  window.addEventListener('scroll', function () {
+    if (heroBg && window.scrollY < window.innerHeight)
+      heroBg.style.transform = `scale(1.08) translateY(${window.scrollY * 0.3}px)`;
+  }, { passive: true });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabs   = document.querySelectorAll('.cp-tab');
+    const panels = document.querySelectorAll('.cp-panel');
+    document.querySelector('.cp-panels').style.display = 'block';
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function () {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        const p = document.getElementById('panel-' + this.dataset.panel);
+        if (p) p.classList.add('active');
+      });
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.cp-reveal');
+  const revealObs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } }),
+    { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+  );
+  revealEls.forEach(el => revealObs.observe(el));
+</script>
+
+</body>
+</html>

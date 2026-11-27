@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+
+<body>
+<header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+  <div class="hamburger-icon">
+    <span class="line0 line1"></span>
+    <span class="line0 line2"></span>
+    <span class="line0 line3"></span>
+  </div>
+</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+<div id="mobileMenu" class="mobile-menu">
+  <!-- Logo at Top Right -->
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+    </a>
+  </div>
+
+  <!-- Menu Items -->
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="tour-packages.html">Tour Packages</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact.html">Contacts</a>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<!-- Arusha Hero Section -->
+<section class="serengeti-hero">
+    <div class="serengeti-hero-images">
+    <img src="images/a1.jpg" alt="Arusha National Park" class="simg-1">
+  <img src="images/a2.jpg" alt="Arusha National Park" class="simg-2">
+  <img src="images/a3.jpg" alt="Arusha National Park" class="simg-3">
+  <img src="images/a4.jpg" alt="Arusha National Park" class="simg-4">
+  </div>
+  <div class="serengeti-hero-content">
+    <h1 class="serengeti-hero-title">Arusha National Park</h1>
+    <p class="serengeti-hero-text">
+      Tanzania in miniature, in the shadow of Mount Meru.
+    </p>
+  </div>
+</section>
+
+<!-- Arusha Section -->
+<section id="arusha-section" class="serengeti-section">
+  <div class="containerr">
+    <div class="gridd">
+
+      <!-- Left Side - Text -->
+      <div class="left-sidee">
+        <h2 class="section-titlesere">Why Arusha National Park?</h2>
+
+        <div class="contentsere">
+          <p>Tucked beneath the jagged peak of Mount Meru, Tanzania's second-highest mountain, Arusha National Park packs an astonishing variety of landscapes into just 137 square kilometers — montane forest, open grassland, the alkaline Momella Lakes, and the dramatic Ngurdoto Crater all within a single, easily explored park.</p>
+
+          <p>Often called "Tanzania in miniature," Arusha is one of the few parks in the country where you can leave the vehicle behind. With few large predators roaming its grounds, it's a rare stage for guided walking safaris and canoe excursions — ways of experiencing the bush that most parks simply can't offer.</p>
+
+          <p>The park is famous for its giraffe, and sightings here are practically guaranteed, often at arm's length. Troops of black-and-white colobus monkeys move through the canopy overhead, while buffalo, warthog, and shy bushbuck graze the crater floor below.</p>
+
+          <p>Just a short drive from Arusha town and Kilimanjaro International Airport, the park is equally at home as a half-day escape, a gentle warm-up before a Kilimanjaro climb, or the opening chapter of a full northern circuit safari.</p>
+        </div>
+      </div>
+
+      <!-- Right Side - Title + Images -->
+      <div class="right-sidee">
+        <h2 class="section-titlesere">Arusha Defined</h2>
+
+        <div class="images-gridd">
+  <div class="image-cardd-first">
+    <img src="images/a5.jpg"
+         alt="Arusha National Park grassland with Mount Meru">
+  </div>
+  <div class="image-cardd-second">
+    <img src="images/a6.jpg"
+         alt="Giraffe in Arusha National Park">
+  </div>
+</div>
+
+<!-- New content below the two images -->
+<div class="venture-content">
+  <h3 class="venture-title">A short drive into an entirely different world</h3>
+  <p class="venture-text">
+    Leave Arusha town behind and within forty minutes the tarmac gives way to forest tracks, crater rims, and lakeshore reeds thick with flamingos. Small in size but rich in variety, the park rewards a slower pace — a walk instead of a drive, a paddle instead of an engine — putting you closer to the wild than almost anywhere else in Tanzania.
+  </p>
+</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SAFARI GALLERY CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="gallery-section">
+
+  <p class="gallery-label"><span>The Arusha Gallery</span></p>
+
+  <div class="safari-reel-wrap" id="reelWrap">
+    <div class="safari-reel-track" id="reelTrack">
+
+      <div class="reel-frame">
+        <img src="images/a7.jpg" alt="Mount Meru rising over Arusha National Park" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/a8.jpg" alt="Giraffe grazing in Arusha National Park" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/a9.jpg" alt="Momella Lakes with flamingos" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/a10.jpg" alt="Black-and-white colobus monkey" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/a11.jpg" alt="Ngurdoto Crater viewpoint" />
+      </div>
+
+      <div class="reel-frame">
+        <img src="images/a12.jpg" alt="Canoeing on the Momella Lakes" />
+      </div>
+
+    </div><!-- /reel-track -->
+  </div><!-- /reel-wrap -->
+
+  <div class="reel-controls">
+    <button class="reel-arrow" id="reelPrev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="reel-tally" id="reelTally">1 / 6</span>
+    <button class="reel-arrow" id="reelNext" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Arusha Allure Highlights -->
+<section class="serengeti-allure-section">
+  <h2 class="allure-main-title">The Arusha Allure</h2>
+
+  <div class="highlights-grid">
+
+    <!-- Card 1 -->
+    <div class="highlight-card">
+      <img src="images/a13.jpg" alt="Mount Meru Trek">
+      <div class="card-content">
+        <p class="card-tag">SUMMIT ADVENTURE</p>
+        <p class="card-desc">Climb Mount Meru's forested slopes and volcanic ash cone — a spectacular trek and the perfect Kilimanjaro warm-up.</p>
+        <p class="card-location">ARUSHA • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="highlight-card">
+      <img src="images/a14.jpg" alt="Guided Walking Safari">
+      <div class="card-content">
+        <p class="card-tag">ON FOOT IN THE WILD</p>
+        <p class="card-desc">With few large predators around, Arusha is one of Tanzania's best parks for guided walking safaris among giraffe and buffalo.</p>
+        <p class="card-location">ARUSHA • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="highlight-card">
+      <img src="images/a12.jpg" alt="Momella Lakes Canoeing">
+      <div class="card-content">
+        <p class="card-tag">PADDLE THE SHALLOWS</p>
+        <p class="card-desc">Glide across the alkaline Momella Lakes by canoe, drifting past flamingos, hippos, and waterbuck along the shore.</p>
+        <p class="card-location">ARUSHA • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="highlight-card">
+      <img src="images/a15.jpg" alt="Ngurdoto Crater">
+      <div class="card-content">
+        <p class="card-tag">THE LITTLE NGORONGORO</p>
+        <p class="card-desc">Peer into Ngurdoto Crater's swampy floor, home to resident buffalo herds and warthog, from forested viewpoints above.</p>
+        <p class="card-location">ARUSHA • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="highlight-card">
+      <img src="images/a16.jpg" alt="Giraffe Encounters">
+      <div class="card-content">
+        <p class="card-tag">GENTLE GIANTS</p>
+        <p class="card-desc">Arusha holds one of Tanzania's densest giraffe populations, with close, unhurried sightings around nearly every corner.</p>
+        <p class="card-location">ARUSHA • TANZANIA</p>
+        <button class="card-cta">Discover</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Regions of Arusha Section -->
+<section class="regions-section">
+  <div class="regions-container">
+
+    <div class="regions-background">
+      <div class="region-image region-1"></div>
+      <div class="region-image region-2"></div>
+      <div class="region-image region-3"></div>
+    </div>
+
+    <div class="regions-content">
+      <h2 class="regions-title">Regions of Arusha National Park</h2>
+
+      <p class="regions-text">
+        Small as it is, Arusha National Park splits into distinct worlds worth exploring in turn. The <strong>Ngurdoto Crater</strong> anchors the park's southern reaches, a steep-walled bowl of swamp and forest often nicknamed "Little Ngorongoro" for its resident buffalo and warthog. North of it, the <strong>Momella Lakes</strong> spread out in a chain of shallow, mineral-tinted pools that shift color with the light, drawing flamingos, pelicans, and waterbuck to their reedy shores. Rising above it all, the slopes of <strong>Mount Meru</strong> climb through montane forest and heather moorland toward a dramatic ash cone summit, offering a multi-day trek with views clear across to Kilimanjaro on a clear morning. Between these landmarks, open grassland and acacia woodland host the park's famously relaxed giraffe, colobus, and bushbuck.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LODGES CAROUSEL SECTION
+═══════════════════════════════════════ -->
+<section class="lodgeso-section">
+
+  <div class="lodgeso-track-wrap">
+    <div class="lodgeso-track" id="lodgesTrack">
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Legendary Lodge</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge1.jpg" alt="Serengeti House" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Lake Duluti Lodge</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge2.jpg" alt="Nomad Lamai Serengeti" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Arusha Coffee Lodge</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge3.jpg" alt="Serengeti Bushtops Camp" />
+        </div>
+      </div>
+
+      <div class="lodgeo-card">
+        <div class="lodgeo-card-top">
+          <span class="lodgeo-region">Tanzania</span>
+          <h3 class="lodgeo-name">Kahawa House</h3>
+        </div>
+        <div class="lodgeo-card-image">
+          <img src="images/lodge4.jpg" alt="Lemala Ewanjan Camp" />
+        </div>
+      </div>
+
+      
+
+    </div><!-- /lodges-track -->
+  </div><!-- /lodges-track-wrap -->
+
+  <!-- Navigation -->
+  <div class="lodgeso-nav">
+    <button class="lodgeso-arrow" id="lodgesoPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="lodgeso-tally" id="lodgesoTally">1 of 5</span>
+    <button class="lodgeso-arrow" id="lodgesoNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- NEW IMAGE SECTION - TEXT ON IMAGE -->
+<div class="new-image-section">
+    <div class="new-image-card">
+        <img src="images/db.jpg" alt="Section Background" class="new-section-image">
+        <div class="new-section-overlay"></div>
+        <div class="new-section-content">
+            <h2>Arusha is your gateway. How will you begin?</h2>
+            <p>Most travelers meet Arusha National Park in passing — a stopover on the way to Kilimanjaro or the northern circuit — but it rewards those who linger. Pair a morning walking safari with an afternoon canoe trip on the Momella Lakes, or set aside three or four days for the Mount Meru trek before heading deeper into the Serengeti. However you arrive, this is a park built for slowing down.</p>
+        </div>
+    </div>
+</div>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-heading">Arusha FAQs</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How long do you need to visit Arusha National Park?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>A half-day or full-day visit is enough to enjoy a game drive, a short walking safari, and a canoe trip on the Momella Lakes. Add two to four days if you plan to climb Mount Meru.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Is it safe to go on a walking safari here?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. Arusha has very few lions or other large predators, which is exactly why it's one of the only parks in northern Tanzania where armed ranger-guided walking safaris are routinely offered.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Can you see the Big Five in Arusha National Park?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>No — Arusha is not a Big Five park; lions and rhino are absent. Instead it's celebrated for giraffe, buffalo, colobus monkeys, and prolific birdlife around the Momella Lakes.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Is Mount Meru worth climbing?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely. Meru offers dramatic scenery, far fewer crowds than Kilimanjaro, and is a superb multi-day acclimatization climb for travelers planning to summit Kilimanjaro afterward.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How far is Arusha National Park from the airport?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>It's roughly a 45-minute drive from Kilimanjaro International Airport and about the same from Arusha town, making it an easy first or last stop on any northern circuit itinerary.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg"
+       alt="World Travel Awards 2025 Winner"
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

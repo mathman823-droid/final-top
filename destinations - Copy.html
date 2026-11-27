@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="top wahala.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+
+<body>
+    <header>
+  <div class="header-container">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+    </a>
+
+    <nav class="nav-menu">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="destinations.html" class="dropdown-toggle" style="color:#143a74; font-weight:600;">Destinations</a>
+        </li>
+        <li><a href="tour-packages.html">Tour Packages</a></li>
+        <li><a href="travel-info.html">Travel Info</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="contact.html">Contacts</a></li>
+      </ul>
+      
+
+      <button id="hamburgerBtn" class="hamburger-btn">
+  <div class="hamburger-icon">
+    <span class="line0 line1"></span>
+    <span class="line0 line2"></span>
+    <span class="line0 line3"></span>
+  </div>
+</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Menu with Logo at Top Right -->
+<div id="mobileMenu" class="mobile-menu">
+  <!-- Logo at Top Right -->
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+    </a>
+  </div>
+
+  <!-- Menu Items -->
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="tour-packages.html">Tour Packages</a>
+  <a href="travel-info.html">Travel Info</a>
+  <a href="about us.html">About Us</a>
+  <a href="contact.html">Contacts</a>
+</div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      hamburgerBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+
+      // 🔥 This is the important part - completely lock the page
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${window.scrollY}px`;
+      } else {
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = 'auto';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', toggleMenu);
+    });
+  });
+</script>
+
+<!-- ========================================
+     HERO IMAGE (NO VIDEO) – A&K STYLE
+======================================== -->
+<section class="destinations-hero-image">
+  <!-- 4 individually positioned images -->
+  <div class="image-container">
+    <div class="custom-image img-1" style="background-image:url('images/gz.jpg');"></div>
+    <div class="custom-image img-2" style="background-image:url('images/os.jpg');"></div>
+    <div class="custom-image img-3" style="background-image:url('images/gi.jpg');"></div>
+    <div class="custom-image img-4" style="background-image:url('images/el.jpg');"></div>
+    <div class="custom-image img-5" style="background-image:url('images/bd.jpg');"></div>
+  </div>
+
+  <!-- centred text overlay -->
+  <div class="hero-overlay-text">
+    <h1>
+      <span class="line1">Re-Discover,</span>
+      <span class="line2">Tanzania.</span>
+    </h1>
+    <p class="hero-tagline">
+      Iconic wildlife, ancient landscapes, and soul-stirring adventures.
+    </p>
+  </div>
+
+  <div class="mobile-slideshow">
+  <div class="slide active-slide" style="background-image:url('images/gz.jpg');"></div>
+  <div class="slide" style="background-image:url('images/os.jpg');"></div>
+  <div class="slide" style="background-image:url('images/gi.jpg');"></div>
+  <div class="slide" style="background-image:url('images/el.jpg');"></div>
+</div>
+
+</section>
+
+
+<!-- DESTINATIONS CONTENT SECTION -->
+<section class="destinations-content">
+  
+  <!-- BACKGROUND IMAGES (behind everything) -->
+  <div class="bg-image bg-img-1" style="background-image: url('images/kn.jpg');"></div>
+  <div class="bg-image bg-img-3" style="background-image: url('images/kn3.jpg');"></div>
+  
+  <!-- Text content (on top) -->
+  <div class="content-wrapper">
+    <h2 class="section-title">Explore Tanzania's Iconic Wonders!</h2>
+
+    <div class="destinations-summary">
+      <p>
+        Tanzania is a land where nature writes its greatest stories. From the endless plains of the <strong>Serengeti</strong>, where millions of wildebeest thunder across the savanna in the Great Migration, to the snow-capped peak of <strong>Mount Kilimanjaro</strong>, Africa’s highest mountain standing proud at 5,895 meters — every corner holds a legend.
+      </p>
+      <p>
+        Descend into the world’s largest intact volcanic caldera, the breathtaking <strong>Ngorongoro Crater</strong>, a natural enclosure teeming with the Big Five. Relax on the spice-scented shores of <strong>Zanzibar</strong>, where turquoise waters kiss white sands and Stone Town whispers tales of sultans and explorers.
+      </p>
+      <p>
+        Track chimpanzees in the ancient rainforests of <strong>Gombe Stream</strong> and <strong>Mahale Mountains</strong>, or witness the raw power of nature at <strong>Ruaha National Park</strong>, home to 10% of the world’s lion population and vast herds of elephants.
+      </p>
+      <p1>
+        Each destination offers a distinct chapter in Tanzania’s story — from primal wilderness to coastal serenity, from towering peaks to hidden cultural gems. 
+        <strong>Our travel experts are standing by</strong> — email us at 
+        <a href="mailto:info@tanzaniaadventures.com" class="cta-link">info@tanzaniaadventures.com</a> 
+        or call 
+        <a href="tel:+255700000000" class="cta-link">+255 700 000 000</a> 
+        to start planning your journey today.
+      </p1>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     12 SQUARE CARDS – 4 PER ROW, SAME HEIGHT
+======================================== -->
+<section class="destinations-grid-section">
+  <div class="container">
+    <h3 class="cards-section-title">
+  Ultimate Destinations in the Tanzania Region;
+  <i class="fa-solid fa-magnifying-glass-location"></i>
+</h3>
+    <div class="destinations-grid">
+
+      <!-- CARD 1 -->
+      <a href="serengeti.html" class="destination-card card-height-1">
+        <img src="images/sere.jpg" alt="Serengeti" loading="lazy">
+        <div class="card-title">
+          <h3>Serengeti National Park</h3>
+        </div>
+      </a>
+
+      <!-- CARD 2 -->
+      <a href="ngoro.html" class="destination-card card-height-2">
+        <img src="images/d2.jpg" alt="Ngorongoro" loading="lazy">
+        <div class="card-title">
+          <h3>Ngorongoro Crater</h3>
+        </div>
+      </a>
+
+      <!-- CARD 3 -->
+      <a href="tarangire.html" class="destination-card card-height-3">
+        <img src="images/tara.jpg" alt="Tarangire" loading="lazy">
+        <div class="card-title">
+          <h3>Tarangire National Park</h3>
+        </div>
+      </a>
+
+      <!-- CARD 4 -->
+      <a href="manyara.html" class="destination-card card-height-4">
+        <img src="images/many.jpg" alt="Lake Manyara" loading="lazy">
+        <div class="card-title">
+          <h3>Lake Manyara</h3>
+        </div>
+      </a>
+
+      <!-- CARD 5 -->
+      <a href="zanzibar.html" class="destination-card card-height-5">
+        <img src="images/zan1.jpg" alt="Zanzibar" loading="lazy">
+        <div class="card-title">
+          <h3>Zanzibar</h3>
+        </div>
+      </a>
+
+      <!-- CARD 6 -->
+      <a href="kilimanjaro-circuit.html" class="destination-card card-height-6">
+        <img src="images/kilimanjaro.jpg" alt="Mount Kilimanjaro" loading="lazy">
+        <div class="card-title">
+          <h3>Mount Kilimanjaro</h3>
+        </div>
+      </a>
+
+      <!-- CARD 7 -->
+      <a href="ruaha.html" class="destination-card card-height-7">
+        <img src="images/ruaha.jpg" alt="Ruaha" loading="lazy">
+        <div class="card-title">
+          <h3>Ruaha National Park</h3>
+        </div>
+      </a>
+
+      <!-- CARD 8 -->
+      <a href="nyerere.html" class="destination-card card-height-8">
+        <img src="images/ny1.jpg" alt="Nyerere (Selous)" loading="lazy">
+        <div class="card-title">
+          <h3>Nyerere National Park</h3>
+        </div>
+      </a>
+
+      <!-- CARD 9 -->
+      <a href="mahale.html" class="destination-card card-height-9">
+        <img src="images/mah1.jpg" alt="Mahale" loading="lazy">
+        <div class="card-title">
+          <h3>Mahale Mountains</h3>
+        </div>
+      </a>
+
+      <!-- CARD 10 -->
+      <a href="katavi.html" class="destination-card card-height-10">
+        <img src="images/kat2.jpg" alt="Katavi" loading="lazy">
+        <div class="card-title">
+          <h3>Katavi National Park</h3>
+        </div>
+      </a>
+
+      <!-- CARD 11 -->
+      <a href="arusha.html" class="destination-card card-height-11">
+        <img src="images/arusha.jpg" alt="Arusha" loading="lazy">
+        <div class="card-title">
+          <h3>Arusha</h3>
+        </div>
+      </a>
+
+      <!-- CARD 12 -->
+      <a href="gombe.html" class="destination-card card-height-12">
+        <img src="images/d12.jpg" alt="Gombe" loading="lazy">
+        <div class="card-title">
+          <h3>Gombe Stream</h3>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SINGLE CARD SECTION - Same width as the cards above -->
+<section class="single-card-section">
+  <div class="container">
+    <div class="single-card">
+      <div class="single-card-content">
+        <h3>Custom-Crafted Experience</h3>
+        <p>With Top Nature, every adventure is personal. Travel privately with Adam - your guide, host, and company founder - and a trusted driver (fellow guide). Together, they ensure each day unfolds with meaning, comfort, and discovery.</p>
+        <a href="#contact" class="view-details-link">View Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION — NOMAD + THOMSON + ALTEZZA INSPIRED -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1: LOGO & BRAND TEXT -->
+<div class="footer-col footer-brand">
+  <div class="footer-brand-inner">
+    <!-- CIRCULAR LOGO -->
+    <div class="footer-logo-circle">
+      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+    </div>
+
+    <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
+    <div class="footer-brand-text">
+      <div class="brand-name">TOP NATURE</div>
+      <div class="brand-subtitle">Tanzania Safaris</div>
+    </div>
+  </div>
+
+  <p class="footer-tagline">
+    Tanzania safaris that change lives. <br>
+    <strong>Wilderness. Wonder. Impact.</strong>
+  </p>
+  <div class="footer-awards">
+  <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
+  <img src="images/awards.jpg" 
+       alt="World Travel Awards 2025 Winner" 
+       class="footer-award-img">
+
+  <span class="award-text">
+    Internationally recognized<br>for travel and leisure.
+  </span>
+</div>
+</div>
+
+      <!-- COLUMN 2: QUICK LINKS -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#experiences">Life-Changing Moments</a></li>
+          <li><a href="index.html#testimonials">Guest Stories</a></li>
+          <li><a href="about us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3: CONTACT & SUPPORT -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="contact.html">Request a Callback</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading">Stay Inspired</h3>
+        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <form class="newsletter-form" action="#" method="POST">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/topnaturesafaristz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61562416890011" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/255786805530" aria-label="WhatsApp" class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BADGES -->
+    <div class="footer-partners">
+  <!-- LEFT TEXT -->
+  <div class="partners-text">
+    Some of our top clients are people from;
+  </div>
+
+  <!-- LOGO WRAPPERS -->
+  <div class="partners-logos">
+
+    <!-- NASA (100px) -->
+    <div class="logo-wrapper logo-wrapper--nasa">
+      <img src="images/nasa.jpg"
+           alt="NASA"
+           class="partner-logo logo-nasa">
+    </div>
+
+    <!-- SAMSUNG (80px) -->
+    <div class="logo-wrapper logo-wrapper--jpmorgan">
+      <img src="images/samsung.jpg"
+           alt="Samsung"
+           class="partner-logo logo-samsung">
+    </div>
+
+    <!-- MICROSOFT -->
+    <div class="logo-wrapper">
+      <img src="images/microsoft.jpg"
+           alt="Microsoft"
+           class="partner-logo logo-microsoft">
+    </div>
+
+    <!-- AIRBNB -->
+    <div class="logo-wrapper">
+      <img src="images/airbnb.jpg"
+           alt="Airbnb"
+           class="partner-logo logo-airbnb">
+    </div>
+
+  </div>
+</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <strong>Top Nature Co.</strong> | Among Tanzania’s Leading Safari Operator
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

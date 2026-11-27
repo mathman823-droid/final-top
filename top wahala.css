@@ -4,6 +4,7 @@ html, body {
   padding: 0;
   width: 100%;
   overflow-x: hidden;   /* Prevents any horizontal scroll/white gap */
+  font-family: "Quicksand", sans-serif;
 }
 
 /* Header Container */
@@ -422,14 +423,14 @@ html, body {
 }
 
 .safari-line {
-  font-family: "Playfair Display", serif;
-  font-size: 2.2rem;
-  font-weight: 400;
-  color: #000;
+  font-family: "Corinthia", cursive;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: black;
   margin: 0 auto 20px;
-  line-height: 1.3;
+  line-height: 1.2;
   max-width: 900px;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  letter-spacing: 1.2px;
 }
 
 .weve-line {
@@ -1013,18 +1014,6 @@ html, body {
   .testimonial-card {
     padding: 30px 25px;
   }
-  .slider-prev,
-  .slider-next {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-  .slider-prev {
-    left: 10px;
-  }
-  .slider-next {
-    right: 10px;
-  }
 }
 
 /* Mobile adjustments for headings */
@@ -1044,34 +1033,36 @@ html, body {
     position: relative;
     overflow: hidden;
     z-index: 2;
+    transition: height 0.5s ease;
 }
 
 .slider-prev, .slider-next {
-   position: absolute;
-   top: 50%;
-   transform: translateY(-50%);
-   z-index: 300;
-   pointer-events: auto;
-   background: rgba(108, 182, 211, 0.4);
-   color: white;
-   border: none;
-   width: 52px;
-   height: 52px;
+   background: transparent;
+   color: #555;
+   border: 1px solid #aaa;
+   width: 36px;
+   height: 36px;
    border-radius: 50%;
-   font-size: 20px;
+   font-size: 14px;
    cursor: pointer;
    display: flex;
    align-items: center;
    justify-content: center;
-   box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+   transition: border-color 0.2s, transform 0.2s;
 }
 
-.slider-prev { left: 15px; }
-.slider-next { right: 15px; }
-
 .slider-prev:hover, .slider-next:hover {
-    background: rgba(3, 75, 104, 0.3);
-    transform: translateY(-50%) scale(1.1);
+    border-color: #143a74;
+    transform: scale(1.08);
+}
+
+.slider-prev:active, .slider-next:active {
+    transform: scale(0.95);
+}
+
+.testimonials-slider-section .lodgeso-nav {
+  margin-top: 24px;
+  margin-bottom: 24px;
 }
 
 .slider-track {
@@ -1084,7 +1075,7 @@ html, body {
 }
 
 .testimonial-badge {
-  margin-top: -5px;     /* Adjust this number */
+  margin-top: 0;
   margin-bottom: 40px;
 }
 
@@ -1244,7 +1235,7 @@ html, body {
   display: block;
   width: 80px;
   height: 2px;
-  background: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
   margin: 20px auto;
   border-radius: 1px;
 }
@@ -1385,6 +1376,7 @@ html, body {
 .lodges-scroll-container {
   flex: 1;
   overflow-x: auto;
+  overflow-y: hidden;             /* horizontal only — never scroll this box vertically */
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: #161616 #e5e5e5;
@@ -1535,7 +1527,7 @@ html, body {
 /* ====================== LIFE-CHANGING MOMENTS HERO ====================== */
 
 .experiences-hero {
-  padding: 120px 20px;
+  padding: 120px 20px 60px;
   background: linear-gradient(to bottom, #ffffff 0%, #f5f2ed 100%);
   position: relative;
   overflow: hidden;
@@ -1720,7 +1712,7 @@ html, body {
   content: '';
   width: 40px;
   height: 2px;
-  background: #2e8b57;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
   display: block;
   margin-top: 10px;
 }
@@ -1932,36 +1924,19 @@ html, body {
   }
 }
 
-@media (max-width: 600px) {
-  .site-footer {
-    padding: 60px 0 20px;
-  }
-  .footer-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
-  .newsletter-form {
-    flex-direction: column;
-  }
-  .newsletter-form input,
-  .btn-newsletter {
-    width: 100%;
-  }
-  .footer-social {
-    justify-content: center;
-  }
-}
+/* Mobile footer sizing/layout is owned by the "FOOTER MOBILE REDESIGN"
+   @media (max-width: 768px) block in styles.css. Duplicate rules were
+   removed here so every page renders the same mobile footer. */
 
 /* ====================== YOUR REQUESTED FOOTER CHANGES ====================== */
 
-/* 1. 5px margin on the sides of the entire footer content */
-.site-footer .container {
-  margin-left: 35px;
-  margin-right: 15px;
+/* 1. 5px margin on the sides of the entire footer content (desktop only —
+   mobile margin is owned by the "FOOTER MOBILE REDESIGN" block in styles.css) */
+@media (min-width: 769px) {
+  .site-footer .container {
+    margin-left: 35px;
+    margin-right: 15px;
+  }
 }
 
 /* 2. Reduce size of Top Nature logo + make it perfectly circular */
@@ -1986,39 +1961,43 @@ html, body {
 }
 
 /* 3. Partners section - "Some of our top clients..." + horizontal circular logos */
-.footer-partners {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
+/* Sizing below is desktop-only — mobile layout/sizing is owned by the
+   "FOOTER MOBILE REDESIGN" @media (max-width: 768px) block in styles.css. */
+@media (min-width: 769px) {
+  .footer-partners {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
 
-.partners-text {
-  font-size: 15px;
-  color: #b8d8d0;
-  white-space: nowrap;
-  font-weight: 500;
-}
+  .partners-text {
+    font-size: 15px;
+    color: #b8d8d0;
+    white-space: nowrap;
+    font-weight: 500;
+  }
 
-.partners-logos {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
+  .partners-logos {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
 
-.logo-wrapper {
-  width: 68px;                  /* reasonable size */
-  height: 68px;
-  border-radius: 50%;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease;
+  .logo-wrapper {
+    width: 68px;                  /* reasonable size */
+    height: 68px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
 }
 
 .logo-wrapper:hover {
@@ -2230,29 +2209,8 @@ html, body {
   color: #b8d8d0;
 }
 
-/* Reduce width of email input and subscribe button on mobile */
-@media (max-width: 600px) {
-  .newsletter-form {
-    flex-direction: column;   /* keeps them stacked */
-    gap: 10px;
-  }
-
-  .newsletter-form input {
-    width: 85%;               /* narrower than full width */
-    max-width: 280px;         /* limits how wide it gets */
-    margin: 0 auto;           /* centers it */
-    padding: 11px 16px;
-    font-size: 14px;
-  }
-
-  .btn-newsletter {
-    width: 35%;               /* same narrower width as input */
-    max-width: 280px;
-    margin: 0 auto;           /* centers the button */
-    padding: 11px 20px;
-    font-size: 14px;
-  }
-}
+/* Newsletter form mobile width/layout is owned by the "FOOTER MOBILE
+   REDESIGN" @media (max-width: 768px) block in styles.css. */
 
 /* Fix logos inside circular wrappers */
 .partner-logo {
@@ -2876,7 +2834,9 @@ html, body {
 .about-image2 {
   position: relative;
   justify-self: end;
-  width: 70%; /* adjust this to control how far right it sits */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .container2 {
@@ -2895,7 +2855,9 @@ html, body {
 /* Left Side - Text */
 .about-text2 {
   position: relative;
-  width: 400%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .about-text2 h2 {
@@ -2976,8 +2938,8 @@ html, body {
 
 .text-bg-imager {
   position: absolute;
-  top: 180px;
-  left: 10px;
+  top: 160px;
+  left: 0px;
   opacity: 0.3;
   z-index: 1;
   pointer-events: none;
@@ -3014,21 +2976,26 @@ html, body {
 }
 
 .about-image2 > img {
-  width: 700px;
+  width: 100%;
+  max-width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   display: block;
 }
 
 /* Carousel */
 .image-side-carousel5 {
-  margin-top: 30px;
+  margin-top: 14px;
   position: relative;
 }
 
 .carousel-track5 {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
+  padding-top: 16px;
   overflow: hidden;
   scroll-behavior: smooth;
 }
@@ -3040,17 +3007,23 @@ html, body {
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   position: relative;
+  cursor: pointer;
 }
 
 .card5 img {
   width: 100%;
-  height: 180px;
+  height: 270px;
   object-fit: cover;
+  display: block;
 }
 
 .card-overlay5 {
-  padding: 12px 15px;
-  background: rgba(0, 0, 0, 0.75);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 15px 16px;
+  background: none;
   color: white;
   text-align: center;
 }
@@ -3058,11 +3031,13 @@ html, body {
 .card-overlay5 h3 {
   margin: 0 0 5px;
   font-size: 1.1rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.65);
 }
 
 .price5 {
   font-size: 0.95rem;
-  opacity: 0.9;
+  opacity: 0.95;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.65);
 }
 
 .card-hover-overlay23 {
@@ -3107,8 +3082,11 @@ html, body {
 }
 .carousel-track5 {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
+  padding-top: 16px;
   overflow-x: scroll;
+  overflow-y: hidden;    /* horizontal only — never scroll this box vertically */
   scroll-behavior: smooth;
   scrollbar-width: none; /* hide native scrollbar on Firefox */
   -ms-overflow-style: none; /* hide on IE */
@@ -3267,8 +3245,17 @@ html, body {
 /* ── Image + Text side by side ── */
 .story-content {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 60px;
+}
+
+/* ── Left column: image grid + bottom image, stacked ── */
+.story-image-column {
+  flex: 1.5;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* ── 3 column image grid ── */
@@ -3276,10 +3263,19 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0px;
-  flex: 1.5;
-  min-width: 0;
   font-weight: 600;
   transition: all 0.3s ease;
+  border: 4px solid rgb(43, 43, 43);
+}
+
+/* ── Bottom image — same width/frame as the grid; fixed height, bottom-aligned with the text column via space-between on .story-image-column ── */
+.story-bottom-image {
+  width: 100%;
+  flex: 0 0 auto;
+  height: 380px;
+  margin-top: 40px;
+  object-fit: cover;
+  display: block;
   border: 4px solid rgb(43, 43, 43);
 }
 
@@ -3336,7 +3332,7 @@ html, body {
     flex-direction: column;
   }
 
-  .story-image-grid {
+  .story-image-column {
     width: 95vw; /* almost full screen width */
     flex: none;
     margin: 0 0 -10px -33px;
@@ -3345,6 +3341,13 @@ html, body {
   .story-image-grid img {
     height: 240px !important; /* increase image height on mobile */
     margin-top: 0 !important;
+  }
+
+  .story-bottom-image {
+    flex: none;
+    width: 100%;
+    height: 240px;
+    margin-top: 20px;
   }
 }
 
@@ -3383,7 +3386,6 @@ html, body {
 .team-carousel-wrapper {
   position: relative;
   overflow: hidden;
-  padding: 0 60px;
 }
 
 /* Carousel Track */
@@ -3397,13 +3399,21 @@ html, body {
 .team-card {
   min-width: 340px;
   height: 480px;
-  background-size: cover;
-  background-position: center;
   border-radius: 12px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   flex-shrink: 0;
+  cursor: pointer;
+}
+
+.team-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .team-card-overlay {
@@ -3432,41 +3442,12 @@ html, body {
   line-height: 1.65;
 }
 
-/* Arrows - More reliable selectors */
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
-  background: rgba(26, 58, 52, 0.9);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 20;
-  transition: all 0.3s ease;
-}
-
-.carousel-arrow:hover {
-  background: #1a3c34;
-  transform: translateY(-50%) scale(1.1);
-}
-
-.carousel-arrow-left  { left: 8px; }
-.carousel-arrow-right { right: 8px; }
-
 /* Responsive */
 @media (max-width: 992px) {
   .team-card { min-width: 310px; height: 450px; }
 }
 
 @media (max-width: 768px) {
-  .team-carousel-wrapper { padding: 0 45px; }
   .team-card { min-width: 280px; height: 420px; }
 }
 
@@ -4272,8 +4253,9 @@ html, body {
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  width: 800px;      
+  width: 800px;
   height: 480px;
+  cursor: pointer;
 }
 
 .reel-frame.active {
@@ -4303,8 +4285,8 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 36px;
+  height: 36px;
   border: 1px solid rgba(180, 148, 80, 0.4);
   border-radius: 50%;
   background: transparent;
@@ -4323,8 +4305,8 @@ html, body {
 .reel-arrow:active { transform: scale(0.96); }
 
 .reel-arrow svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.6;
@@ -4369,7 +4351,7 @@ html, body {
   transform: translateX(-50%);
   width: 60px;
   height: 2px;
-  background: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
 }
 
 .safari-reel-wrap,
@@ -4479,7 +4461,7 @@ html, body {
   transform: translateX(-50%);
   width: 60px;
   height: 2px;
-  background: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
 }
 
 .regions-section {
@@ -4565,7 +4547,7 @@ html, body {
   position: absolute;
   width: 80px;
   height: 3px;
-  background-color: #143a74;
+  background: linear-gradient(to right, transparent, #143a74, transparent);
   top: 65px;
   left: 50%;
   transform: translateX(-50%);
@@ -4616,6 +4598,9 @@ html, body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 .lodgeo-card-top {
@@ -4791,7 +4776,7 @@ html, body {
 
 .faq-section {
   background: #f2f0ed;
-  padding: 80px 0;
+  padding: 30px 0 80px;
 }
 
 .faq-inner {
@@ -4925,4 +4910,120 @@ html, body {
   .faq-question {
     font-size: 0.92rem;
   }
+}
+
+/* ===== MOBILE FIX: Show only first Serengeti Defined circular image, centered ===== */
+@media (max-width: 768px) {
+  .images-gridd {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    gap: 24px !important;
+  }
+  .image-cardd-first {
+    width: min(340px, 85vw) !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+  }
+  .image-cardd-second {
+    display: none !important;
+  }
+}
+
+/* ===== MOBILE FIX: Shrink Serengeti Gallery images to fit screen ===== */
+@media (max-width: 768px) {
+  .reel-frame {
+    width: 80vw !important;
+    height: 52vw !important;
+    max-height: 320px !important;
+  }
+  .safari-reel-track {
+    margin-left: 0 !important;
+    gap: 10px !important;
+    padding: 0 5vw !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .reel-frame {
+    width: 85vw !important;
+    height: 56vw !important;
+  }
+}
+
+/* ===== MOBILE FIX: Reduce Regions of the Serengeti paragraph side padding ===== */
+@media (max-width: 768px) {
+  .regions-text {
+    padding: 15px 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .regions-text {
+    padding: 12px 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-content {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  
+  .story-image-column {
+    display: contents !important; 
+  }
+  
+  /* This ensures the grid, text, and bottom image keep their full original size */
+  .story-image-grid, 
+  .story-text, 
+  .story-bottom-image {
+    width: 100% !important;
+  }
+  
+  /* 1st: The 3x3 Grid stays at the top */
+  .story-image-grid {
+    order: 1;
+  }
+  
+  /* 2nd: The Our Story paragraph text goes in the middle */
+  .story-text {
+    order: 2;
+  }
+  
+  /* 3rd: The bottom image moves below the text */
+  .story-bottom-image {
+    order: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide both images on mobile */
+  .hero-image-q,
+  .hero-image-second {
+    display: none;
+  }
+
+  /* Align container and cards vertically */
+  .hero-container-q,
+  .overlay-content,
+  .cards-wrapper,
+  .office-contact-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Make cards and form match full width */
+  .info-card,
+  .office-card,
+  form,
+  .contact-form,
+  .form-container {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.section-title3 .subtitle3 + h2 {
+  margin-top: 40px; /* Adjust this pixel value to get your preferred spacing */
 }
