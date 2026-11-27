@@ -3,29 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top Nature Tanzania Safaris - #1 Tour Operator in Tanzania</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Tanzania Safari Destinations | Top Nature Safaris</title>
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Analytics & cookie consent: GA4 (Consent Mode v2) + Microsoft Clarity. Logic: consent.js, analytics.js -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    // Returning visitor who already accepted the cookie banner (consent.js stores the choice)
+    try {
+      if (localStorage.getItem('cookieConsent') === 'granted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted'
+        });
+      }
+    } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-TDF51G0PTB');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDF51G0PTB"></script>
+  <!-- Microsoft Clarity: inert until the visitor accepts cookies (consent.js activates it) -->
+  <script type="text/plain" data-consent="analytics">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yy2dsf2bfb");
+  </script>
+  <link rel="stylesheet" href="consent.css">
+  <script src="consent.js" defer></script>
+  <script src="analytics.js" defer></script>
+  <!-- /Analytics & cookie consent -->
+
 
   <!-- CSS -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="top wahala.css">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Fonts: self-hosted copies of the Google Fonts this page uses (fonts/ folder) -->
+  <link rel="preload" href="fonts/quicksand-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Corinthia';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/corinthia-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Corinthia';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/corinthia-normal-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/playfair-display-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/quicksand-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/quicksand-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  </style>
+  <!-- SEO: description, canonical, social previews, structured data -->
+  <meta name="description" content="Explore Tanzania's top safari destinations, from the Serengeti and Ngorongoro Crater to Kilimanjaro, Zanzibar, Ruaha, Nyerere, Mahale and Katavi.">
+  <link rel="canonical" href="https://topnaturesafaris.com/destinations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Top Nature Tanzania Safaris">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Tanzania Safari Destinations | Top Nature Safaris">
+  <meta property="og:description" content="Explore Tanzania's top safari destinations, from the Serengeti and Ngorongoro Crater to Kilimanjaro, Zanzibar, Ruaha, Nyerere, Mahale and Katavi.">
+  <meta property="og:url" content="https://topnaturesafaris.com/destinations.html">
+  <meta property="og:image" content="https://topnaturesafaris.com/images/ele.jpg">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1707">
+  <meta property="og:image:alt" content="Elephant herd walking in a line across the Tanzanian savannah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tanzania Safari Destinations | Top Nature Safaris">
+  <meta name="twitter:description" content="Explore Tanzania's top safari destinations, from the Serengeti and Ngorongoro Crater to Kilimanjaro, Zanzibar, Ruaha, Nyerere, Mahale and Katavi.">
+  <meta name="twitter:image" content="https://topnaturesafaris.com/images/ele.jpg">
+  <meta name="twitter:image:alt" content="Elephant herd walking in a line across the Tanzanian savannah">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://topnaturesafaris.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Destinations",
+            "item": "https://topnaturesafaris.com/destinations.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- /SEO -->
+  <link rel="stylesheet" href="tailwind.css">
   </head>
 
 <body>
     <header>
   <div class="header-container">
     <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="logo-img">   
+      <img src="images/logo.webp" alt="Your Company Logo" class="logo-img">   
     </a>
 
     <nav class="nav-menu">
@@ -57,7 +151,7 @@
   <!-- Logo at Top Right -->
   <div class="mobile-menu-header">
     <a href="index.html">
-      <img src="images/logo.png" alt="Your Company Logo" class="mobile-menu-logo">
+      <img src="images/logo.webp" alt="Your Company Logo" class="mobile-menu-logo">
     </a>
   </div>
 
@@ -120,11 +214,11 @@
 <section class="destinations-hero-image">
   <!-- 4 individually positioned images -->
   <div class="image-container">
-    <div class="custom-image img-1" style="background-image:url('images/gz.jpg');"></div>
-    <div class="custom-image img-2" style="background-image:url('images/os.jpg');"></div>
-    <div class="custom-image img-3" style="background-image:url('images/gi.jpg');"></div>
-    <div class="custom-image img-4" style="background-image:url('images/el.jpg');"></div>
-    <div class="custom-image img-5" style="background-image:url('images/bd.jpg');"></div>
+    <div class="custom-image img-1" style="background-image:url('images/gz.webp');"></div>
+    <div class="custom-image img-2" style="background-image:url('images/os.webp');"></div>
+    <div class="custom-image img-3" style="background-image:url('images/gi.webp');"></div>
+    <div class="custom-image img-4" style="background-image:url('images/el.webp');"></div>
+    <div class="custom-image img-5" style="background-image:url('images/bd.webp');"></div>
   </div>
 
   <!-- centred text overlay -->
@@ -139,10 +233,10 @@
   </div>
 
   <div class="mobile-slideshow">
-  <div class="slide active-slide" style="background-image:url('images/gz.jpg');"></div>
-  <div class="slide" style="background-image:url('images/os.jpg');"></div>
-  <div class="slide" style="background-image:url('images/gi.jpg');"></div>
-  <div class="slide" style="background-image:url('images/el.jpg');"></div>
+  <div class="slide active-slide" style="background-image:url('images/gz.webp');"></div>
+  <div class="slide" style="background-image:url('images/os.webp');"></div>
+  <div class="slide" style="background-image:url('images/gi.webp');"></div>
+  <div class="slide" style="background-image:url('images/el.webp');"></div>
 </div>
 
 </section>
@@ -152,8 +246,8 @@
 <section class="destinations-content">
   
   <!-- BACKGROUND IMAGES (behind everything) -->
-  <div class="bg-image bg-img-1" style="background-image: url('images/kn.jpg');"></div>
-  <div class="bg-image bg-img-3" style="background-image: url('images/kn3.jpg');"></div>
+  <div class="bg-image bg-img-1" style="background-image: url('images/kn.webp');"></div>
+  <div class="bg-image bg-img-3" style="background-image: url('images/kn3.webp');"></div>
   
   <!-- Text content (on top) -->
   <div class="content-wrapper">
@@ -202,7 +296,7 @@
 
       <!-- CARD 2 -->
       <a href="ngoro.html" class="destination-card card-height-2">
-        <img src="images/d2.jpg" alt="Ngorongoro" loading="lazy">
+        <img src="images/d2.webp" alt="Ngorongoro" loading="lazy">
         <div class="card-title">
           <h3>Ngorongoro Crater</h3>
         </div>
@@ -218,7 +312,7 @@
 
       <!-- CARD 4 -->
       <a href="manyara.html" class="destination-card card-height-4">
-        <img src="images/many.jpg" alt="Lake Manyara" loading="lazy">
+        <img src="images/many.webp" alt="Lake Manyara" loading="lazy">
         <div class="card-title">
           <h3>Lake Manyara</h3>
         </div>
@@ -226,7 +320,7 @@
 
       <!-- CARD 5 -->
       <a href="zanzibar.html" class="destination-card card-height-5">
-        <img src="images/zan1.jpg" alt="Zanzibar" loading="lazy">
+        <img src="images/zan1.webp" alt="Zanzibar" loading="lazy">
         <div class="card-title">
           <h3>Zanzibar</h3>
         </div>
@@ -234,7 +328,7 @@
 
       <!-- CARD 6 -->
       <a href="kilimanjaro-circuit.html" class="destination-card card-height-6">
-        <img src="images/kilimanjaro.jpg" alt="Mount Kilimanjaro" loading="lazy">
+        <img src="images/kilimanjaro.webp" alt="Mount Kilimanjaro" loading="lazy">
         <div class="card-title">
           <h3>Mount Kilimanjaro</h3>
         </div>
@@ -242,7 +336,7 @@
 
       <!-- CARD 7 -->
       <a href="ruaha.html" class="destination-card card-height-7">
-        <img src="images/ruaha.jpg" alt="Ruaha" loading="lazy">
+        <img src="images/ruaha.webp" alt="Ruaha" loading="lazy">
         <div class="card-title">
           <h3>Ruaha National Park</h3>
         </div>
@@ -258,7 +352,7 @@
 
       <!-- CARD 9 -->
       <a href="mahale.html" class="destination-card card-height-9">
-        <img src="images/mah1.jpg" alt="Mahale" loading="lazy">
+        <img src="images/mah1.webp" alt="Mahale" loading="lazy">
         <div class="card-title">
           <h3>Mahale Mountains</h3>
         </div>
@@ -274,7 +368,7 @@
 
       <!-- CARD 11 -->
       <a href="arusha.html" class="destination-card card-height-11">
-        <img src="images/arusha.jpg" alt="Arusha" loading="lazy">
+        <img src="images/arusha.webp" alt="Arusha" loading="lazy">
         <div class="card-title">
           <h3>Arusha</h3>
         </div>
@@ -282,7 +376,7 @@
 
       <!-- CARD 12 -->
       <a href="gombe.html" class="destination-card card-height-12">
-        <img src="images/d12.jpg" alt="Gombe" loading="lazy">
+        <img src="images/d12.webp" alt="Gombe" loading="lazy">
         <div class="card-title">
           <h3>Gombe Stream</h3>
         </div>
@@ -315,7 +409,7 @@
   <div class="footer-brand-inner">
     <!-- CIRCULAR LOGO -->
     <div class="footer-logo-circle">
-      <img src="images/logo.png" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img">
+      <img src="images/logo.webp" alt="Top Nature Tanzania Safaris Logo" class="footer-logo-img" loading="lazy">
     </div>
 
     <!-- TEXT: TOP NATURE + TANZANIA SAFARIS -->
@@ -331,9 +425,9 @@
   </p>
   <div class="footer-awards">
   <!-- WORLD TRAVEL AWARDS - NO LAZY LOAD -->
-  <img src="images/awards.jpg" 
+  <img src="images/awards.webp" 
        alt="World Travel Awards 2025 Winner" 
-       class="footer-award-img">
+       class="footer-award-img" loading="lazy">
 
   <span class="award-text">
     Internationally recognized<br>for travel and leisure.
@@ -346,7 +440,7 @@
         <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
           <li><a href="index.html#destinations">Destinations</a></li>
-          <li><a href="index.html#lodges">Our Camps & Lodges</a></li>
+          <li><a href="index.html#lodges">Camps & Lodges</a></li>
           <li><a href="index.html#experiences">Life-Changing Moments</a></li>
           <li><a href="index.html#testimonials">Guest Stories</a></li>
           <li><a href="about us.html">About Us</a></li>
@@ -358,7 +452,7 @@
         <h3 class="footer-heading">Connect</h3>
         <ul class="footer-links">
           <li><a href="tel:+18184065792">+1 818-406-5792</a></li>
-          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=Deneen@TopNatureSafaris.com" target="_blank" rel="noopener">Deneen@TopNatureSafaris.com</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=deneen@topnaturesafaris.com" target="_blank" rel="noopener">deneen@topnaturesafaris.com</a></li>
           <li><a href="contact.html">Request a Callback</a></li>
           <li><a href="index.html#faq">FAQs</a></li>
           <li><a href="#terms">Terms & Conditions</a></li>
@@ -368,7 +462,7 @@
       <!-- COLUMN 4: NEWSLETTER + SOCIAL -->
       <div class="footer-col footer-newsletter">
         <h3 class="footer-heading">Stay Inspired</h3>
-        <p class="newsletter-text">Safari stories, migration updates, and exclusive offers.</p>
+        <p class="newsletter-text">Safari and Wildlife Migration Stories.</p>
         <form class="newsletter-form" action="#" method="POST">
           <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
           <button type="submit" class="btn-newsletter">Subscribe</button>
@@ -385,46 +479,6 @@
 
     </div>
 
-    <!-- IMPACT BADGES -->
-    <div class="footer-partners">
-  <!-- LEFT TEXT -->
-  <div class="partners-text">
-    Some of our top clients are people from;
-  </div>
-
-  <!-- LOGO WRAPPERS -->
-  <div class="partners-logos">
-
-    <!-- NASA (100px) -->
-    <div class="logo-wrapper logo-wrapper--nasa">
-      <img src="images/nasa.jpg"
-           alt="NASA"
-           class="partner-logo logo-nasa">
-    </div>
-
-    <!-- SAMSUNG (80px) -->
-    <div class="logo-wrapper logo-wrapper--jpmorgan">
-      <img src="images/samsung.jpg"
-           alt="Samsung"
-           class="partner-logo logo-samsung">
-    </div>
-
-    <!-- MICROSOFT -->
-    <div class="logo-wrapper">
-      <img src="images/microsoft.jpg"
-           alt="Microsoft"
-           class="partner-logo logo-microsoft">
-    </div>
-
-    <!-- AIRBNB -->
-    <div class="logo-wrapper">
-      <img src="images/airbnb.jpg"
-           alt="Airbnb"
-           class="partner-logo logo-airbnb">
-    </div>
-
-  </div>
-</div>
     </div>
 
     <!-- BOTTOM BAR -->
